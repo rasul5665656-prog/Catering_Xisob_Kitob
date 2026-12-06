@@ -5,23 +5,22 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
-  <meta name="apple-mobile-web-app-title" content="Catering & Prokat" />
-  <title>Catering Balans & Prokat Ijarasi</title>
+  <meta name="apple-mobile-web-app-title" content="Zakaz & Prokat" />
+  <title>Zakaz & Prokat</title>
   <style>
     :root {
-      --c-primary: #0f5132;
-      --c-light: #198754;
-      --c-soft: #eef7f2;
-      --p-primary: #1e3a8a;
-      --p-light: #2563eb;
-      --p-soft: #eff6ff;
+      --c-main: #0f5132;
+      --c-accent: #198754;
+      --c-bg: #eef7f2;
+      --p-main: #1e3a8a;
+      --p-accent: #2563eb;
+      --p-bg: #eff6ff;
       --bg: #f3f5f4;
       --card: #ffffff;
-      --text: #1b2420;
+      --text: #18221d;
       --muted: #64746c;
       --border: #dce3df;
       --danger: #dc3545;
-      --warning: #d97706;
     }
 
     * {
@@ -34,110 +33,75 @@
       margin: 0;
       background: var(--bg);
       color: var(--text);
-      padding-bottom: 40px;
+      padding-bottom: 44px;
     }
 
-    /* Yuqori asosiy rejim paneli */
-    .top-bar {
-      background: #102a21;
-      color: #fff;
-      padding: 10px 12px;
-      display: flex;
+    .top-nav {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
       gap: 8px;
+      padding: 10px 12px;
+      background: #111c18;
       position: sticky;
       top: 0;
-      z-index: 120;
+      z-index: 200;
     }
 
-    .mode-btn {
-      flex: 1;
-      padding: 10px 8px;
-      border-radius: 12px;
-      border: 1px solid rgba(255,255,255,0.16);
+    .nav-btn {
+      padding: 11px;
+      border-radius: 11px;
+      border: 1px solid rgba(255,255,255,0.18);
       background: rgba(255,255,255,0.08);
-      color: #e5e7eb;
-      font-size: 13px;
+      color: #fff;
+      font-size: 14px;
       font-weight: 800;
       cursor: pointer;
-      transition: 0.2s;
     }
 
-    .mode-btn.active-catering {
-      background: var(--c-light);
-      color: #fff;
-      border-color: #6ee7b7;
+    .nav-btn.c-active {
+      background: var(--c-accent);
+      border-color: #86efac;
     }
 
-    .mode-btn.active-prokat {
-      background: var(--p-light);
-      color: #fff;
+    .nav-btn.p-active {
+      background: var(--p-accent);
       border-color: #93c5fd;
     }
 
-    /* Bo'lim ichki sarlavha va tablar */
-    .module-header {
+    .sub-header {
       color: #fff;
-      padding: 14px 14px 11px;
+      padding: 12px;
       position: sticky;
-      top: 56px;
-      z-index: 110;
-      box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+      top: 58px;
+      z-index: 150;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.1);
     }
 
-    .catering-theme .module-header { background: var(--c-primary); }
-    .prokat-theme .module-header { background: var(--p-primary); }
+    .c-theme .sub-header { background: var(--c-main); }
+    .p-theme .sub-header { background: var(--p-main); }
 
-    .module-top {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      margin-bottom: 10px;
-    }
-
-    .module-title {
-      font-size: 17px;
-      font-weight: 800;
-    }
-
-    .btn-plus {
-      background: #fff;
-      border: none;
-      padding: 6px 12px;
-      border-radius: 9px;
-      font-size: 12px;
-      font-weight: 800;
-      cursor: pointer;
-    }
-    .catering-theme .btn-plus { color: var(--c-primary); }
-    .prokat-theme .btn-plus { color: var(--p-primary); }
-
-    .subtabs {
-      display: flex;
+    .sub-row {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
       gap: 6px;
-      overflow-x: auto;
-      scrollbar-width: none;
     }
-    .subtabs::-webkit-scrollbar { display: none; }
 
-    .subtab {
-      background: rgba(255,255,255,0.15);
-      color: #fff;
-      border: none;
-      padding: 7px 10px;
+    .sub-btn {
+      padding: 9px 6px;
       border-radius: 9px;
+      border: none;
+      background: rgba(255,255,255,0.16);
+      color: #fff;
       font-size: 12px;
       font-weight: 700;
-      white-space: nowrap;
       cursor: pointer;
+      text-align: center;
     }
 
-    .subtab.active {
-      background: #fff;
-    }
-    .catering-theme .subtab.active { color: var(--c-primary); }
-    .prokat-theme .subtab.active { color: var(--p-primary); }
+    .c-theme .sub-btn.active { background: #fff; color: var(--c-main); font-weight: 800; }
+    .p-theme .sub-btn.active { background: #fff; color: var(--p-main); font-weight: 800; }
 
-    .container {
+    .wrap {
       max-width: 640px;
       margin: 0 auto;
       padding: 12px;
@@ -145,14 +109,13 @@
 
     .card {
       background: var(--card);
-      border-radius: 16px;
+      border: 1px solid var(--border);
+      border-radius: 15px;
       padding: 14px;
       margin-bottom: 12px;
-      border: 1px solid var(--border);
-      box-shadow: 0 1px 4px rgba(0,0,0,0.04);
     }
 
-    .sec-title {
+    .title {
       font-size: 15px;
       font-weight: 800;
       margin: 0 0 12px;
@@ -160,67 +123,35 @@
       justify-content: space-between;
       align-items: center;
     }
-    .catering-theme .sec-title { color: var(--c-primary); }
-    .prokat-theme .sec-title { color: var(--p-primary); }
+    .c-theme .title { color: var(--c-main); }
+    .p-theme .title { color: var(--p-main); }
 
-    .grid-2 {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 10px;
-    }
+    .g2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    .g3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
 
-    .grid-3 {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 8px;
-    }
-
-    .field {
-      margin-bottom: 11px;
-    }
-
+    .field { margin-bottom: 11px; }
     .field label {
       display: block;
       font-size: 12px;
       font-weight: 700;
       margin-bottom: 5px;
-      color: var(--text);
     }
-
-    .field label .n {
-      font-weight: 800;
-      margin-right: 3px;
-    }
-    .catering-theme .field label .n { color: var(--c-light); }
-    .prokat-theme .field label .n { color: var(--p-light); }
+    .c-theme .field label b { color: var(--c-accent); }
+    .p-theme .field label b { color: var(--p-accent); }
 
     input, select, textarea {
       width: 100%;
-      padding: 10px 11px;
+      padding: 10px;
       border: 1px solid var(--border);
       border-radius: 10px;
       font-size: 14px;
       background: #fafcfb;
       color: var(--text);
-      outline: none;
     }
 
-    textarea {
-      min-height: 68px;
-      resize: vertical;
-    }
+    textarea { min-height: 66px; resize: vertical; }
 
-    input:focus, select:focus, textarea:focus {
-      background: #fff;
-    }
-    .catering-theme input:focus, .catering-theme select:focus, .catering-theme textarea:focus {
-      border-color: var(--c-light);
-    }
-    .prokat-theme input:focus, .prokat-theme select:focus, .prokat-theme textarea:focus {
-      border-color: var(--p-light);
-    }
-
-    .sub-group {
+    .box {
       background: #f8faf9;
       border: 1px solid #e2e8e4;
       border-radius: 12px;
@@ -228,11 +159,13 @@
       margin-bottom: 11px;
     }
 
-    .sub-group-title {
+    .box-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
       font-size: 12px;
       font-weight: 800;
       margin-bottom: 8px;
-      color: var(--text);
     }
 
     .cook-row {
@@ -240,11 +173,10 @@
       grid-template-columns: 1.3fr 1fr 34px;
       gap: 6px;
       margin-bottom: 6px;
-      align-items: center;
     }
 
     .btn-add {
-      background: var(--c-light);
+      background: var(--c-accent);
       color: #fff;
       border: none;
       border-radius: 8px;
@@ -254,177 +186,75 @@
       cursor: pointer;
     }
 
-    .btn-del-x {
+    .btn-x {
       background: #fee2e2;
       color: var(--danger);
       border: none;
       border-radius: 8px;
-      height: 36px;
       font-weight: 800;
       cursor: pointer;
     }
 
-    .calc-box {
+    .calc-panel {
       border-radius: 15px;
       padding: 14px;
       margin-bottom: 12px;
     }
-    .catering-theme .calc-box { background: var(--c-soft); border: 1.5px solid #b7dec9; }
-    .prokat-theme .calc-box { background: var(--p-soft); border: 1.5px solid #bfdbfe; }
+    .c-theme .calc-panel { background: var(--c-bg); border: 1.5px solid #b7dec9; }
+    .p-theme .calc-panel { background: var(--p-bg); border: 1.5px solid #bfdbfe; }
 
-    .calc-line {
+    .row-line {
       display: flex;
       justify-content: space-between;
-      align-items: center;
       padding: 7px 0;
       border-bottom: 1px solid rgba(0,0,0,0.06);
       font-size: 14px;
     }
-    .calc-line:last-of-type { border-bottom: none; }
+    .row-line:last-of-type { border-bottom: none; }
 
-    .split-grid {
+    .split-2 {
       display: grid;
       grid-template-columns: 1fr 1fr;
       gap: 8px;
       margin-top: 10px;
     }
 
-    .split-card {
+    .s-box {
       background: #fff;
-      border: 1px solid #d8e2dc;
+      border: 1px solid #d5dfd9;
       border-radius: 11px;
       padding: 9px 10px;
     }
+    .s-box .k { font-size: 11px; font-weight: 700; color: var(--muted); }
+    .s-box .v { font-size: 14px; font-weight: 800; margin-top: 2px; }
+    .c-theme .s-box .v { color: var(--c-main); }
+    .p-theme .s-box .v { color: var(--p-main); }
 
-    .split-card .lbl {
-      font-size: 11px;
-      font-weight: 700;
-      color: var(--muted);
-    }
-
-    .split-card .val {
-      font-size: 14px;
-      font-weight: 800;
-      margin-top: 2px;
-    }
-    .catering-theme .split-card .val { color: var(--c-primary); }
-    .prokat-theme .split-card .val { color: var(--p-primary); }
-
-    .btn-main {
+    .btn-save {
       width: 100%;
-      color: #fff;
-      border: none;
       padding: 13px;
+      border: none;
       border-radius: 12px;
+      color: #fff;
       font-size: 15px;
       font-weight: 800;
       cursor: pointer;
       margin-top: 8px;
     }
-    .catering-theme .btn-main { background: var(--c-primary); }
-    .prokat-theme .btn-main { background: var(--p-primary); }
+    .c-theme .btn-save { background: var(--c-main); }
+    .p-theme .btn-save { background: var(--p-main); }
 
-    .btn-sec {
+    .btn-cancel {
       width: 100%;
+      padding: 10px;
+      border: none;
+      border-radius: 10px;
       background: #e5e7eb;
       color: #374151;
-      border: none;
-      padding: 10px;
-      border-radius: 11px;
       font-size: 13px;
       font-weight: 700;
       cursor: pointer;
       margin-top: 7px;
-    }
-
-    /* Kartochkalar va ro'yxat */
-    .item-card {
-      background: #fff;
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 12px;
-      margin-bottom: 10px;
-    }
-
-    .item-top {
-      display: flex;
-      justify-content: space-between;
-      align-items: flex-start;
-      gap: 8px;
-    }
-
-    .item-title { font-size: 15px; font-weight: 800; }
-    .item-sub { font-size: 12px; color: var(--muted); margin-top: 2px; }
-
-    .badge {
-      padding: 4px 8px;
-      border-radius: 8px;
-      font-size: 11px;
-      font-weight: 800;
-      white-space: nowrap;
-    }
-    .b-warn { background: #fef3c7; color: #b45309; }
-    .b-ok { background: #d1fae5; color: #065f46; }
-    .b-bad { background: #fee2e2; color: #b91c1c; }
-
-    .mini-stats {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 6px;
-      background: #f8faf9;
-      padding: 8px;
-      border-radius: 10px;
-      margin: 8px 0;
-      font-size: 12px;
-    }
-    .mini-stats span { display: block; color: var(--muted); font-size: 10px; }
-    .mini-stats b { font-size: 13px; }
-
-    .actions {
-      display: flex;
-      gap: 6px;
-      margin-top: 8px;
-    }
-
-    .btn-mini {
-      flex: 1;
-      padding: 7px;
-      border-radius: 8px;
-      border: 1px solid var(--border);
-      background: #fff;
-      font-size: 12px;
-      font-weight: 700;
-      cursor: pointer;
-    }
-
-    /* Grafiklar */
-    .chart-wrap {
-      margin-top: 8px;
-    }
-
-    .bar-row {
-      margin-bottom: 10px;
-    }
-
-    .bar-meta {
-      display: flex;
-      justify-content: space-between;
-      font-size: 12px;
-      font-weight: 700;
-      margin-bottom: 4px;
-    }
-
-    .bar-track {
-      height: 12px;
-      background: #e5e7eb;
-      border-radius: 999px;
-      overflow: hidden;
-    }
-
-    .bar-fill {
-      height: 100%;
-      border-radius: 999px;
-      transition: width 0.3s ease;
     }
 
     .chips {
@@ -432,9 +262,7 @@
       gap: 6px;
       overflow-x: auto;
       margin-bottom: 10px;
-      padding-bottom: 2px;
     }
-
     .chip {
       padding: 6px 11px;
       border-radius: 20px;
@@ -446,11 +274,61 @@
       cursor: pointer;
       white-space: nowrap;
     }
-    .catering-theme .chip.active { background: var(--c-primary); color: #fff; border-color: var(--c-primary); }
-    .prokat-theme .chip.active { background: var(--p-primary); color: #fff; border-color: var(--p-primary); }
+    .c-theme .chip.active { background: var(--c-main); color: #fff; border-color: var(--c-main); }
+    .p-theme .chip.active { background: var(--p-main); color: #fff; border-color: var(--p-main); }
+
+    .list-card {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 12px;
+      margin-bottom: 10px;
+    }
+
+    .badge {
+      padding: 4px 8px;
+      border-radius: 8px;
+      font-size: 11px;
+      font-weight: 800;
+      white-space: nowrap;
+    }
+    .b-wait { background: #fef3c7; color: #b45309; }
+    .b-done { background: #d1fae5; color: #065f46; }
+    .b-cancel { background: #fee2e2; color: #b91c1c; }
+
+    .nums-3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 6px;
+      background: #f8faf9;
+      padding: 8px;
+      border-radius: 10px;
+      margin: 8px 0;
+      font-size: 12px;
+    }
+    .nums-3 span { display: block; font-size: 10px; color: var(--muted); }
+    .nums-3 b { font-size: 13px; }
+
+    .act-row { display: flex; gap: 6px; margin-top: 8px; }
+    .btn-act {
+      flex: 1;
+      padding: 7px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: #fff;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .bar-item { margin-bottom: 11px; }
+    .bar-top { display: flex; justify-content: space-between; font-size: 12px; font-weight: 700; margin-bottom: 4px; }
+    .bar-bg { height: 13px; background: #e5e7eb; border-radius: 999px; overflow: hidden; }
+    .bar-val { height: 100%; border-radius: 999px; }
 
     .pos { color: #0f5132; }
     .neg { color: #dc3545; }
+    .muted { color: var(--muted); font-size: 12px; }
     .hidden { display: none !important; }
 
     .toast {
@@ -467,50 +345,42 @@
       z-index: 999;
       opacity: 0;
       pointer-events: none;
-      transition: opacity 0.25s;
+      transition: opacity 0.2s;
     }
     .toast.show { opacity: 1; }
   </style>
 </head>
 <body>
 
-  <!-- ASOSIY 2 TA SAHIFA O'TKAZGICH -->
-  <div class="top-bar">
-    <button class="mode-btn active-catering" id="mode-catering" onclick="switchMode('catering')">
-      🍽 1-Sahifa: Catering Balans
-    </button>
-    <button class="mode-btn" id="mode-prokat" onclick="switchMode('prokat')">
-      🪑 2-Sahifa: Prokat Ijarasi
-    </button>
+  <!-- ASOSIY 2 TA BO'LIM: ZAKAZ VA PROKAT -->
+  <div class="top-nav">
+    <button class="nav-btn c-active" id="btn-sec-catering" onclick="openSection('catering')">Zakaz (Catering)</button>
+    <button class="nav-btn" id="btn-sec-prokat" onclick="openSection('prokat')">Prokat</button>
   </div>
 
   <!-- ===================================================================== -->
-  <!-- 1-SAHIFA: CATERING BALANS (1–20 BANDLAR + GRAFIK + 1 OYLIK STAT + ARXIV) -->
+  <!-- ZAKAZ (CATERING 1–20)                                                 -->
   <!-- ===================================================================== -->
-  <div id="section-catering" class="catering-theme">
-    <div class="module-header">
-      <div class="module-top">
-        <div class="module-title">Catering Balans (1–20)</div>
-        <button class="btn-plus" onclick="resetCForm(); setCSub('form');">+ Yangi zakaz</button>
-      </div>
-      <div class="subtabs">
-        <button class="subtab active" id="csub-form" onclick="setCSub('form')">Kiritish & Hisob</button>
-        <button class="subtab" id="csub-list" onclick="setCSub('list')">Buyurtmalar (<span id="c-count">0</span>)</button>
-        <button class="subtab" id="csub-stats" onclick="setCSub('stats')">1 Oylik Stat & Grafik</button>
-        <button class="subtab" id="csub-archive" onclick="setCSub('archive')">Arxiv & Backup</button>
+  <div id="sec-catering" class="c-theme">
+    <div class="sub-header">
+      <div class="sub-row">
+        <button class="sub-btn active" id="c-tab-zakaz" onclick="openCTab('zakaz')">Zakaz</button>
+        <button class="sub-btn" id="c-tab-list" onclick="openCTab('list')">Buyurtmalar (<span id="c-cnt-badge">0</span>)</button>
+        <button class="sub-btn" id="c-tab-grafik" onclick="openCTab('grafik')">1 Oylik Grafik</button>
+        <button class="sub-btn" id="c-tab-arxiv" onclick="openCTab('arxiv')">Arxiv</button>
       </div>
     </div>
 
-    <div class="container">
-      <!-- C-FORM -->
-      <div id="cview-form">
+    <div class="wrap">
+      <!-- 1. ZAKAZ (1–20) -->
+      <div id="c-page-zakaz">
         <div class="card">
-          <div class="sec-title"><span id="c-form-title">Tadbir va Xarajatlar (1–12)</span></div>
-          <input type="hidden" id="c-edit-id" value="" />
+          <div class="title"><span id="c-form-lbl">Zakaz olish (1–12)</span></div>
+          <input type="hidden" id="c-edit-id" />
 
-          <div class="grid-2">
+          <div class="g2">
             <div class="field">
-              <label><span class="n">1)</span> Tadbir turi</label>
+              <label><b>1)</b> Tadbir turi</label>
               <select id="c-tadbir">
                 <option value="Kuyov navkar">1. Kuyov navkar</option>
                 <option value="Tug'ilgan kun">2. Tug'ilgan kun</option>
@@ -520,7 +390,7 @@
               </select>
             </div>
             <div class="field">
-              <label><span class="n">5)</span> Menu</label>
+              <label><b>5)</b> Menu</label>
               <select id="c-menu">
                 <option value="Bronza">1. Bronza</option>
                 <option value="Silver">2. Silver</option>
@@ -529,111 +399,92 @@
             </div>
           </div>
 
-          <div class="grid-2">
+          <div class="g2">
             <div class="field">
-              <label><span class="n">2)</span> Buyurtma sanasi</label>
+              <label><b>2)</b> Buyurtma sanasi</label>
               <input type="date" id="c-sana" />
             </div>
             <div class="field">
-              <label><span class="n">2)</span> Buyurtma vaqti</label>
+              <label><b>2)</b> Buyurtma vaqti</label>
               <input type="time" id="c-vaqt" value="12:00" />
             </div>
           </div>
 
-          <div class="grid-2">
+          <div class="g2">
             <div class="field">
-              <label><span class="n">3)</span> Mijoz ismi</label>
+              <label><b>3)</b> Mijoz ismi</label>
               <input type="text" id="c-mijoz" placeholder="Mijoz ismi" />
             </div>
             <div class="field">
-              <label><span class="n">3)</span> Telefon</label>
+              <label><b>3)</b> Telefon</label>
               <input type="tel" id="c-tel" placeholder="+998 90 ..." />
             </div>
           </div>
 
-          <div class="grid-2">
+          <div class="g2">
             <div class="field">
-              <label><span class="n">4)</span> Mehmonlar soni</label>
+              <label><b>4)</b> Mehmonlar soni</label>
               <input type="number" id="c-mehmon" inputmode="numeric" placeholder="0" />
             </div>
             <div class="field">
-              <label><span class="n">6)</span> Kelishilgan summa</label>
+              <label><b>6)</b> Kelishilgan summa</label>
               <input type="number" id="c-summa" inputmode="numeric" placeholder="0" oninput="calcC()" />
             </div>
           </div>
 
           <div class="field">
-            <label><span class="n">7)</span> Bozorlik xarajati</label>
+            <label><b>7)</b> Bozorlik xarajati</label>
             <input type="number" id="c-bozorlik" inputmode="numeric" placeholder="0" oninput="calcC()" />
           </div>
 
-          <div class="sub-group">
-            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
-              <span class="sub-group-title" style="margin:0;"><span class="n">8)</span> Oshpaz xizmati (ism va berilgan pul)</span>
+          <div class="box">
+            <div class="box-head">
+              <span><b>8)</b> Oshpaz xizmati (ism va berilgan pul)</span>
               <button type="button" class="btn-add" onclick="addCCook()">+ Oshpaz</button>
             </div>
-            <div id="c-cooks-list"></div>
-            <div style="text-align:right; font-size:12px; font-weight:800; color:var(--c-primary);">
-              Oshpazlar jami: <span id="c-cooks-total">0</span> so‘m
+            <div id="c-cooks"></div>
+            <div class="muted" style="text-align:right; font-weight:800; color:var(--c-main);">
+              Oshpazlar jami: <span id="c-cooks-tot">0</span> so‘m
             </div>
           </div>
 
-          <div class="grid-2">
+          <div class="g2">
             <div class="field">
-              <label><span class="n">9)</span> Ofitsant xizmati</label>
+              <label><b>9)</b> Ofitsant xizmati</label>
               <input type="number" id="c-ofitsant" inputmode="numeric" placeholder="0" oninput="calcC()" />
             </div>
             <div class="field">
-              <label><span class="n">10)</span> Moyka xizmati</label>
+              <label><b>10)</b> Moyka xizmati</label>
               <input type="number" id="c-moyka" inputmode="numeric" placeholder="0" oninput="calcC()" />
             </div>
           </div>
 
-          <div class="grid-2">
+          <div class="g2">
             <div class="field">
-              <label><span class="n">11)</span> Dostavka xizmati</label>
+              <label><b>11)</b> Dostavka xizmati</label>
               <input type="number" id="c-dostavka" inputmode="numeric" placeholder="0" oninput="calcC()" />
             </div>
             <div class="field">
-              <label><span class="n">12)</span> Prokat Stul - Chinni xizmati</label>
-              <input type="number" id="c-prokat-x" inputmode="numeric" placeholder="0" oninput="calcC()" />
+              <label><b>12)</b> Prokat Stul - Chinni xizmati</label>
+              <input type="number" id="c-prokatx" inputmode="numeric" placeholder="0" oninput="calcC()" />
             </div>
           </div>
         </div>
 
-        <!-- 13–20 HISOB-KITOB, HOLAT, FIKR -->
-        <div class="calc-box">
-          <div class="sec-title">Hisob-kitob va Taqsimot (13–20)</div>
-          <div class="calc-line">
-            <span><span class="n">13)</span> <b>Jami xarajatlar</b></span>
-            <b id="c-out-xarajat" class="neg">0 so‘m</b>
-          </div>
-          <div class="calc-line">
-            <span><span class="n">14)</span> <b>Foyda</b></span>
-            <b id="c-out-foyda" class="pos">0 so‘m</b>
-          </div>
+        <div class="calc-panel">
+          <div class="title">Hisob-kitob va Holat (13–20)</div>
+          <div class="row-line"><span><b>13)</b> Jami xarajatlar</span><b id="c-r-xarajat" class="neg">0 so‘m</b></div>
+          <div class="row-line"><span><b>14)</b> Foyda</span><b id="c-r-foyda" class="pos">0 so‘m</b></div>
 
-          <div class="split-grid">
-            <div class="split-card">
-              <div class="lbl">15) Ehsonga 5%</div>
-              <div class="val" id="c-out-ehson">0 so‘m</div>
-            </div>
-            <div class="split-card">
-              <div class="lbl">16) Reklama 5%</div>
-              <div class="val" id="c-out-reklama">0 so‘m</div>
-            </div>
-            <div class="split-card">
-              <div class="lbl">17) Bank 70%</div>
-              <div class="val" id="c-out-bank">0 so‘m</div>
-            </div>
-            <div class="split-card">
-              <div class="lbl">18) Miraziz aka va Rasul 20%</div>
-              <div class="val" id="c-out-sherik">0 so‘m</div>
-            </div>
+          <div class="split-2">
+            <div class="s-box"><div class="k">15) Ehsonga 5%</div><div class="v" id="c-r-ehson">0 so‘m</div></div>
+            <div class="s-box"><div class="k">16) Reklama 5%</div><div class="v" id="c-r-reklama">0 so‘m</div></div>
+            <div class="s-box"><div class="k">17) Bank 70%</div><div class="v" id="c-r-bank">0 so‘m</div></div>
+            <div class="s-box"><div class="k">18) Miraziz aka va Rasul 20%</div><div class="v" id="c-r-sherik">0 so‘m</div></div>
           </div>
 
           <div class="field" style="margin-top:12px;">
-            <label><span class="n">19)</span> Holat</label>
+            <label><b>19)</b> Holat</label>
             <select id="c-holat">
               <option value="Kutilmoqda">1. Kutilmoqda</option>
               <option value="Yakunlangan">2. Yakunlangan</option>
@@ -641,20 +492,20 @@
             </select>
           </div>
 
-          <div class="field" style="margin-bottom:6px;">
-            <label><span class="n">20)</span> Fikr va mulohaza uchun</label>
-            <textarea id="c-fikr" placeholder="Tadbir haqida fikr, eslatma yoki mulohaza..."></textarea>
+          <div class="field">
+            <label><b>20)</b> Fikr va mulohaza uchun</label>
+            <textarea id="c-fikr" placeholder="Fikr va mulohaza..."></textarea>
           </div>
 
-          <button class="btn-main" onclick="saveCOrder()">Buyurtmani saqlash</button>
-          <button class="btn-sec hidden" id="c-btn-cancel" onclick="resetCForm()">Tahrirni bekor qilish</button>
+          <button class="btn-save" onclick="saveC()">Saqlash</button>
+          <button class="btn-cancel hidden" id="c-cancel-btn" onclick="resetCForm()">Bekor qilish</button>
         </div>
       </div>
 
-      <!-- C-LIST -->
-      <div id="cview-list" class="hidden">
+      <!-- 2. BUYURTMALAR -->
+      <div id="c-page-list" class="hidden">
         <div class="field">
-          <input type="text" id="c-search" placeholder="Mijoz, telefon yoki tadbir bo‘yicha qidirish..." oninput="renderCList()" />
+          <input type="text" id="c-q" placeholder="Qidiruv: mijoz, telefon, tadbir..." oninput="renderCList()" />
         </div>
         <div class="chips">
           <button class="chip active" onclick="setCFilter('ALL', this)">Barchasi</button>
@@ -662,48 +513,39 @@
           <button class="chip" onclick="setCFilter('Yakunlangan', this)">Yakunlangan</button>
           <button class="chip" onclick="setCFilter('Bekor qilingan', this)">Bekor qilingan</button>
         </div>
-        <div id="c-orders-list"></div>
+        <div id="c-list-box"></div>
       </div>
 
-      <!-- C-STATS & GRAPH -->
-      <div id="cview-stats" class="hidden">
+      <!-- 3. 1 OYLIK GRAFIK -->
+      <div id="c-page-grafik" class="hidden">
         <div class="card">
-          <div class="sec-title">
-            <span>1 Oylik Statistika</span>
-            <input type="month" id="c-stat-month" style="width:auto; padding:6px 8px; font-size:12px;" onchange="renderCStats()" />
+          <div class="title">
+            <span>1 Oylik Grafik</span>
+            <input type="month" id="c-month-picker" style="width:auto; padding:6px 8px; font-size:12px;" onchange="renderCGrafik()" />
           </div>
-          <div class="mini-stats">
-            <div><span>Buyurtmalar</span><b id="cs-cnt">0 ta</b></div>
-            <div><span>Tushum</span><b id="cs-rev">0</b></div>
-            <div><span>Foyda</span><b id="cs-prof" class="pos">0</b></div>
+          <div class="nums-3">
+            <div><span>Zakazlar</span><b id="cg-cnt">0 ta</b></div>
+            <div><span>Kelishilgan</span><b id="cg-rev">0</b></div>
+            <div><span>Foyda</span><b id="cg-prof" class="pos">0</b></div>
           </div>
-          <div class="calc-line"><span>13) Jami xarajatlar:</span><b id="cs-exp" class="neg">0 so‘m</b></div>
-          <div class="calc-line"><span>15) Ehsonga 5%:</span><b id="cs-ehson">0 so‘m</b></div>
-          <div class="calc-line"><span>16) Reklama 5%:</span><b id="cs-rek">0 so‘m</b></div>
-          <div class="calc-line"><span>17) Bank 70%:</span><b id="cs-bank">0 so‘m</b></div>
-          <div class="calc-line"><span>18) Miraziz aka va Rasul 20%:</span><b id="cs-sherik">0 so‘m</b></div>
-        </div>
-
-        <div class="card">
-          <div class="sec-title">Tanlangan oy grafik ko‘rinishi</div>
-          <div id="c-bars" class="chart-wrap"></div>
+          <div id="c-grafik-bars"></div>
         </div>
       </div>
 
-      <!-- C-ARCHIVE & BACKUP -->
-      <div id="cview-archive" class="hidden">
+      <!-- 4. ARXIV (HAR OY KALENDAR BO'YICHA SAQLANADI) -->
+      <div id="c-page-arxiv" class="hidden">
         <div class="card">
-          <div class="sec-title">Oylik Arxiv (Catering)</div>
-          <p style="font-size:12px; color:var(--muted); margin-top:-4px;">Har bir oy bo‘yicha arxivlangan natijalar. Bosib, o‘sha oy statistikasini oching.</p>
-          <div id="c-archive-list"></div>
+          <div class="title">Oylik Arxiv (Kalendar bo‘yicha)</div>
+          <div class="muted" style="margin-bottom:10px;">Har oyning grafigi va natijasi shu yerda saqlanib turadi. Oy ustiga bosing.</div>
+          <div id="c-arxiv-box"></div>
         </div>
         <div class="card">
-          <div class="sec-title">Backup / Eksport</div>
-          <div class="grid-2">
-            <button class="btn-main" style="margin:0;" onclick="exportCCSV()">CSV yuklash</button>
-            <button class="btn-sec" style="margin:0;" onclick="exportCJSON()">JSON Backup</button>
+          <div class="title">Nusxa olish / Tiklash</div>
+          <div class="g2">
+            <button class="btn-save" style="margin:0;" onclick="exportCCSV()">CSV yuklash</button>
+            <button class="btn-cancel" style="margin:0;" onclick="exportCJSON()">JSON nusxa</button>
           </div>
-          <label class="btn-sec" style="display:block; text-align:center; margin-top:8px;">
+          <label class="btn-cancel" style="display:block; text-align:center; margin-top:8px;">
             JSON dan tiklash
             <input type="file" accept=".json" style="display:none;" onchange="importCJSON(event)" />
           </label>
@@ -713,155 +555,87 @@
   </div>
 
   <!-- ===================================================================== -->
-  <!-- 2-SAHIFA: PROKAT IJARASI (1–16 BANDLAR + GRAFIK + 1 OYLIK STAT + ARXIV) -->
+  <!-- PROKAT (1–16)                                                         -->
   <!-- ===================================================================== -->
-  <div id="section-prokat" class="prokat-theme hidden">
-    <div class="module-header">
-      <div class="module-top">
-        <div class="module-title">Prokat Ijarasi (1–16)</div>
-        <button class="btn-plus" onclick="resetPForm(); setPSub('form');">+ Yangi prokat</button>
-      </div>
-      <div class="subtabs">
-        <button class="subtab active" id="psub-form" onclick="setPSub('form')">Kiritish & Hisob</button>
-        <button class="subtab" id="psub-list" onclick="setPSub('list')">Zakazlar (<span id="p-count">0</span>)</button>
-        <button class="subtab" id="psub-stats" onclick="setPSub('stats')">1 Oylik Stat & Grafik</button>
-        <button class="subtab" id="psub-archive" onclick="setPSub('archive')">Arxiv & Backup</button>
+  <div id="sec-prokat" class="p-theme hidden">
+    <div class="sub-header">
+      <div class="sub-row">
+        <button class="sub-btn active" id="p-tab-zakaz" onclick="openPTab('zakaz')">Zakaz</button>
+        <button class="sub-btn" id="p-tab-list" onclick="openPTab('list')">Zakazlar (<span id="p-cnt-badge">0</span>)</button>
+        <button class="sub-btn" id="p-tab-grafik" onclick="openPTab('grafik')">1 Oylik Grafik</button>
+        <button class="sub-btn" id="p-tab-arxiv" onclick="openPTab('arxiv')">Arxiv</button>
       </div>
     </div>
 
-    <div class="container">
-      <!-- P-FORM -->
-      <div id="pview-form">
+    <div class="wrap">
+      <!-- 1. PROKAT ZAKAZ (1–16) -->
+      <div id="p-page-zakaz">
         <div class="card">
-          <div class="sec-title"><span id="p-form-title">Prokat ma’lumotlari (1–9)</span></div>
-          <input type="hidden" id="p-edit-id" value="" />
+          <div class="title"><span id="p-form-lbl">Prokat zakaz (1–9)</span></div>
+          <input type="hidden" id="p-edit-id" />
 
-          <div class="grid-3">
-            <div class="field">
-              <label><span class="n">1)</span> Ismi</label>
-              <input type="text" id="p-ism" placeholder="Mijoz ismi" />
-            </div>
-            <div class="field">
-              <label><span class="n">1)</span> Nomeri</label>
-              <input type="tel" id="p-nomer" placeholder="+998 90 ..." />
-            </div>
-            <div class="field">
-              <label><span class="n">1)</span> Sanasi</label>
-              <input type="date" id="p-sana" />
+          <div class="g3">
+            <div class="field"><label><b>1)</b> Ismi</label><input type="text" id="p-ism" placeholder="Ism" /></div>
+            <div class="field"><label><b>1)</b> Nomeri</label><input type="tel" id="p-nomer" placeholder="+998..." /></div>
+            <div class="field"><label><b>1)</b> Sanasi</label><input type="date" id="p-sana" /></div>
+          </div>
+
+          <div class="g2">
+            <div class="field"><label><b>2)</b> Manzil (yozma)</label><input type="text" id="p-manzil" placeholder="Manzil" /></div>
+            <div class="field"><label><b>3)</b> Odam soni</label><input type="number" id="p-odam" inputmode="numeric" placeholder="0" /></div>
+          </div>
+
+          <div class="box">
+            <div class="box-head"><b>4)</b> Pasuda soni</div>
+            <div class="g3">
+              <div class="field" style="margin:0;"><label>Tilla pasuda</label><input type="number" id="p-pt" inputmode="numeric" placeholder="0" /></div>
+              <div class="field" style="margin:0;"><label>Oq pasuda</label><input type="number" id="p-po" inputmode="numeric" placeholder="0" /></div>
+              <div class="field" style="margin:0;"><label>Yengi pasuda</label><input type="number" id="p-py" inputmode="numeric" placeholder="0" /></div>
             </div>
           </div>
 
-          <div class="grid-2">
-            <div class="field">
-              <label><span class="n">2)</span> Manzil (yozma tarzda)</label>
-              <input type="text" id="p-manzil" placeholder="Tuman, ko‘cha, mo‘ljal" />
-            </div>
-            <div class="field">
-              <label><span class="n">3)</span> Odam soni</label>
-              <input type="number" id="p-odam" inputmode="numeric" placeholder="0" />
+          <div class="box">
+            <div class="box-head"><b>5)</b> O‘rtasiga nojkalar</div>
+            <div class="g3">
+              <div class="field" style="margin:0;"><label>Xrustal</label><input type="number" id="p-nx" inputmode="numeric" placeholder="0" /></div>
+              <div class="field" style="margin:0;"><label>Quyosh</label><input type="number" id="p-nq" inputmode="numeric" placeholder="0" /></div>
+              <div class="field" style="margin:0;"><label>Tilla</label><input type="number" id="p-nt" inputmode="numeric" placeholder="0" /></div>
             </div>
           </div>
 
-          <div class="sub-group">
-            <div class="sub-group-title"><span class="n">4)</span> Pasuda soni</div>
-            <div class="grid-3">
-              <div class="field" style="margin:0;">
-                <label>Tilla pasuda</label>
-                <input type="number" id="p-pasuda-tilla" inputmode="numeric" placeholder="0" />
-              </div>
-              <div class="field" style="margin:0;">
-                <label>Oq pasuda</label>
-                <input type="number" id="p-pasuda-oq" inputmode="numeric" placeholder="0" />
-              </div>
-              <div class="field" style="margin:0;">
-                <label>Yengi pasuda</label>
-                <input type="number" id="p-pasuda-yengi" inputmode="numeric" placeholder="0" />
-              </div>
+          <div class="box">
+            <div class="box-head"><b>6)</b> Stul soni</div>
+            <div class="g2">
+              <div class="field" style="margin:0;"><label>Koja</label><input type="number" id="p-sk" inputmode="numeric" placeholder="0" /></div>
+              <div class="field" style="margin:0;"><label>Barhit</label><input type="number" id="p-sb" inputmode="numeric" placeholder="0" /></div>
             </div>
           </div>
 
-          <div class="sub-group">
-            <div class="sub-group-title"><span class="n">5)</span> O‘rtasiga nojkalar</div>
-            <div class="grid-3">
-              <div class="field" style="margin:0;">
-                <label>Xrustal</label>
-                <input type="number" id="p-nojka-xrustal" inputmode="numeric" placeholder="0" />
-              </div>
-              <div class="field" style="margin:0;">
-                <label>Quyosh</label>
-                <input type="number" id="p-nojka-quyosh" inputmode="numeric" placeholder="0" />
-              </div>
-              <div class="field" style="margin:0;">
-                <label>Tilla</label>
-                <input type="number" id="p-nojka-tilla" inputmode="numeric" placeholder="0" />
-              </div>
-            </div>
+          <div class="g2">
+            <div class="field"><label><b>7)</b> Kelishilgan summa</label><input type="number" id="p-summa" inputmode="numeric" placeholder="0" oninput="calcP()" /></div>
+            <div class="field"><label><b>9)</b> Xarajatlar (Dostavka, Yo‘lkira)</label><input type="number" id="p-xarajat" inputmode="numeric" placeholder="0" oninput="calcP()" /></div>
           </div>
 
-          <div class="sub-group">
-            <div class="sub-group-title"><span class="n">6)</span> Stul soni</div>
-            <div class="grid-2">
-              <div class="field" style="margin:0;">
-                <label>Koja</label>
-                <input type="number" id="p-stul-koja" inputmode="numeric" placeholder="0" />
-              </div>
-              <div class="field" style="margin:0;">
-                <label>Barhit</label>
-                <input type="number" id="p-stul-barhit" inputmode="numeric" placeholder="0" />
-              </div>
-            </div>
-          </div>
-
-          <div class="grid-2">
-            <div class="field">
-              <label><span class="n">7)</span> Kelishilgan summa (yozma / raqam)</label>
-              <input type="number" id="p-summa" inputmode="numeric" placeholder="0" oninput="calcP()" />
-            </div>
-            <div class="field">
-              <label><span class="n">9)</span> Xarajatlar (Dostavka va Yo‘lkira)</label>
-              <input type="number" id="p-xarajat" inputmode="numeric" placeholder="0" oninput="calcP()" />
-            </div>
-          </div>
-
-          <div class="field" style="margin-bottom:4px;">
-            <label><span class="n">8)</span> Singan pasuda (Ro‘yxati yozma)</label>
-            <textarea id="p-singan" placeholder="Masalan: 3 ta oq likopcha, 1 ta xrustal nojka..."></textarea>
+          <div class="field">
+            <label><b>8)</b> Singan pasuda (Ro‘yxati yozma)</label>
+            <textarea id="p-singan" placeholder="Singan pasuda ro‘yxati..."></textarea>
           </div>
         </div>
 
-        <!-- 10–16 FOYDA, FOIZLAR, HOLAT -->
-        <div class="calc-box">
-          <div class="sec-title">Hisob-kitob, Taqsimot va Holat (10–16)</div>
-          <div class="calc-line">
-            <span><span class="n">10)</span> <b>Foyda</b> (7-summa − 9-xarajat)</span>
-            <b id="p-out-foyda" class="pos">0 so‘m</b>
+        <div class="calc-panel">
+          <div class="title">Hisob-kitob va Holat (10–16)</div>
+          <div class="row-line"><span><b>10)</b> Foyda</span><b id="p-r-foyda" class="pos">0 so‘m</b></div>
+
+          <div class="split-2">
+            <div class="s-box"><div class="k">11) Akbar oylik 17.5%</div><div class="v" id="p-r-akbar">0 so‘m</div></div>
+            <div class="s-box"><div class="k">12) Shukur oylik 17.5%</div><div class="v" id="p-r-shukur">0 so‘m</div></div>
+            <div class="s-box"><div class="k">13) Texnik xarajatlar 2%</div><div class="v" id="p-r-texnik">0 so‘m</div></div>
+            <div class="s-box"><div class="k">14) Target reklamasi 5%</div><div class="v" id="p-r-target">0 so‘m</div></div>
+            <div class="s-box" style="grid-column:span 2;"><div class="k">15) Sof foyda Bank 60%</div><div class="v" id="p-r-bank">0 so‘m</div></div>
           </div>
 
-          <div class="split-grid">
-            <div class="split-card">
-              <div class="lbl">11) Akbar oylik 17.5%</div>
-              <div class="val" id="p-out-akbar">0 so‘m</div>
-            </div>
-            <div class="split-card">
-              <div class="lbl">12) Shukur oylik 17.5%</div>
-              <div class="val" id="p-out-shukur">0 so‘m</div>
-            </div>
-            <div class="split-card">
-              <div class="lbl">13) Texnik xarajatlar 2%</div>
-              <div class="val" id="p-out-texnik">0 so‘m</div>
-            </div>
-            <div class="split-card">
-              <div class="lbl">14) Target reklamasi 5%</div>
-              <div class="val" id="p-out-target">0 so‘m</div>
-            </div>
-            <div class="split-card" style="grid-column: span 2;">
-              <div class="lbl">15) Sof foyda Bank 60%</div>
-              <div class="val" id="p-out-bank">0 so‘m</div>
-            </div>
-          </div>
-
-          <div class="field" style="margin-top:12px; margin-bottom:6px;">
-            <label><span class="n">16)</span> Holat</label>
+          <div class="field" style="margin-top:12px;">
+            <label><b>16)</b> Holat</label>
             <select id="p-holat">
               <option value="Jarayonda">Jarayonda</option>
               <option value="Tugatildi">Tugatildi</option>
@@ -869,15 +643,15 @@
             </select>
           </div>
 
-          <button class="btn-main" onclick="savePOrder()">Prokat zakazini saqlash</button>
-          <button class="btn-sec hidden" id="p-btn-cancel" onclick="resetPForm()">Tahrirni bekor qilish</button>
+          <button class="btn-save" onclick="saveP()">Saqlash</button>
+          <button class="btn-cancel hidden" id="p-cancel-btn" onclick="resetPForm()">Bekor qilish</button>
         </div>
       </div>
 
-      <!-- P-LIST -->
-      <div id="pview-list" class="hidden">
+      <!-- 2. PROKAT ZAKAZLAR -->
+      <div id="p-page-list" class="hidden">
         <div class="field">
-          <input type="text" id="p-search" placeholder="Ism, nomer, manzil yoki singan pasuda bo‘yicha qidirish..." oninput="renderPList()" />
+          <input type="text" id="p-q" placeholder="Qidiruv: ism, nomer, manzil, singan..." oninput="renderPList()" />
         </div>
         <div class="chips">
           <button class="chip active" onclick="setPFilter('ALL', this)">Barchasi</button>
@@ -885,49 +659,39 @@
           <button class="chip" onclick="setPFilter('Tugatildi', this)">Tugatildi</button>
           <button class="chip" onclick="setPFilter('Bekor qilindi', this)">Bekor qilindi</button>
         </div>
-        <div id="p-orders-list"></div>
+        <div id="p-list-box"></div>
       </div>
 
-      <!-- P-STATS & GRAPH -->
-      <div id="pview-stats" class="hidden">
+      <!-- 3. PROKAT 1 OYLIK GRAFIK -->
+      <div id="p-page-grafik" class="hidden">
         <div class="card">
-          <div class="sec-title">
-            <span>1 Oylik Prokat Statistika</span>
-            <input type="month" id="p-stat-month" style="width:auto; padding:6px 8px; font-size:12px;" onchange="renderPStats()" />
+          <div class="title">
+            <span>1 Oylik Grafik</span>
+            <input type="month" id="p-month-picker" style="width:auto; padding:6px 8px; font-size:12px;" onchange="renderPGrafik()" />
           </div>
-          <div class="mini-stats">
-            <div><span>Zakazlar</span><b id="ps-cnt">0 ta</b></div>
-            <div><span>Kelishilgan</span><b id="ps-rev">0</b></div>
-            <div><span>Foyda</span><b id="ps-prof" class="pos">0</b></div>
+          <div class="nums-3">
+            <div><span>Zakazlar</span><b id="pg-cnt">0 ta</b></div>
+            <div><span>Kelishilgan</span><b id="pg-rev">0</b></div>
+            <div><span>Foyda</span><b id="pg-prof" class="pos">0</b></div>
           </div>
-          <div class="calc-line"><span>9) Dostavka + Yo‘lkira:</span><b id="ps-exp" class="neg">0 so‘m</b></div>
-          <div class="calc-line"><span>11) Akbar oylik 17.5%:</span><b id="ps-akbar">0 so‘m</b></div>
-          <div class="calc-line"><span>12) Shukur oylik 17.5%:</span><b id="ps-shukur">0 so‘m</b></div>
-          <div class="calc-line"><span>13) Texnik xarajatlar 2%:</span><b id="ps-texnik">0 so‘m</b></div>
-          <div class="calc-line"><span>14) Target reklamasi 5%:</span><b id="ps-target">0 so‘m</b></div>
-          <div class="calc-line"><span>15) Sof foyda Bank 60%:</span><b id="ps-bank">0 so‘m</b></div>
-        </div>
-
-        <div class="card">
-          <div class="sec-title">Tanlangan oy grafik ko‘rinishi</div>
-          <div id="p-bars" class="chart-wrap"></div>
+          <div id="p-grafik-bars"></div>
         </div>
       </div>
 
-      <!-- P-ARCHIVE & BACKUP -->
-      <div id="pview-archive" class="hidden">
+      <!-- 4. PROKAT ARXIV -->
+      <div id="p-page-arxiv" class="hidden">
         <div class="card">
-          <div class="sec-title">Oylik Arxiv (Prokat)</div>
-          <p style="font-size:12px; color:var(--muted); margin-top:-4px;">Oy bo‘yicha saqlangan arxivlar. Bosib, o‘sha oy statistikasini oching.</p>
-          <div id="p-archive-list"></div>
+          <div class="title">Oylik Arxiv (Kalendar bo‘yicha)</div>
+          <div class="muted" style="margin-bottom:10px;">Har oyning grafigi shu yerda saqlanib turadi. Oy ustiga bosing.</div>
+          <div id="p-arxiv-box"></div>
         </div>
         <div class="card">
-          <div class="sec-title">Backup / Eksport</div>
-          <div class="grid-2">
-            <button class="btn-main" style="margin:0;" onclick="exportPCSV()">CSV yuklash</button>
-            <button class="btn-sec" style="margin:0;" onclick="exportPJSON()">JSON Backup</button>
+          <div class="title">Nusxa olish / Tiklash</div>
+          <div class="g2">
+            <button class="btn-save" style="margin:0;" onclick="exportPCSV()">CSV yuklash</button>
+            <button class="btn-cancel" style="margin:0;" onclick="exportPJSON()">JSON nusxa</button>
           </div>
-          <label class="btn-sec" style="display:block; text-align:center; margin-top:8px;">
+          <label class="btn-cancel" style="display:block; text-align:center; margin-top:8px;">
             JSON dan tiklash
             <input type="file" accept=".json" style="display:none;" onchange="importPJSON(event)" />
           </label>
@@ -936,55 +700,226 @@
     </div>
   </div>
 
-  <div class="toast" id="toast">Saqlandi!</div>
+  <div class="toast" id="toast">Saqlandi</div>
 
   <script>
-    const C_KEY = 'catering_20_v1';
-    const P_KEY = 'prokat_16_v1';
+    const C_STORE = 'zp_catering_v3';
+    const P_STORE = 'zp_prokat_v3';
+    const C_ARCH_STORE = 'zp_c_archive_v3';
+    const P_ARCH_STORE = 'zp_p_archive_v3';
 
-    let cOrders = JSON.parse(localStorage.getItem(C_KEY) || '[]');
-    let pOrders = JSON.parse(localStorage.getItem(P_KEY) || '[]');
+    let cData = JSON.parse(localStorage.getItem(C_STORE) || '[]');
+    let pData = JSON.parse(localStorage.getItem(P_STORE) || '[]');
+    let cArch = JSON.parse(localStorage.getItem(C_ARCH_STORE) || '{}');
+    let pArch = JSON.parse(localStorage.getItem(P_ARCH_STORE) || '{}');
+
     let cFilter = 'ALL';
     let pFilter = 'ALL';
 
-    function fmt(n) {
-      return Math.round(Number(n) || 0).toLocaleString('ru-RU') + " so‘m";
-    }
-    function shortNum(n) {
-      return Math.round(Number(n) || 0).toLocaleString('ru-RU');
-    }
-    function toast(msg) {
-      const el = document.getElementById('toast');
-      el.textContent = msg;
-      el.classList.add('show');
-      setTimeout(() => el.classList.remove('show'), 2100);
-    }
-    function todayStr() {
-      return new Date().toISOString().slice(0, 10);
-    }
-    function monthStr() {
-      return new Date().toISOString().slice(0, 7);
+    function money(n) { return Math.round(Number(n) || 0).toLocaleString('ru-RU') + " so‘m"; }
+    function num(n) { return Math.round(Number(n) || 0).toLocaleString('ru-RU'); }
+    function today() { return new Date().toISOString().slice(0, 10); }
+    function curMonth() { return new Date().toISOString().slice(0, 7); }
+
+    function notify(msg) {
+      const t = document.getElementById('toast');
+      t.textContent = msg;
+      t.classList.add('show');
+      setTimeout(() => t.classList.remove('show'), 2000);
     }
 
-    function switchMode(mode) {
-      const isC = mode === 'catering';
-      document.getElementById('section-catering').classList.toggle('hidden', !isC);
-      document.getElementById('section-prokat').classList.toggle('hidden', isC);
-      document.getElementById('mode-catering').className = 'mode-btn' + (isC ? ' active-catering' : '');
-      document.getElementById('mode-prokat').className = 'mode-btn' + (!isC ? ' active-prokat' : '');
+    function openSection(sec) {
+      const isC = sec === 'catering';
+      document.getElementById('sec-catering').classList.toggle('hidden', !isC);
+      document.getElementById('sec-prokat').classList.toggle('hidden', isC);
+      document.getElementById('btn-sec-catering').className = 'nav-btn' + (isC ? ' c-active' : '');
+      document.getElementById('btn-sec-prokat').className = 'nav-btn' + (!isC ? ' p-active' : '');
       window.scrollTo({ top: 0, behavior: 'smooth' });
     }
 
-    function setCSub(sub) {
-      ['form', 'list', 'stats', 'archive'].forEach(s => {
-        document.getElementById('cview-' + s).classList.toggle('hidden', s !== sub);
-        document.getElementById('csub-' + s).classList.toggle('active', s === sub);
+    function openCTab(tab) {
+      ['zakaz', 'list', 'grafik', 'arxiv'].forEach(t => {
+        document.getElementById('c-page-' + t).classList.toggle('hidden', t !== tab);
+        document.getElementById('c-tab-' + t).classList.toggle('active', t === tab);
       });
-      if (sub === 'stats') renderCStats();
-      if (sub === 'archive') renderCArchive();
+      if (tab === 'grafik') renderCGrafik();
+      if (tab === 'arxiv') renderCArxiv();
     }
 
-    function setPSub(sub) {
-      ['form', 'list', 'stats', 'archive'].forEach(s => {
-        document.getElementById('pview-' + s).classList.toggle('hidden', s !== sub);
-        document.get
+    function openPTab(tab) {
+      ['zakaz', 'list', 'grafik', 'arxiv'].forEach(t => {
+        document.getElementById('p-page-' + t).classList.toggle('hidden', t !== tab);
+        document.getElementById('p-tab-' + t).classList.toggle('active', t === tab);
+      });
+      if (tab === 'grafik') renderPGrafik();
+      if (tab === 'arxiv') renderPArxiv();
+    }
+
+    /* ---------------- CATERING ---------------- */
+    function addCCook(name = '', amt = '') {
+      const div = document.createElement('div');
+      div.className = 'cook-row';
+      div.innerHTML = `
+        <input type="text" class="cc-name" placeholder="Oshpaz ismi" value="${name}" />
+        <input type="number" class="cc-amt" inputmode="numeric" placeholder="Berilgan pul" value="${amt}" oninput="calcC()" />
+        <button type="button" class="btn-x" onclick="this.parentElement.remove(); calcC();">✕</button>
+      `;
+      document.getElementById('c-cooks').appendChild(div);
+      calcC();
+    }
+
+    function readCCooks() {
+      let arr = [], tot = 0;
+      document.querySelectorAll('#c-cooks .cook-row').forEach(r => {
+        const n = r.querySelector('.cc-name').value.trim();
+        const a = Number(r.querySelector('.cc-amt').value) || 0;
+        if (n || a > 0) { arr.push({ name: n || 'Oshpaz', amount: a }); tot += a; }
+      });
+      return { arr, tot };
+    }
+
+    function calcC() {
+      const summa = Number(document.getElementById('c-summa').value) || 0;
+      const bozorlik = Number(document.getElementById('c-bozorlik').value) || 0;
+      const cooks = readCCooks();
+      document.getElementById('c-cooks-tot').textContent = num(cooks.tot);
+
+      const ofitsant = Number(document.getElementById('c-ofitsant').value) || 0;
+      const moyka = Number(document.getElementById('c-moyka').value) || 0;
+      const dostavka = Number(document.getElementById('c-dostavka').value) || 0;
+      const prokatx = Number(document.getElementById('c-prokatx').value) || 0;
+
+      const xarajat = bozorlik + cooks.tot + ofitsant + moyka + dostavka + prokatx;
+      const foyda = summa - xarajat;
+      const base = foyda > 0 ? foyda : 0;
+
+      const ehson = base * 0.05;
+      const reklama = base * 0.05;
+      const bank = base * 0.70;
+      const sherik = base * 0.20;
+
+      document.getElementById('c-r-xarajat').textContent = money(xarajat);
+      const fe = document.getElementById('c-r-foyda');
+      fe.textContent = money(foyda);
+      fe.className = foyda >= 0 ? 'pos' : 'neg';
+
+      document.getElementById('c-r-ehson').textContent = money(ehson);
+      document.getElementById('c-r-reklama').textContent = money(reklama);
+      document.getElementById('c-r-bank').textContent = money(bank);
+      document.getElementById('c-r-sherik').textContent = money(sherik);
+
+      return { summa, bozorlik, cooks, ofitsant, moyka, dostavka, prokatx, xarajat, foyda, ehson, reklama, bank, sherik };
+    }
+
+    function syncCArchive() {
+      const map = {};
+      cData.forEach(o => {
+        if (o.holat === 'Bekor qilingan') return;
+        const m = (o.sana || '').slice(0, 7);
+        if (!m) return;
+        if (!map[m]) map[m] = { month: m, count: 0, rev: 0, exp: 0, prof: 0, ehson: 0, reklama: 0, bank: 0, sherik: 0, updatedAt: today() };
+        map[m].count += 1;
+        map[m].rev += Number(o.summa) || 0;
+        map[m].exp += Number(o.xarajat) || 0;
+        map[m].prof += Number(o.foyda) || 0;
+        map[m].ehson += Number(o.ehson) || 0;
+        map[m].reklama += Number(o.reklama) || 0;
+        map[m].bank += Number(o.bank) || 0;
+        map[m].sherik += Number(o.sherik) || 0;
+      });
+      cArch = map;
+      localStorage.setItem(C_ARCH_STORE, JSON.stringify(cArch));
+    }
+
+    function saveC() {
+      const mijoz = document.getElementById('c-mijoz').value.trim();
+      if (!mijoz) { alert("Mijoz ismini kiriting"); return; }
+      const c = calcC();
+      const editId = document.getElementById('c-edit-id').value;
+      const sana = document.getElementById('c-sana').value || today();
+
+      const item = {
+        id: editId ? Number(editId) : Date.now(),
+        tadbir: document.getElementById('c-tadbir').value,
+        sana,
+        vaqt: document.getElementById('c-vaqt').value,
+        mijoz,
+        tel: document.getElementById('c-tel').value.trim(),
+        mehmon: Number(document.getElementById('c-mehmon').value) || 0,
+        menu: document.getElementById('c-menu').value,
+        summa: c.summa,
+        bozorlik: c.bozorlik,
+        oshpazlar: c.cooks.arr,
+        oshpazJami: c.cooks.tot,
+        ofitsant: c.ofitsant,
+        moyka: c.moyka,
+        dostavka: c.dostavka,
+        prokatx: c.prokatx,
+        xarajat: c.xarajat,
+        foyda: c.foyda,
+        ehson: c.ehson,
+        reklama: c.reklama,
+        bank: c.bank,
+        sherik: c.sherik,
+        holat: document.getElementById('c-holat').value,
+        fikr: document.getElementById('c-fikr').value.trim()
+      };
+
+      if (editId) {
+        const idx = cData.findIndex(x => x.id === Number(editId));
+        if (idx > -1) cData[idx] = item;
+      } else {
+        cData.unshift(item);
+      }
+
+      localStorage.setItem(C_STORE, JSON.stringify(cData));
+      syncCArchive();
+      refreshC();
+      resetCForm();
+      openCTab('list');
+      notify("Zakaz saqlandi");
+    }
+
+    function editC(id) {
+      const o = cData.find(x => x.id === id);
+      if (!o) return;
+      document.getElementById('c-edit-id').value = o.id;
+      document.getElementById('c-form-lbl').textContent = "Zakazni tahrirlash";
+      document.getElementById('c-cancel-btn').classList.remove('hidden');
+
+      document.getElementById('c-tadbir').value = o.tadbir;
+      document.getElementById('c-sana').value = o.sana;
+      document.getElementById('c-vaqt').value = o.vaqt || '12:00';
+      document.getElementById('c-mijoz').value = o.mijoz;
+      document.getElementById('c-tel').value = o.tel || '';
+      document.getElementById('c-mehmon').value = o.mehmon || '';
+      document.getElementById('c-menu').value = o.menu;
+      document.getElementById('c-summa').value = o.summa || '';
+      document.getElementById('c-bozorlik').value = o.bozorlik || '';
+      document.getElementById('c-ofitsant').value = o.ofitsant || '';
+      document.getElementById('c-moyka').value = o.moyka || '';
+      document.getElementById('c-dostavka').value = o.dostavka || '';
+      document.getElementById('c-prokatx').value = o.prokatx || '';
+      document.getElementById('c-holat').value = o.holat;
+      document.getElementById('c-fikr').value = o.fikr || '';
+
+      const box = document.getElementById('c-cooks');
+      box.innerHTML = '';
+      if (o.oshpazlar && o.oshpazlar.length) o.oshpazlar.forEach(k => addCCook(k.name, k.amount));
+      else addCCook();
+
+      calcC();
+      openCTab('zakaz');
+    }
+
+    function delC(id) {
+      if (!confirm("O‘chirilsinmi?")) return;
+      cData = cData.filter(x => x.id !== id);
+      localStorage.setItem(C_STORE, JSON.stringify(cData));
+      syncCArchive();
+      refreshC();
+      notify("O‘chirildi");
+    }
+
+    function resetCForm() {
+      document
