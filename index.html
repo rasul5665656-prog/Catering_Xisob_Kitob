@@ -5,74 +5,44 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <title>Catering Hisob-Kitob</title>
   <style>
-    :root {
-      --bg: #eef3f0;
-      --surface: #ffffff;
-      --surface-soft: #f6faf8;
-      --primary: #0f5132;
-      --primary-2: #198754;
-      --primary-tint: #e6f4ec;
-      --ink: #132019;
-      --muted: #55675e;
-      --line: #d4e0d9;
-      --danger: #c92a2a;
-      --danger-tint: #fff5f5;
-      --warn-tint: #fef3c7;
-      --radius: 15px;
-    }
-
-    * {
-      box-sizing: border-box;
-      -webkit-tap-highlight-color: transparent;
-    }
-
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
     body {
       margin: 0;
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-      background: var(--bg);
-      color: var(--ink);
-      padding-bottom: 64px;
+      background: #eef3f0;
+      color: #132019;
+      padding-bottom: 70px;
     }
-
     .header {
-      background: linear-gradient(135deg, #0b3d26 0%, #146c43 100%);
+      background: #0f5132;
       color: #fff;
-      padding: 12px 12px 10px;
+      padding: 12px;
       position: sticky;
       top: 0;
       z-index: 100;
-      box-shadow: 0 3px 12px rgba(0, 0, 0, 0.16);
     }
-
     .header-top {
       display: flex;
       justify-content: space-between;
       align-items: center;
       margin-bottom: 8px;
     }
-
-    .app-title {
-      font-size: 17px;
-      font-weight: 800;
-    }
-
+    .app-title { font-size: 17px; font-weight: 800; }
     .app-sub {
       font-size: 11px;
-      background: rgba(255, 255, 255, 0.18);
+      background: rgba(255,255,255,0.2);
       padding: 3px 9px;
       border-radius: 999px;
       font-weight: 700;
     }
-
     .tabs {
       display: grid;
       grid-template-columns: repeat(4, 1fr);
       gap: 6px;
     }
-
     .tab-btn {
       border: none;
-      background: rgba(255, 255, 255, 0.15);
+      background: rgba(255,255,255,0.16);
       color: #fff;
       padding: 10px 4px;
       border-radius: 10px;
@@ -80,28 +50,12 @@
       font-weight: 800;
       cursor: pointer;
     }
-
-    .tab-btn.active {
-      background: #ffffff;
-      color: var(--primary);
-    }
-
-    .wrap {
-      max-width: 640px;
-      margin: 0 auto;
-      padding: 12px;
-    }
-
-    .panel {
-      display: none;
-    }
-
-    .panel.active {
-      display: block;
-    }
-
+    .tab-btn.active { background: #fff; color: #0f5132; }
+    .wrap { max-width: 640px; margin: 0 auto; padding: 12px; }
+    .panel { display: none; }
+    .panel.active { display: block; }
     .alert-box {
-      background: var(--warn-tint);
+      background: #fef3c7;
       border: 1px solid #f59e0b;
       color: #78350f;
       border-radius: 12px;
@@ -110,24 +64,17 @@
       font-size: 13px;
       font-weight: 700;
     }
-
     .card {
-      background: var(--surface);
-      border: 1px solid var(--line);
-      border-radius: var(--radius);
+      background: #fff;
+      border: 1px solid #d4e0d9;
+      border-radius: 15px;
       padding: 14px;
       margin-bottom: 12px;
-      box-shadow: 0 3px 12px rgba(15, 81, 50, 0.05);
     }
-
-    .card.summary-card {
-      background: var(--primary-tint);
-      border-color: #b7dec9;
-    }
-
+    .card.summary-card { background: #e6f4ec; border-color: #b7dec9; }
     .stage-pill {
       display: inline-block;
-      background: var(--primary);
+      background: #0f5132;
       color: #fff;
       font-size: 11px;
       font-weight: 800;
@@ -135,7 +82,6 @@
       border-radius: 999px;
       margin-bottom: 8px;
     }
-
     .card-head {
       display: flex;
       justify-content: space-between;
@@ -143,57 +89,27 @@
       gap: 8px;
       margin-bottom: 12px;
     }
-
-    .card-title {
-      margin: 0;
-      font-size: 16px;
-      font-weight: 800;
-      color: var(--primary);
-    }
-
-    .row-2 {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 10px;
-    }
-
-    .field {
-      margin-bottom: 10px;
-    }
-
-    .field label {
-      display: block;
-      font-size: 12px;
-      font-weight: 700;
-      color: var(--ink);
-      margin-bottom: 5px;
-    }
-
+    .card-title { margin: 0; font-size: 16px; font-weight: 800; color: #0f5132; }
+    .row-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    .field { margin-bottom: 10px; }
+    .field label { display: block; font-size: 12px; font-weight: 700; margin-bottom: 5px; }
     input, select, textarea {
       width: 100%;
       padding: 10px 11px;
       border: 1px solid #c5d5cc;
       border-radius: 10px;
-      background: var(--surface-soft);
-      color: var(--ink);
+      background: #f6faf8;
+      color: #132019;
       font-size: 15px;
       font-family: inherit;
     }
-
-    input:focus, select:focus, textarea:focus {
-      outline: none;
-      border-color: var(--primary-2);
-      background: #fff;
-    }
-
     .cooks-panel {
-      background: var(--surface-soft);
-      border: 1px solid var(--line);
+      background: #f6faf8;
+      border: 1px solid #d4e0d9;
       border-radius: 12px;
       padding: 10px;
       margin-bottom: 10px;
     }
-
     .cooks-top {
       display: flex;
       justify-content: space-between;
@@ -201,17 +117,15 @@
       gap: 8px;
       margin-bottom: 8px;
     }
-
     .cook-line {
       display: grid;
       grid-template-columns: 1.3fr 1fr 38px;
       gap: 6px;
       margin-bottom: 6px;
     }
-
     .btn-mini {
       border: none;
-      background: var(--primary-2);
+      background: #198754;
       color: #fff;
       padding: 8px 13px;
       border-radius: 9px;
@@ -219,25 +133,22 @@
       font-weight: 800;
       cursor: pointer;
     }
-
     .btn-x {
       border: none;
-      background: var(--danger-tint);
-      color: var(--danger);
+      background: #fff5f5;
+      color: #c92a2a;
       border-radius: 9px;
       font-weight: 800;
       font-size: 14px;
       cursor: pointer;
     }
-
     .cooks-sum {
       text-align: right;
       font-size: 13px;
       font-weight: 800;
-      color: var(--primary);
+      color: #0f5132;
       margin-top: 4px;
     }
-
     .metric-row {
       display: flex;
       justify-content: space-between;
@@ -247,46 +158,28 @@
       font-size: 14px;
       font-weight: 700;
     }
-
-    .metric-row:last-child {
-      border-bottom: none;
-    }
-
-    .num-exp { color: var(--danger); font-weight: 800; }
-    .num-ok { color: var(--primary); font-weight: 800; font-size: 16px; }
-    .num-bad { color: var(--danger); font-weight: 800; font-size: 16px; }
-
+    .metric-row:last-child { border-bottom: none; }
+    .num-exp { color: #c92a2a; font-weight: 800; }
+    .num-ok { color: #0f5132; font-weight: 800; font-size: 16px; }
+    .num-bad { color: #c92a2a; font-weight: 800; font-size: 16px; }
     .shares-grid {
       display: grid;
       grid-template-columns: 1fr 1fr;
       gap: 8px;
       margin: 10px 0 4px;
     }
-
     .share-item {
       background: #fff;
       border: 1px solid #c8e1d2;
       border-radius: 11px;
       padding: 9px 10px;
     }
-
-    .share-name {
-      font-size: 11px;
-      font-weight: 700;
-      color: var(--muted);
-    }
-
-    .share-val {
-      font-size: 14px;
-      font-weight: 800;
-      color: var(--primary);
-      margin-top: 3px;
-    }
-
+    .share-name { font-size: 11px; font-weight: 700; color: #55675e; }
+    .share-val { font-size: 14px; font-weight: 800; color: #0f5132; margin-top: 3px; }
     .btn-save {
       width: 100%;
       border: none;
-      background: var(--primary);
+      background: #0f5132;
       color: #fff;
       padding: 13px;
       border-radius: 12px;
@@ -295,12 +188,11 @@
       cursor: pointer;
       margin-top: 8px;
     }
-
     .btn-ghost {
       width: 100%;
-      border: 1px solid var(--line);
+      border: 1px solid #d4e0d9;
       background: #f8faf9;
-      color: var(--ink);
+      color: #132019;
       padding: 10px;
       border-radius: 10px;
       font-size: 13px;
@@ -308,20 +200,10 @@
       cursor: pointer;
       margin-top: 6px;
     }
-
-    .filter-row {
-      display: flex;
-      gap: 8px;
-      margin-bottom: 12px;
-      align-items: center;
-    }
-
-    .day-block {
-      margin-bottom: 14px;
-    }
-
+    .filter-row { display: flex; gap: 8px; margin-bottom: 12px; align-items: center; }
+    .day-block { margin-bottom: 14px; }
     .day-banner {
-      background: var(--primary);
+      background: #0f5132;
       color: #fff;
       padding: 8px 12px;
       border-radius: 10px;
@@ -330,17 +212,14 @@
       margin-bottom: 8px;
       display: flex;
       justify-content: space-between;
-      align-items: center;
     }
-
     .order-item {
       background: #fff;
-      border: 1px solid var(--line);
+      border: 1px solid #d4e0d9;
       border-radius: 13px;
       padding: 12px;
       margin-bottom: 10px;
     }
-
     .order-head {
       display: flex;
       justify-content: space-between;
@@ -348,41 +227,28 @@
       gap: 8px;
       margin-bottom: 6px;
     }
-
-    .order-title {
-      font-size: 15px;
-      font-weight: 800;
-    }
-
+    .order-title { font-size: 15px; font-weight: 800; }
     .tag {
-      background: var(--primary-tint);
-      color: var(--primary);
+      background: #e6f4ec;
+      color: #0f5132;
       font-size: 11px;
       font-weight: 800;
       padding: 3px 9px;
       border-radius: 999px;
       white-space: nowrap;
     }
-
-    .order-sub {
-      font-size: 12px;
-      color: var(--muted);
-      line-height: 1.5;
-      margin-bottom: 8px;
-    }
-
+    .order-sub { font-size: 12px; color: #55675e; line-height: 1.5; margin-bottom: 8px; }
     .order-3col {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
       gap: 6px;
-      background: var(--surface-soft);
+      background: #f6faf8;
       border: 1px solid #e1ece6;
       padding: 8px;
       border-radius: 9px;
       font-size: 12px;
       margin-bottom: 8px;
     }
-
     .detail-drawer {
       display: none;
       background: #f4f9f6;
@@ -393,17 +259,8 @@
       line-height: 1.55;
       margin-bottom: 8px;
     }
-
-    .detail-drawer.open {
-      display: block;
-    }
-
-    .order-btns {
-      display: flex;
-      gap: 6px;
-      flex-wrap: wrap;
-    }
-
+    .detail-drawer.open { display: block; }
+    .order-btns { display: flex; gap: 6px; flex-wrap: wrap; }
     .order-btns button {
       flex: 1;
       min-width: 74px;
@@ -414,32 +271,10 @@
       font-weight: 700;
       cursor: pointer;
     }
-
-    .type-table {
-      width: 100%;
-      border-collapse: collapse;
-      margin-top: 8px;
-      font-size: 12px;
-    }
-
-    .type-table th, .type-table td {
-      padding: 8px 6px;
-      border-bottom: 1px solid var(--line);
-      text-align: left;
-    }
-
-    .type-table th {
-      color: var(--muted);
-      font-weight: 800;
-      background: var(--surface-soft);
-    }
-
-    .empty-state {
-      text-align: center;
-      color: var(--muted);
-      padding: 28px 12px;
-      font-size: 14px;
-    }
+    .type-table { width: 100%; border-collapse: collapse; margin-top: 8px; font-size: 12px; }
+    .type-table th, .type-table td { padding: 8px 6px; border-bottom: 1px solid #d4e0d9; text-align: left; }
+    .type-table th { color: #55675e; font-weight: 800; background: #f6faf8; }
+    .empty-state { text-align: center; color: #55675e; padding: 28px 12px; font-size: 14px; }
   </style>
 </head>
 <body>
@@ -449,11 +284,11 @@
       <div class="app-title">Catering Hisob-Kitob</div>
       <div class="app-sub">Tayyor Tizim</div>
     </div>
-    <nav class="tabs" id="mainTabs">
-      <button type="button" class="tab-btn active" data-tab="form">Zakaz</button>
-      <button type="button" class="tab-btn" data-tab="orders" id="ordersCountTab">Buyurtmalar (0)</button>
-      <button type="button" class="tab-btn" data-tab="stats">1 Oylik Tahlil</button>
-      <button type="button" class="tab-btn" data-tab="archive">Arxiv</button>
+    <nav class="tabs">
+      <button type="button" id="tab-form" class="tab-btn active" onclick="showTab('form')">Zakaz</button>
+      <button type="button" id="tab-orders" class="tab-btn" onclick="showTab('orders')">Buyurtmalar (0)</button>
+      <button type="button" id="tab-stats" class="tab-btn" onclick="showTab('stats')">1 Oylik Tahlil</button>
+      <button type="button" id="tab-archive" class="tab-btn" onclick="showTab('archive')">Arxiv</button>
     </nav>
   </header>
 
@@ -466,7 +301,7 @@
         <span class="stage-pill">1-BOSQICH: ZAKAZ OLISH</span>
         <div class="card-head">
           <h2 class="card-title" id="formTitle">Yangi buyurtma</h2>
-          <button type="button" class="btn-mini" style="background:#6c757d;" id="clearFormBtn">Tozalash</button>
+          <button type="button" class="btn-mini" style="background:#6c757d;" onclick="clearForm()">Tozalash</button>
         </div>
 
         <input type="hidden" id="recordId" value="" />
@@ -520,18 +355,18 @@
         <div class="row-2">
           <div class="field">
             <label>7) Mehmonlar soni</label>
-            <input type="text" inputmode="numeric" id="guestsInput" placeholder="0" class="money-field" />
+            <input type="text" inputmode="numeric" id="guestsInput" placeholder="0" oninput="moneyChange(this)" />
           </div>
           <div class="field">
             <label>8) Kelishilgan summa</label>
-            <input type="text" inputmode="numeric" id="agreedInput" placeholder="0" class="money-field" />
+            <input type="text" inputmode="numeric" id="agreedInput" placeholder="0" oninput="moneyChange(this)" />
           </div>
         </div>
 
         <div class="row-2">
           <div class="field">
             <label>9) Zaklad (olingan pul)</label>
-            <input type="text" inputmode="numeric" id="depositInput" placeholder="0" class="money-field" />
+            <input type="text" inputmode="numeric" id="depositInput" placeholder="0" oninput="moneyChange(this)" />
           </div>
           <div class="field">
             <label>10) Buyurtma holati</label>
@@ -552,13 +387,13 @@
 
         <div class="field">
           <label>11) Bozorlik xarajati</label>
-          <input type="text" inputmode="numeric" id="groceryInput" placeholder="0" class="money-field" />
+          <input type="text" inputmode="numeric" id="groceryInput" placeholder="0" oninput="moneyChange(this)" />
         </div>
 
         <div class="cooks-panel">
           <div class="cooks-top">
             <label style="margin:0;font-size:12px;font-weight:800;">12) Oshpaz xizmati (ism va summa)</label>
-            <button type="button" class="btn-mini" id="addCookBtn">+ Oshpaz</button>
+            <button type="button" class="btn-mini" onclick="addCook('', 0)">+ Oshpaz</button>
           </div>
           <div id="cooksContainer"></div>
           <div class="cooks-sum">Oshpazlar jami: <span id="cooksTotalText">0 so'm</span></div>
@@ -567,22 +402,22 @@
         <div class="row-2">
           <div class="field">
             <label>13) Ofitsant xizmati</label>
-            <input type="text" inputmode="numeric" id="waiterInput" placeholder="0" class="money-field" />
+            <input type="text" inputmode="numeric" id="waiterInput" placeholder="0" oninput="moneyChange(this)" />
           </div>
           <div class="field">
             <label>14) Moyka xizmati</label>
-            <input type="text" inputmode="numeric" id="dishwashInput" placeholder="0" class="money-field" />
+            <input type="text" inputmode="numeric" id="dishwashInput" placeholder="0" oninput="moneyChange(this)" />
           </div>
         </div>
 
         <div class="row-2">
           <div class="field">
             <label>15) Dostavka xizmati</label>
-            <input type="text" inputmode="numeric" id="deliveryInput" placeholder="0" class="money-field" />
+            <input type="text" inputmode="numeric" id="deliveryInput" placeholder="0" oninput="moneyChange(this)" />
           </div>
           <div class="field">
             <label>16) Prokat Stul - Chinni</label>
-            <input type="text" inputmode="numeric" id="rentalInput" placeholder="0" class="money-field" />
+            <input type="text" inputmode="numeric" id="rentalInput" placeholder="0" oninput="moneyChange(this)" />
           </div>
         </div>
 
@@ -630,15 +465,15 @@
           </div>
         </div>
 
-        <button type="button" class="btn-save" id="saveRecordBtn">Buyurtmani saqlash</button>
+        <button type="button" class="btn-save" onclick="saveRecord()">Buyurtmani saqlash</button>
       </div>
     </section>
 
     <!-- 2. BUYURTMALAR -->
     <section id="panel-orders" class="panel">
       <div class="filter-row">
-        <input type="date" id="filterByDate" />
-        <button type="button" class="btn-mini" style="background:#6c757d;" id="resetDateFilterBtn">Hammasi</button>
+        <input type="date" id="filterByDate" onchange="renderOrdersList()" />
+        <button type="button" class="btn-mini" style="background:#6c757d;" onclick="document.getElementById('filterByDate').value=''; renderOrdersList();">Hammasi</button>
       </div>
       <div id="ordersListBox"></div>
     </section>
@@ -651,7 +486,7 @@
         </div>
         <div class="field">
           <label>Oyni tanlang (Faol va arxiv zakazlar hisobga olinadi)</label>
-          <input type="month" id="monthPicker" />
+          <input type="month" id="monthPicker" onchange="renderMonthlyReport()" />
         </div>
         <div id="monthlyReportBox"></div>
       </div>
@@ -660,9 +495,9 @@
         <div class="card-head">
           <h2 class="card-title">Ma'lumotlar zaxirasi</h2>
         </div>
-        <button type="button" class="btn-ghost" id="backupBtn">Zaxira nusxa yuklab olish (.json)</button>
-        <button type="button" class="btn-ghost" id="restoreBtn">Zaxira fayldan tiklash (.json)</button>
-        <input type="file" id="restoreFileInput" accept=".json" style="display:none;" />
+        <button type="button" class="btn-ghost" onclick="downloadJsonBackup()">Zaxira nusxa yuklab olish (.json)</button>
+        <button type="button" class="btn-ghost" onclick="document.getElementById('restoreFileInput').click()">Zaxira fayldan tiklash (.json)</button>
+        <input type="file" id="restoreFileInput" accept=".json" style="display:none;" onchange="restoreJsonBackup(event)" />
       </div>
     </section>
 
@@ -673,547 +508,291 @@
   </main>
 
   <script>
-    (function () {
-      const DB_KEY = 'catering_rasul_v6';
-      let memoryOrders = [];
+    var DB_KEY = 'catering_rasul_v8';
+    var memoryOrders = [];
 
-      function toNumber(raw) {
-        if (raw === null || raw === undefined) return 0;
-        const clean = String(raw).replace(/[^\d.-]/g, '');
-        const n = parseFloat(clean);
-        return Number.isFinite(n) ? n : 0;
-      }
+    function toNum(v) {
+      if (!v) return 0;
+      var s = String(v).replace(/[^\d.-]/g, '');
+      var n = parseFloat(s);
+      return isNaN(n) ? 0 : n;
+    }
 
-      function fmtInt(n) {
-        return Math.round(n || 0).toString().replace(/\B(?=(\d{3})+(?!\d))/g, ' ');
-      }
+    function fmtInt(n) {
+      var r = Math.round(n || 0);
+      return String(r).replace(/\B(?=(\d{3})+(?!\d))/g, ' ');
+    }
 
-      function fmtSum(n) {
-        return fmtInt(n) + " so'm";
-      }
+    function fmtSum(n) {
+      return fmtInt(n) + " so'm";
+    }
 
-      function escapeHtml(str) {
-        return String(str || '')
-          .replace(/&/g, '&amp;')
-          .replace(/</g, '&lt;')
-          .replace(/>/g, '&gt;')
-          .replace(/"/g, '&quot;');
-      }
+    function esc(s) {
+      return String(s || '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
 
-      function escapeIcs(str) {
-        return String(str || '').replace(/\r?\n/g, '\\n');
-      }
+    function moneyChange(el) {
+      var d = String(el.value || '').replace(/[^\d]/g, '');
+      el.value = d ? fmtInt(parseInt(d, 10)) : '';
+      recalcForm();
+    }
 
-      function readAllOrders() {
-        try {
-          if (window.localStorage) {
-            const raw = window.localStorage.getItem(DB_KEY);
-            if (raw) {
-              const parsed = JSON.parse(raw);
-              if (Array.isArray(parsed)) {
-                memoryOrders = parsed;
-                return parsed;
-              }
+    function readOrders() {
+      try {
+        if (window.localStorage) {
+          var raw = window.localStorage.getItem(DB_KEY);
+          if (raw) {
+            var p = JSON.parse(raw);
+            if (p && p.length !== undefined) {
+              memoryOrders = p;
+              return p;
             }
           }
-        } catch (e) {}
-        return Array.isArray(memoryOrders) ? memoryOrders : [];
-      }
+        }
+      } catch (e) {}
+      return memoryOrders || [];
+    }
 
-      function writeAllOrders(list) {
-        memoryOrders = Array.isArray(list) ? list : [];
-        try {
-          if (window.localStorage) {
-            window.localStorage.setItem(DB_KEY, JSON.stringify(memoryOrders));
-          }
-        } catch (e) {}
-        refreshBadges();
-        renderTomorrowBanner();
-      }
+    function writeOrders(list) {
+      memoryOrders = list || [];
+      try {
+        if (window.localStorage) {
+          window.localStorage.setItem(DB_KEY, JSON.stringify(memoryOrders));
+        }
+      } catch (e) {}
+      refreshBadges();
+      renderTomorrowBanner();
+    }
 
-      function formatMoneyEl(inputEl) {
-        const digits = String(inputEl.value || '').replace(/[^\d]/g, '');
-        inputEl.value = digits ? fmtInt(parseInt(digits, 10)) : '';
-      }
+    function addCook(name, amount) {
+      var box = document.getElementById('cooksContainer');
+      if (!box) return;
 
-      function collectCooks() {
-        const lines = document.querySelectorAll('#cooksContainer .cook-line');
-        const list = [];
-        let sum = 0;
-        lines.forEach((line) => {
-          const inputs = line.querySelectorAll('input');
-          const name = (inputs[0] ? inputs[0].value : '').trim();
-          const amount = toNumber(inputs[1] ? inputs[1].value : 0);
-          if (name || amount > 0) {
-            list.push({ name: name || 'Oshpaz', amount });
-            sum += amount;
-          }
-        });
-        return { list, sum };
-      }
+      var row = document.createElement('div');
+      row.className = 'cook-line';
 
-      function addCook(name = '', amount = 0) {
-        const box = document.getElementById('cooksContainer');
-        if (!box) return;
+      var nameInp = document.createElement('input');
+      nameInp.type = 'text';
+      nameInp.placeholder = 'Oshpaz ismi';
+      nameInp.value = name ? String(name) : '';
 
-        const div = document.createElement('div');
-        div.className = 'cook-line';
+      var sumInp = document.createElement('input');
+      sumInp.type = 'text';
+      sumInp.setAttribute('inputmode', 'numeric');
+      sumInp.placeholder = 'Summa';
+      sumInp.value = amount && amount > 0 ? fmtInt(amount) : '';
+      sumInp.oninput = function() {
+        moneyChange(this);
+      };
 
-        const nameInput = document.createElement('input');
-        nameInput.type = 'text';
-        nameInput.placeholder = 'Oshpaz ismi';
-        nameInput.value = name || '';
-
-        const sumInput = document.createElement('input');
-        sumInput.type = 'text';
-        sumInput.inputMode = 'numeric';
-        sumInput.placeholder = 'Summa';
-        sumInput.value = amount > 0 ? fmtInt(amount) : '';
-        sumInput.addEventListener('input', () => {
-          formatMoneyEl(sumInput);
-          recalcForm();
-        });
-
-        const delBtn = document.createElement('button');
-        delBtn.type = 'button';
-        delBtn.className = 'btn-x';
-        delBtn.textContent = '✕';
-        delBtn.addEventListener('click', () => {
-          div.remove();
-          recalcForm();
-        });
-
-        div.appendChild(nameInput);
-        div.appendChild(sumInput);
-        div.appendChild(delBtn);
-        box.appendChild(div);
+      var delBtn = document.createElement('button');
+      delBtn.type = 'button';
+      delBtn.className = 'btn-x';
+      delBtn.innerHTML = '&#10005;';
+      delBtn.onclick = function() {
+        if (row.parentNode) row.parentNode.removeChild(row);
         recalcForm();
+      };
+
+      row.appendChild(nameInp);
+      row.appendChild(sumInp);
+      row.appendChild(delBtn);
+      box.appendChild(row);
+      recalcForm();
+    }
+
+    function collectCooks() {
+      var rows = document.querySelectorAll('#cooksContainer .cook-line');
+      var list = [];
+      var sum = 0;
+      for (var i = 0; i < rows.length; i++) {
+        var ins = rows[i].getElementsByTagName('input');
+        var nm = ins[0] ? String(ins[0].value || '').replace(/^\s+|\s+$/g, '') : '';
+        var am = ins[1] ? toNum(ins[1].value) : 0;
+        if (nm || am > 0) {
+          list.push({ name: nm || 'Oshpaz', amount: am });
+          sum += am;
+        }
+      }
+      return { list: list, sum: sum };
+    }
+
+    function recalcForm() {
+      var agreed = toNum(document.getElementById('agreedInput').value);
+      var deposit = toNum(document.getElementById('depositInput').value);
+      var grocery = toNum(document.getElementById('groceryInput').value);
+      var waiter = toNum(document.getElementById('waiterInput').value);
+      var dishwash = toNum(document.getElementById('dishwashInput').value);
+      var delivery = toNum(document.getElementById('deliveryInput').value);
+      var rental = toNum(document.getElementById('rentalInput').value);
+      var cooks = collectCooks();
+
+      document.getElementById('cooksTotalText').innerHTML = fmtSum(cooks.sum);
+
+      var expenseTotal = grocery + cooks.sum + waiter + dishwash + delivery + rental;
+      var netProfit = agreed - expenseTotal;
+      var remain = agreed - deposit;
+
+      var baseShare = netProfit > 0 ? netProfit : 0;
+      var charity = baseShare * 0.05;
+      var ads = baseShare * 0.05;
+      var bank = baseShare * 0.70;
+      var partners = baseShare * 0.20;
+
+      document.getElementById('expTotalText').innerHTML = fmtSum(expenseTotal);
+
+      var pEl = document.getElementById('profitTotalText');
+      pEl.innerHTML = fmtSum(netProfit);
+      pEl.className = netProfit >= 0 ? 'num-ok' : 'num-bad';
+
+      document.getElementById('remainText').innerHTML = fmtSum(remain);
+      document.getElementById('shareCharityText').innerHTML = fmtSum(charity);
+      document.getElementById('shareAdsText').innerHTML = fmtSum(ads);
+      document.getElementById('shareBankText').innerHTML = fmtSum(bank);
+      document.getElementById('sharePartnersText').innerHTML = fmtSum(partners);
+
+      return {
+        agreed: agreed,
+        deposit: deposit,
+        remain: remain,
+        grocery: grocery,
+        cooks: cooks.list,
+        cooksTotal: cooks.sum,
+        waiter: waiter,
+        dishwash: dishwash,
+        delivery: delivery,
+        rental: rental,
+        expenseTotal: expenseTotal,
+        netProfit: netProfit,
+        charity: charity,
+        ads: ads,
+        bank: bank,
+        partners: partners
+      };
+    }
+
+    function showTab(tab) {
+      var panels = document.querySelectorAll('.panel');
+      for (var i = 0; i < panels.length; i++) {
+        panels[i].className = 'panel';
+      }
+      var target = document.getElementById('panel-' + tab);
+      if (target) target.className = 'panel active';
+
+      var tabNames = ['form', 'orders', 'stats', 'archive'];
+      for (var j = 0; j < tabNames.length; j++) {
+        var b = document.getElementById('tab-' + tabNames[j]);
+        if (b) {
+          b.className = tabNames[j] === tab ? 'tab-btn active' : 'tab-btn';
+        }
       }
 
-      function recalcForm() {
-        const agreed = toNumber(document.getElementById('agreedInput').value);
-        const deposit = toNumber(document.getElementById('depositInput').value);
-        const grocery = toNumber(document.getElementById('groceryInput').value);
-        const waiter = toNumber(document.getElementById('waiterInput').value);
-        const dishwash = toNumber(document.getElementById('dishwashInput').value);
-        const delivery = toNumber(document.getElementById('deliveryInput').value);
-        const rental = toNumber(document.getElementById('rentalInput').value);
-        const cooks = collectCooks();
+      if (tab === 'orders') renderOrdersList();
+      if (tab === 'archive') renderArchiveList();
+      if (tab === 'stats') renderMonthlyReport();
+      window.scrollTo(0, 0);
+    }
 
-        document.getElementById('cooksTotalText').textContent = fmtSum(cooks.sum);
+    function clearForm() {
+      document.getElementById('recordId').value = '';
+      document.getElementById('formTitle').innerHTML = 'Yangi buyurtma';
+      document.getElementById('clientName').value = '';
+      document.getElementById('clientPhone').value = '';
+      document.getElementById('guestsInput').value = '';
+      document.getElementById('agreedInput').value = '';
+      document.getElementById('depositInput').value = '';
+      document.getElementById('groceryInput').value = '';
+      document.getElementById('waiterInput').value = '';
+      document.getElementById('dishwashInput').value = '';
+      document.getElementById('deliveryInput').value = '';
+      document.getElementById('rentalInput').value = '';
+      document.getElementById('noteInput').value = '';
+      document.getElementById('cooksContainer').innerHTML = '';
+      recalcForm();
+    }
 
-        const expenseTotal = grocery + cooks.sum + waiter + dishwash + delivery + rental;
-        const netProfit = agreed - expenseTotal;
-        const remain = agreed - deposit;
+    function saveRecord() {
+      var c = recalcForm();
+      var idVal = document.getElementById('recordId').value;
+      var evDate = document.getElementById('eventDate').value || new Date().toISOString().slice(0, 10);
+      var clName = String(document.getElementById('clientName').value || '').replace(/^\s+|\s+$/g, '') || 'Nomsiz mijoz';
 
-        const baseShare = netProfit > 0 ? netProfit : 0;
-        const charity = baseShare * 0.05;
-        const ads = baseShare * 0.05;
-        const bank = baseShare * 0.70;
-        const partners = baseShare * 0.20;
+      var rec = {
+        id: idVal || String(new Date().getTime()),
+        eventType: document.getElementById('eventType').value,
+        menuType: document.getElementById('menuType').value,
+        eventDate: evDate,
+        eventTime: document.getElementById('eventTime').value || '',
+        clientName: clName,
+        clientPhone: String(document.getElementById('clientPhone').value || '').replace(/^\s+|\s+$/g, ''),
+        guests: toNum(document.getElementById('guestsInput').value),
+        status: document.getElementById('statusInput').value,
+        note: String(document.getElementById('noteInput').value || '').replace(/^\s+|\s+$/g, ''),
+        archived: false,
+        agreed: c.agreed,
+        deposit: c.deposit,
+        remain: c.remain,
+        grocery: c.grocery,
+        cooks: c.cooks,
+        cooksTotal: c.cooksTotal,
+        waiter: c.waiter,
+        dishwash: c.dishwash,
+        delivery: c.delivery,
+        rental: c.rental,
+        expenseTotal: c.expenseTotal,
+        netProfit: c.netProfit,
+        charity: c.charity,
+        ads: c.ads,
+        bank: c.bank,
+        partners: c.partners
+      };
 
-        document.getElementById('expTotalText').textContent = fmtSum(expenseTotal);
-
-        const profitEl = document.getElementById('profitTotalText');
-        profitEl.textContent = fmtSum(netProfit);
-        profitEl.className = netProfit >= 0 ? 'num-ok' : 'num-bad';
-
-        document.getElementById('remainText').textContent = fmtSum(remain);
-        document.getElementById('shareCharityText').textContent = fmtSum(charity);
-        document.getElementById('shareAdsText').textContent = fmtSum(ads);
-        document.getElementById('shareBankText').textContent = fmtSum(bank);
-        document.getElementById('sharePartnersText').textContent = fmtSum(partners);
-
-        return {
-          agreed,
-          deposit,
-          remain,
-          grocery,
-          cooks: cooks.list,
-          cooksTotal: cooks.sum,
-          waiter,
-          dishwash,
-          delivery,
-          rental,
-          expenseTotal,
-          netProfit,
-          charity,
-          ads,
-          bank,
-          partners
-        };
-      }
-
-      function openPanel(tabName) {
-        const panels = document.querySelectorAll('.panel');
-        panels.forEach((p) => p.classList.remove('active'));
-
-        const targetPanel = document.getElementById('panel-' + tabName);
-        if (targetPanel) targetPanel.classList.add('active');
-
-        const buttons = document.querySelectorAll('#mainTabs .tab-btn');
-        buttons.forEach((b) => {
-          if (b.getAttribute('data-tab') === tabName) {
-            b.classList.add('active');
-          } else {
-            b.classList.remove('active');
+      var orders = readOrders().slice(0);
+      if (idVal) {
+        for (var i = 0; i < orders.length; i++) {
+          if (orders[i].id === idVal) {
+            rec.archived = !!orders[i].archived;
+            orders[i] = rec;
           }
-        });
-
-        if (tabName === 'orders') renderOrdersList();
-        if (tabName === 'archive') renderArchiveList();
-        if (tabName === 'stats') renderMonthlyReport();
-
-        window.scrollTo({ top: 0, behavior: 'instant' });
-      }
-
-      function clearForm() {
-        document.getElementById('recordId').value = '';
-        document.getElementById('formTitle').textContent = 'Yangi buyurtma';
-        document.getElementById('clientName').value = '';
-        document.getElementById('clientPhone').value = '';
-        document.getElementById('guestsInput').value = '';
-        document.getElementById('agreedInput').value = '';
-        document.getElementById('depositInput').value = '';
-        document.getElementById('groceryInput').value = '';
-        document.getElementById('waiterInput').value = '';
-        document.getElementById('dishwashInput').value = '';
-        document.getElementById('deliveryInput').value = '';
-        document.getElementById('rentalInput').value = '';
-        document.getElementById('noteInput').value = '';
-        document.getElementById('cooksContainer').innerHTML = '';
-        recalcForm();
-      }
-
-      function saveRecord() {
-        const calc = recalcForm();
-        const idVal = document.getElementById('recordId').value;
-        const eventDate = document.getElementById('eventDate').value || new Date().toISOString().slice(0, 10);
-        const clientName = document.getElementById('clientName').value.trim() || 'Nomsiz mijoz';
-
-        const record = {
-          id: idVal || String(Date.now()),
-          eventType: document.getElementById('eventType').value,
-          menuType: document.getElementById('menuType').value,
-          eventDate,
-          eventTime: document.getElementById('eventTime').value || '',
-          clientName,
-          clientPhone: document.getElementById('clientPhone').value.trim(),
-          guests: toNumber(document.getElementById('guestsInput').value),
-          status: document.getElementById('statusInput').value,
-          note: document.getElementById('noteInput').value.trim(),
-          archived: false,
-          ...calc
-        };
-
-        const orders = readAllOrders().slice();
-        if (idVal) {
-          const i = orders.findIndex((item) => item.id === idVal);
-          if (i !== -1) {
-            record.archived = Boolean(orders[i].archived);
-            orders[i] = record;
-          }
-        } else {
-          orders.unshift(record);
         }
-
-        writeAllOrders(orders);
-        clearForm();
-        openPanel('orders');
+      } else {
+        orders.unshift(rec);
       }
 
-      function editRecord(id) {
-        const o = readAllOrders().find((item) => item.id === id);
-        if (!o) return;
+      writeOrders(orders);
+      clearForm();
+      showTab('orders');
+    }
 
-        document.getElementById('recordId').value = o.id;
-        document.getElementById('formTitle').textContent = 'Zakaz tafsiloti va xarajatni tahrirlash';
-        document.getElementById('eventType').value = o.eventType || 'Kuyov navkar';
-        document.getElementById('menuType').value = o.menuType || 'Bronza';
-        document.getElementById('eventDate').value = o.eventDate || '';
-        document.getElementById('eventTime').value = o.eventTime || '12:00';
-        document.getElementById('clientName').value = o.clientName || '';
-        document.getElementById('clientPhone').value = o.clientPhone || '';
-        document.getElementById('guestsInput').value = o.guests ? fmtInt(o.guests) : '';
-        document.getElementById('agreedInput').value = o.agreed ? fmtInt(o.agreed) : '';
-        document.getElementById('depositInput').value = o.deposit ? fmtInt(o.deposit) : '';
-        document.getElementById('statusInput').value = o.status || 'Zakaz olindi';
-        document.getElementById('groceryInput').value = o.grocery ? fmtInt(o.grocery) : '';
-        document.getElementById('waiterInput').value = o.waiter ? fmtInt(o.waiter) : '';
-        document.getElementById('dishwashInput').value = o.dishwash ? fmtInt(o.dishwash) : '';
-        document.getElementById('deliveryInput').value = o.delivery ? fmtInt(o.delivery) : '';
-        document.getElementById('rentalInput').value = o.rental ? fmtInt(o.rental) : '';
-        document.getElementById('noteInput').value = o.note || '';
-
-        const cooksBox = document.getElementById('cooksContainer');
-        cooksBox.innerHTML = '';
-        if (Array.isArray(o.cooks) && o.cooks.length) {
-          o.cooks.forEach((c) => addCook(c.name, c.amount));
-        }
-
-        recalcForm();
-        openPanel('form');
+    function editRecord(id) {
+      var orders = readOrders();
+      var o = null;
+      for (var i = 0; i < orders.length; i++) {
+        if (orders[i].id === id) { o = orders[i]; break; }
       }
+      if (!o) return;
 
-      function createReminderFile(id) {
-        const o = readAllOrders().find((item) => item.id === id);
-        if (!o || !o.eventDate) return;
+      document.getElementById('recordId').value = o.id;
+      document.getElementById('formTitle').innerHTML = 'Zakaz tafsiloti va xarajatni tahrirlash';
+      document.getElementById('eventType').value = o.eventType || 'Kuyov navkar';
+      document.getElementById('menuType').value = o.menuType || 'Bronza';
+      document.getElementById('eventDate').value = o.eventDate || '';
+      document.getElementById('eventTime').value = o.eventTime || '12:00';
+      document.getElementById('clientName').value = o.clientName || '';
+      document.getElementById('clientPhone').value = o.clientPhone || '';
+      document.getElementById('guestsInput').value = o.guests ? fmtInt(o.guests) : '';
+      document.getElementById('agreedInput').value = o.agreed ? fmtInt(o.agreed) : '';
+      document.getElementById('depositInput').value = o.deposit ? fmtInt(o.deposit) : '';
+      document.getElementById('statusInput').value = o.status || 'Zakaz olindi';
+      document.getElementById('groceryInput').value = o.grocery ? fmtInt(o.grocery) : '';
+      document.getElementById('waiterInput').value = o.waiter ? fmtInt(o.waiter) : '';
+      document.getElementById('dishwashInput').value = o.dishwash ? fmtInt(o.dishwash) : '';
+      document.getElementById('deliveryInput').value = o.delivery ? fmtInt(o.delivery) : '';
+      document.getElementById('rentalInput').value = o.rental ? fmtInt(o.rental) : '';
+      document.getElementById('noteInput').value = o.note || '';
 
-        const parts = o.eventDate.split('-').map(Number);
-        const dt = new Date(parts[0], (parts[1] || 1) - 1, (parts[2] || 1) - 1, 9, 0, 0);
-        const endDt = new Date(dt.getTime() + 30 * 60 * 1000);
-        const p = (n) => String(n).padStart(2, '0');
-        const fmtIcs = (d) => `${d.getFullYear()}${p(d.getMonth() + 1)}${p(d.getDate())}T${p(d.getHours())}${p(d.getMinutes())}00`;
-
-        const title = `Eslatma (1 kun qoldi): ${o.eventType} - ${o.clientName}`;
-        const body = `Sana: ${o.eventDate} ${o.eventTime} | Mehmon: ${o.guests || 0} | Kelishilgan: ${fmtSum(o.agreed)} | Zaklad: ${fmtSum(o.deposit)}`;
-
-        const content = [
-          'BEGIN:VCALENDAR',
-          'VERSION:2.0',
-          'BEGIN:VEVENT',
-          `DTSTART:${fmtIcs(dt)}`,
-          `DTEND:${fmtIcs(endDt)}`,
-          `SUMMARY:${escapeIcs(title)}`,
-          `DESCRIPTION:${escapeIcs(body)}`,
-          'END:VEVENT',
-          'END:VCALENDAR'
-        ].join('\r\n');
-
-        const blob = new Blob([content], { type: 'text/calendar;charset=utf-8' });
-        const url = URL.createObjectURL(blob);
-        const a = document.createElement('a');
-        a.href = url;
-        a.download = `budilnik_${o.eventDate}_${(o.clientName || 'zakaz').replace(/\s+/g, '_')}.ics`;
-        document.body.appendChild(a);
-        a.click();
-        a.remove();
-        setTimeout(() => URL.revokeObjectURL(url), 1000);
-      }
-
-      function toggleArchive(id) {
-        const list = readAllOrders().slice();
-        const idx = list.findIndex((item) => item.id === id);
-        if (idx !== -1) {
-          list[idx].archived = !list[idx].archived;
-          writeAllOrders(list);
-          renderOrdersList();
-          renderArchiveList();
-        }
-      }
-
-      function removeRecord(id) {
-        const list = readAllOrders().filter((item) => item.id !== id);
-        writeAllOrders(list);
-        renderOrdersList();
-        renderArchiveList();
-      }
-
-      function buildCard(o, isArchived) {
-        const rem = (o.agreed || 0) - (o.deposit || 0);
-        const cooksLine = (Array.isArray(o.cooks) && o.cooks.length)
-          ? o.cooks.map((c) => `${escapeHtml(c.name)}: ${fmtSum(c.amount)}`).join(', ')
-          : 'Kiritilmagan';
-
-        const article = document.createElement('article');
-        article.className = 'order-item';
-        article.innerHTML = `
-          <div class="order-head">
-            <div>
-              <div class="order-title">${escapeHtml(o.clientName)} — ${escapeHtml(o.eventType)}</div>
-              <div class="order-sub">
-                Sana: <b>${escapeHtml(o.eventDate)}</b> (${escapeHtml(o.eventTime || '-')}) | Mehmon: <b>${fmtInt(o.guests)} ta</b> | Menu: <b>${escapeHtml(o.menuType)}</b><br/>
-                Tel: ${escapeHtml(o.clientPhone || '-')} | Zaklad: <b>${fmtSum(o.deposit)}</b> | Qoldiq: <b>${fmtSum(rem)}</b>
-              </div>
-            </div>
-            <span class="tag">${escapeHtml(o.status || 'Zakaz olindi')}</span>
-          </div>
-
-          <div class="order-3col">
-            <div>Kelishilgan:<br/><b>${fmtSum(o.agreed)}</b></div>
-            <div>Xarajat:<br/><b style="color:#c92a2a">${fmtSum(o.expenseTotal)}</b></div>
-            <div>Sof foyda:<br/><b style="color:#0f5132">${fmtSum(o.netProfit)}</b></div>
-          </div>
-
-          <div class="detail-drawer">
-            <b>Xarajatlar tafsiloti:</b><br/>
-            • Bozorlik: <b>${fmtSum(o.grocery)}</b><br/>
-            • Oshpazlar: <b>${cooksLine}</b> (Jami: ${fmtSum(o.cooksTotal)})<br/>
-            • Ofitsant: <b>${fmtSum(o.waiter)}</b> | Moyka: <b>${fmtSum(o.dishwash)}</b><br/>
-            • Dostavka: <b>${fmtSum(o.delivery)}</b> | Prokat Stul-Chinni: <b>${fmtSum(o.rental)}</b><br/>
-            <b>Tafsilot / Izoh:</b> ${escapeHtml(o.note || "Yo'q")}
-          </div>
-
-          <div class="order-btns">
-            <button type="button" class="act-detail" style="background:#e2e8f0;color:#1e293b;">Tafsilot</button>
-            <button type="button" class="act-edit" style="background:#e6f4ec;color:#0f5132;">Xarajat / Tahrir</button>
-            <button type="button" class="act-rem" style="background:#fef3c7;color:#92400e;">1 kun oldin eslatma</button>
-            <button type="button" class="act-arch" style="background:#e0f2fe;color:#075985;">${isArchived ? 'Qaytarish' : 'Arxiv'}</button>
-            <button type="button" class="act-del" style="background:#fff5f5;color:#c92a2a;">O'chirish</button>
-          </div>
-        `;
-
-        const drawer = article.querySelector('.detail-drawer');
-        article.querySelector('.act-detail').addEventListener('click', () => {
-          drawer.classList.toggle('open');
-        });
-        article.querySelector('.act-edit').addEventListener('click', () => editRecord(o.id));
-        article.querySelector('.act-rem').addEventListener('click', () => createReminderFile(o.id));
-        article.querySelector('.act-arch').addEventListener('click', () => toggleArchive(o.id));
-        article.querySelector('.act-del').addEventListener('click', () => removeRecord(o.id));
-
-        return article;
-      }
-
-      function renderOrdersList() {
-        const selectedDate = document.getElementById('filterByDate').value;
-        let items = readAllOrders().filter((o) => !o.archived);
-        if (selectedDate) {
-          items = items.filter((o) => o.eventDate === selectedDate);
-        }
-        items.sort((a, b) => (a.eventDate || '').localeCompare(b.eventDate || ''));
-
-        const box = document.getElementById('ordersListBox');
-        box.innerHTML = '';
-
-        if (!items.length) {
-          box.innerHTML = '<div class="empty-state">Hozircha faol buyurtmalar yo\'q. "Zakaz" bo\'limidan yangi zakaz qo\'shing.</div>';
-          return;
-        }
-
-        const groups = {};
-        items.forEach((o) => {
-          const k = o.eventDate || 'Sanasiz';
-          if (!groups[k]) groups[k] = [];
-          groups[k].push(o);
-        });
-
-        Object.keys(groups).forEach((day) => {
-          const list = groups[day];
-          const guestsDay = list.reduce((acc, x) => acc + (x.guests || 0), 0);
-
-          const block = document.createElement('div');
-          block.className = 'day-block';
-          block.innerHTML = `
-            <div class="day-banner">
-              <span>${escapeHtml(day)}</span>
-              <span>${list.length} ta zakaz | ${fmtInt(guestsDay)} mehmon</span>
-            </div>
-          `;
-          list.forEach((o) => {
-            block.appendChild(buildCard(o, false));
-          });
-          box.appendChild(block);
-        });
-      }
-
-      function renderArchiveList() {
-        const archived = readAllOrders().filter((o) => o.archived);
-        const box = document.getElementById('archiveListBox');
-        box.innerHTML = '';
-
-        if (!archived.length) {
-          box.innerHTML = '<div class="empty-state">Arxivda buyurtmalar yo\'q.</div>';
-          return;
-        }
-        archived.forEach((o) => {
-          box.appendChild(buildCard(o, true));
-        });
-      }
-
-      function renderMonthlyReport() {
-        const ym = document.getElementById('monthPicker').value;
-        const all = readAllOrders();
-        const rows = ym ? all.filter((o) => (o.eventDate || '').startsWith(ym)) : all;
-
-        let count = rows.length;
-        let guests = 0;
-        let income = 0;
-        let expense = 0;
-        let profit = 0;
-        let charity = 0;
-        let ads = 0;
-        let bank = 0;
-        let partners = 0;
-
-        const byType = {};
-
-        rows.forEach((o) => {
-          const g = o.guests || 0;
-          const inc = o.agreed || 0;
-          const exp = o.expenseTotal || 0;
-          const prof = o.netProfit || 0;
-          const t = o.eventType || 'Boshqa Tadbir';
-
-          guests += g;
-          income += inc;
-          expense += exp;
-          profit += prof;
-          charity += o.charity || 0;
-          ads += o.ads || 0;
-          bank += o.bank || 0;
-          partners += o.partners || 0;
-
-          if (!byType[t]) byType[t] = { count: 0, guests: 0, income: 0 };
-          byType[t].count += 1;
-          byType[t].guests += g;
-          byType[t].income += inc;
-        });
-
-        const avgGuestIncome = guests > 0 ? Math.round(income / guests) : 0;
-
-        const tableRows = Object.keys(byType).map((t) => `
-          <tr>
-            <td><b>${escapeHtml(t)}</b></td>
-            <td>${byType[t].count} ta</td>
-            <td>${fmtInt(byType[t].guests)}</td>
-            <td>${fmtSum(byType[t].income)}</td>
-          </tr>
-        `).join('');
-
-        document.getElementById('monthlyReportBox').innerHTML = `
-          <div class="metric-row"><span>O'tkazilgan zakazlar soni:</span><b>${count} ta</b></div>
-          <div class="metric-row"><span>Jami odam (mehmon) soni:</span><b>${fmtInt(guests)} ta</b></div>
-          <div class="metric-row"><span>1 mehmon o'rtacha tushumi:</span><b>${fmtSum(avgGuestIncome)}</b></div>
-          <div class="metric-row"><span>Jami kelishilgan tushum:</span><b>${fmtSum(income)}</b></div>
-          <div class="metric-row"><span>Jami xarajatlar:</span><b class="num-exp">${fmtSum(expense)}</b></div>
-          <div class="metric-row"><span>Jami sof foyda:</span><b class="${profit >= 0 ? 'num-ok' : 'num-bad'}">${fmtSum(profit)}</b></div>
-
-          <div class="shares-grid">
-            <div class="share-item"><div class="share-name">Ehson (5%)</div><div class="share-val">${fmtSum(charity)}</div></div>
-            <div class="share-item"><div class="share-name">Reklama (5%)</div><div class="share-val">${fmtSum(ads)}</div></div>
-            <div class="share-item"><div class="share-name">Bank (70%)</div><div class="share-val">${fmtSum(bank)}</div></div>
-            <div class="share-item"><div class="share-name">Miraziz aka va Rasul 20%</div><div class="share-val">${fmtSum(partners)}</div></div>
-          </div>
-
-          <div style="margin-top:12px;font-size:13px;font-weight:800;color:#0f5132;">Tadbir turlari bo'yicha taqsimot</div>
-          ${tableRows ? `
-            <table class="type-table">
-              <thead>
-                <tr>
-                  <th>Tadbir turi</th>
-                  <th>Zakaz</th>
-                  <th>Odam</th>
-                  <th>Tushum</th>
-                </tr>
-              </thead>
-              <tbody>${tableRows}</tbody>
-            </table>
-          ` : '<div class="empty-state" style="padding:12px;">Tanlangan oyda ma\'lumot yo\'q.</div>'}
-        `;
-      }
-
-      function renderTomorrowBanner() {
-        const box = document.getElementById('tomorrowAlert');
-        const now = new Date();
-        const tom = new Date(now.getFullYear(), now.getMonth(), now.getDate() + 1);
-        const tomStr = tom.toISOString().slice(0, 10);
-
-        const list = readAllOrders().filter((o) => !o.archived && o.eventDate === tomStr);
-        if (!list.length) {
-          box.style.display = 'none';
-          return;
-        }
-
-        const info = list.map((o) => `${escapeHtml(o.clientName)} (${escapeHtml(o.eventType)}, ${escapeHtml(o.eventTime || '')})`).join('; ');
-        box
+      document.getElementBy
