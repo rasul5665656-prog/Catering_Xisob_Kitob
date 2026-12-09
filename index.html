@@ -3,169 +3,188 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <meta name="apple-mobile-web-app-capable" content="yes" />
-  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
-  <meta name="apple-mobile-web-app-title" content="Zakaz & Prokat" />
-  <title>Zakaz & Prokat</title>
+  <title>Catering Hisob-Kitob</title>
   <style>
     :root {
-      --c-main: #0f5132;
-      --c-accent: #198754;
-      --c-bg: #eef7f2;
-      --p-main: #1e3a8a;
-      --p-accent: #2563eb;
-      --p-bg: #eff6ff;
-      --bg: #f3f5f4;
+      --primary: #146c43;
+      --primary-dark: #0f5132;
+      --primary-light: #e8f5ee;
+      --bg: #f2f5f3;
       --card: #ffffff;
-      --text: #18221d;
-      --muted: #64746c;
-      --border: #dce3df;
+      --text: #1c2420;
+      --muted: #5c6b63;
+      --border: #d7e2dc;
       --danger: #dc3545;
+      --warning: #d97706;
+      --radius: 14px;
     }
 
     * {
       box-sizing: border-box;
       -webkit-tap-highlight-color: transparent;
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
     }
 
     body {
       margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
       background: var(--bg);
       color: var(--text);
-      padding-bottom: 44px;
+      padding-bottom: 40px;
     }
 
-    .top-nav {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 8px;
-      padding: 10px 12px;
-      background: #111c18;
+    .topbar {
+      background: var(--primary-dark);
+      color: #fff;
+      padding: 14px 14px 12px;
       position: sticky;
       top: 0;
-      z-index: 200;
+      z-index: 50;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.12);
     }
 
-    .nav-btn {
-      padding: 11px;
-      border-radius: 11px;
-      border: 1px solid rgba(255,255,255,0.18);
-      background: rgba(255,255,255,0.08);
-      color: #fff;
-      font-size: 14px;
+    .brand-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 10px;
+    }
+
+    .brand-title {
+      font-size: 18px;
       font-weight: 800;
-      cursor: pointer;
+      letter-spacing: 0.2px;
     }
 
-    .nav-btn.c-active {
-      background: var(--c-accent);
-      border-color: #86efac;
+    .brand-badge {
+      background: rgba(255,255,255,0.16);
+      padding: 4px 10px;
+      border-radius: 20px;
+      font-size: 12px;
+      font-weight: 600;
     }
 
-    .nav-btn.p-active {
-      background: var(--p-accent);
-      border-color: #93c5fd;
-    }
-
-    .sub-header {
-      color: #fff;
-      padding: 12px;
-      position: sticky;
-      top: 58px;
-      z-index: 150;
-      box-shadow: 0 2px 8px rgba(0,0,0,0.1);
-    }
-
-    .c-theme .sub-header { background: var(--c-main); }
-    .p-theme .sub-header { background: var(--p-main); }
-
-    .sub-row {
+    .nav-tabs {
       display: grid;
       grid-template-columns: repeat(4, 1fr);
       gap: 6px;
     }
 
-    .sub-btn {
-      padding: 9px 6px;
-      border-radius: 9px;
+    .nav-btn {
       border: none;
-      background: rgba(255,255,255,0.16);
+      background: rgba(255,255,255,0.12);
       color: #fff;
+      padding: 9px 4px;
+      border-radius: 10px;
       font-size: 12px;
       font-weight: 700;
       cursor: pointer;
-      text-align: center;
+      transition: 0.15s;
     }
 
-    .c-theme .sub-btn.active { background: #fff; color: var(--c-main); font-weight: 800; }
-    .p-theme .sub-btn.active { background: #fff; color: var(--p-main); font-weight: 800; }
+    .nav-btn.active {
+      background: #fff;
+      color: var(--primary-dark);
+    }
 
-    .wrap {
-      max-width: 640px;
+    .container {
+      max-width: 600px;
       margin: 0 auto;
       padding: 12px;
     }
 
-    .card {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 15px;
-      padding: 14px;
-      margin-bottom: 12px;
+    .section {
+      display: none;
     }
 
-    .title {
-      font-size: 15px;
+    .section.active {
+      display: block;
+    }
+
+    .card {
+      background: var(--card);
+      border-radius: var(--radius);
+      padding: 14px;
+      margin-bottom: 12px;
+      border: 1px solid var(--border);
+      box-shadow: 0 1px 4px rgba(0,0,0,0.03);
+    }
+
+    .card.highlight {
+      background: var(--primary-light);
+      border-color: #b7dec9;
+    }
+
+    .card-title {
+      font-size: 16px;
       font-weight: 800;
+      color: var(--primary-dark);
       margin: 0 0 12px;
       display: flex;
       justify-content: space-between;
       align-items: center;
     }
-    .c-theme .title { color: var(--c-main); }
-    .p-theme .title { color: var(--p-main); }
 
-    .g2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
-    .g3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
 
-    .field { margin-bottom: 11px; }
+    .field {
+      margin-bottom: 10px;
+    }
+
     .field label {
       display: block;
       font-size: 12px;
       font-weight: 700;
       margin-bottom: 5px;
-    }
-    .c-theme .field label b { color: var(--c-accent); }
-    .p-theme .field label b { color: var(--p-accent); }
-
-    input, select, textarea {
-      width: 100%;
-      padding: 10px;
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      font-size: 14px;
-      background: #fafcfb;
       color: var(--text);
     }
 
-    textarea { min-height: 66px; resize: vertical; }
-
-    .box {
-      background: #f8faf9;
-      border: 1px solid #e2e8e4;
-      border-radius: 12px;
-      padding: 10px;
-      margin-bottom: 11px;
+    input, select, textarea {
+      width: 100%;
+      padding: 10px 11px;
+      border: 1px solid #cbd8d1;
+      border-radius: 10px;
+      font-size: 15px;
+      background: #f8fbf9;
+      color: var(--text);
+      font-family: inherit;
     }
 
-    .box-head {
+    input:focus, select:focus, textarea:focus {
+      outline: none;
+      border-color: var(--primary);
+      background: #fff;
+    }
+
+    .cook-box {
+      background: #f4f9f6;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 10px;
+      margin-bottom: 10px;
+    }
+
+    .cook-header {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      font-size: 12px;
-      font-weight: 800;
+      gap: 8px;
       margin-bottom: 8px;
+    }
+
+    .btn-small {
+      background: var(--primary);
+      color: #fff;
+      border: none;
+      border-radius: 8px;
+      padding: 7px 12px;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
     }
 
     .cook-row {
@@ -175,18 +194,7 @@
       margin-bottom: 6px;
     }
 
-    .btn-add {
-      background: var(--c-accent);
-      color: #fff;
-      border: none;
-      border-radius: 8px;
-      padding: 5px 10px;
-      font-size: 12px;
-      font-weight: 700;
-      cursor: pointer;
-    }
-
-    .btn-x {
+    .btn-del {
       background: #fee2e2;
       color: var(--danger);
       border: none;
@@ -195,731 +203,700 @@
       cursor: pointer;
     }
 
-    .calc-panel {
-      border-radius: 15px;
-      padding: 14px;
-      margin-bottom: 12px;
+    .cook-total {
+      text-align: right;
+      font-size: 13px;
+      font-weight: 800;
+      color: var(--primary-dark);
+      margin-top: 4px;
     }
-    .c-theme .calc-panel { background: var(--c-bg); border: 1.5px solid #b7dec9; }
-    .p-theme .calc-panel { background: var(--p-bg); border: 1.5px solid #bfdbfe; }
 
-    .row-line {
+    .stat-row {
       display: flex;
       justify-content: space-between;
-      padding: 7px 0;
-      border-bottom: 1px solid rgba(0,0,0,0.06);
+      align-items: center;
+      padding: 8px 0;
+      border-bottom: 1px dashed #c4dfd0;
       font-size: 14px;
+      font-weight: 700;
     }
-    .row-line:last-of-type { border-bottom: none; }
 
-    .split-2 {
+    .stat-row:last-child {
+      border-bottom: none;
+    }
+
+    .val-expense { color: var(--danger); font-weight: 800; }
+    .val-profit { color: var(--primary-dark); font-weight: 800; font-size: 16px; }
+    .val-loss { color: var(--danger); font-weight: 800; font-size: 16px; }
+
+    .share-grid {
       display: grid;
       grid-template-columns: 1fr 1fr;
       gap: 8px;
-      margin-top: 10px;
+      margin: 10px 0;
     }
 
-    .s-box {
+    .share-box {
       background: #fff;
-      border: 1px solid #d5dfd9;
-      border-radius: 11px;
+      border: 1px solid #cce3d6;
+      border-radius: 10px;
       padding: 9px 10px;
     }
-    .s-box .k { font-size: 11px; font-weight: 700; color: var(--muted); }
-    .s-box .v { font-size: 14px; font-weight: 800; margin-top: 2px; }
-    .c-theme .s-box .v { color: var(--c-main); }
-    .p-theme .s-box .v { color: var(--p-main); }
 
-    .btn-save {
+    .share-box .lbl {
+      font-size: 11px;
+      color: var(--muted);
+      font-weight: 700;
+    }
+
+    .share-box .amt {
+      font-size: 14px;
+      font-weight: 800;
+      color: var(--primary-dark);
+      margin-top: 3px;
+    }
+
+    .btn-main {
       width: 100%;
-      padding: 13px;
-      border: none;
-      border-radius: 12px;
+      background: var(--primary);
       color: #fff;
+      border: none;
+      padding: 13px;
+      border-radius: 12px;
       font-size: 15px;
       font-weight: 800;
       cursor: pointer;
-      margin-top: 8px;
+      margin-top: 6px;
     }
-    .c-theme .btn-save { background: var(--c-main); }
-    .p-theme .btn-save { background: var(--p-main); }
 
-    .btn-cancel {
+    .btn-secondary {
       width: 100%;
-      padding: 10px;
+      background: #e5ece8;
+      color: var(--text);
       border: none;
+      padding: 10px;
       border-radius: 10px;
-      background: #e5e7eb;
-      color: #374151;
       font-size: 13px;
       font-weight: 700;
       cursor: pointer;
-      margin-top: 7px;
+      margin-top: 6px;
     }
 
-    .chips {
-      display: flex;
-      gap: 6px;
-      overflow-x: auto;
-      margin-bottom: 10px;
-    }
-    .chip {
-      padding: 6px 11px;
-      border-radius: 20px;
-      border: 1px solid var(--border);
-      background: #fff;
-      font-size: 12px;
-      font-weight: 700;
-      color: var(--muted);
-      cursor: pointer;
-      white-space: nowrap;
-    }
-    .c-theme .chip.active { background: var(--c-main); color: #fff; border-color: var(--c-main); }
-    .p-theme .chip.active { background: var(--p-main); color: #fff; border-color: var(--p-main); }
-
-    .list-card {
+    .order-card {
       background: #fff;
       border: 1px solid var(--border);
-      border-radius: 14px;
+      border-radius: 12px;
       padding: 12px;
       margin-bottom: 10px;
     }
 
-    .badge {
-      padding: 4px 8px;
-      border-radius: 8px;
+    .order-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 8px;
+      margin-bottom: 6px;
+    }
+
+    .order-name {
+      font-weight: 800;
+      font-size: 15px;
+    }
+
+    .status-pill {
       font-size: 11px;
       font-weight: 800;
-      white-space: nowrap;
+      padding: 3px 8px;
+      border-radius: 20px;
+      background: var(--primary-light);
+      color: var(--primary-dark);
     }
-    .b-wait { background: #fef3c7; color: #b45309; }
-    .b-done { background: #d1fae5; color: #065f46; }
-    .b-cancel { background: #fee2e2; color: #b91c1c; }
 
-    .nums-3 {
+    .order-meta {
+      font-size: 12px;
+      color: var(--muted);
+      line-height: 1.5;
+      margin-bottom: 8px;
+    }
+
+    .order-nums {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
       gap: 6px;
-      background: #f8faf9;
+      background: #f7faf8;
       padding: 8px;
-      border-radius: 10px;
-      margin: 8px 0;
-      font-size: 12px;
-    }
-    .nums-3 span { display: block; font-size: 10px; color: var(--muted); }
-    .nums-3 b { font-size: 13px; }
-
-    .act-row { display: flex; gap: 6px; margin-top: 8px; }
-    .btn-act {
-      flex: 1;
-      padding: 7px;
       border-radius: 8px;
-      border: 1px solid var(--border);
-      background: #fff;
+      font-size: 12px;
+      margin-bottom: 8px;
+    }
+
+    .order-actions {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .order-actions button {
+      flex: 1;
+      padding: 7px 8px;
+      border: none;
+      border-radius: 8px;
       font-size: 12px;
       font-weight: 700;
       cursor: pointer;
     }
 
-    .bar-item { margin-bottom: 11px; }
-    .bar-top { display: flex; justify-content: space-between; font-size: 12px; font-weight: 700; margin-bottom: 4px; }
-    .bar-bg { height: 13px; background: #e5e7eb; border-radius: 999px; overflow: hidden; }
-    .bar-val { height: 100%; border-radius: 999px; }
-
-    .pos { color: #0f5132; }
-    .neg { color: #dc3545; }
-    .muted { color: var(--muted); font-size: 12px; }
-    .hidden { display: none !important; }
-
-    .toast {
-      position: fixed;
-      bottom: 18px;
-      left: 50%;
-      transform: translateX(-50%);
-      background: #111827;
-      color: #fff;
-      padding: 10px 18px;
-      border-radius: 12px;
-      font-size: 13px;
-      font-weight: 700;
-      z-index: 999;
-      opacity: 0;
-      pointer-events: none;
-      transition: opacity 0.2s;
+    .empty {
+      text-align: center;
+      color: var(--muted);
+      padding: 28px 12px;
+      font-size: 14px;
     }
-    .toast.show { opacity: 1; }
   </style>
 </head>
 <body>
 
-  <!-- ASOSIY 2 TA BO'LIM: ZAKAZ VA PROKAT -->
-  <div class="top-nav">
-    <button class="nav-btn c-active" id="btn-sec-catering" onclick="openSection('catering')">Zakaz (Catering)</button>
-    <button class="nav-btn" id="btn-sec-prokat" onclick="openSection('prokat')">Prokat</button>
+  <div class="topbar">
+    <div class="brand-row">
+      <div class="brand-title">Catering Hisob-Kitob</div>
+      <div class="brand-badge">Alohida Tizim</div>
+    </div>
+    <div class="nav-tabs">
+      <button class="nav-btn active" onclick="switchTab('form', this)">Zakaz</button>
+      <button class="nav-btn" id="tabOrdersBtn" onclick="switchTab('orders', this)">Buyurtmalar (0)</button>
+      <button class="nav-btn" onclick="switchTab('stats', this)">1 Oylik Tahlil</button>
+      <button class="nav-btn" onclick="switchTab('archive', this)">Arxiv</button>
+    </div>
   </div>
 
-  <!-- ===================================================================== -->
-  <!-- ZAKAZ (CATERING 1–20)                                                 -->
-  <!-- ===================================================================== -->
-  <div id="sec-catering" class="c-theme">
-    <div class="sub-header">
-      <div class="sub-row">
-        <button class="sub-btn active" id="c-tab-zakaz" onclick="openCTab('zakaz')">Zakaz</button>
-        <button class="sub-btn" id="c-tab-list" onclick="openCTab('list')">Buyurtmalar (<span id="c-cnt-badge">0</span>)</button>
-        <button class="sub-btn" id="c-tab-grafik" onclick="openCTab('grafik')">1 Oylik Grafik</button>
-        <button class="sub-btn" id="c-tab-arxiv" onclick="openCTab('arxiv')">Arxiv</button>
-      </div>
-    </div>
-
-    <div class="wrap">
-      <!-- 1. ZAKAZ (1–20) -->
-      <div id="c-page-zakaz">
-        <div class="card">
-          <div class="title"><span id="c-form-lbl">Zakaz olish (1–12)</span></div>
-          <input type="hidden" id="c-edit-id" />
-
-          <div class="g2">
-            <div class="field">
-              <label><b>1)</b> Tadbir turi</label>
-              <select id="c-tadbir">
-                <option value="Kuyov navkar">1. Kuyov navkar</option>
-                <option value="Tug'ilgan kun">2. Tug'ilgan kun</option>
-                <option value="Osh / Xudoyi">3. Osh / Xudoyi</option>
-                <option value="Banket">4. Banket</option>
-                <option value="Furshet">5. Furshet</option>
-              </select>
-            </div>
-            <div class="field">
-              <label><b>5)</b> Menu</label>
-              <select id="c-menu">
-                <option value="Bronza">1. Bronza</option>
-                <option value="Silver">2. Silver</option>
-                <option value="Gold VIP">3. Gold VIP</option>
-              </select>
-            </div>
-          </div>
-
-          <div class="g2">
-            <div class="field">
-              <label><b>2)</b> Buyurtma sanasi</label>
-              <input type="date" id="c-sana" />
-            </div>
-            <div class="field">
-              <label><b>2)</b> Buyurtma vaqti</label>
-              <input type="time" id="c-vaqt" value="12:00" />
-            </div>
-          </div>
-
-          <div class="g2">
-            <div class="field">
-              <label><b>3)</b> Mijoz ismi</label>
-              <input type="text" id="c-mijoz" placeholder="Mijoz ismi" />
-            </div>
-            <div class="field">
-              <label><b>3)</b> Telefon</label>
-              <input type="tel" id="c-tel" placeholder="+998 90 ..." />
-            </div>
-          </div>
-
-          <div class="g2">
-            <div class="field">
-              <label><b>4)</b> Mehmonlar soni</label>
-              <input type="number" id="c-mehmon" inputmode="numeric" placeholder="0" />
-            </div>
-            <div class="field">
-              <label><b>6)</b> Kelishilgan summa</label>
-              <input type="number" id="c-summa" inputmode="numeric" placeholder="0" oninput="calcC()" />
-            </div>
-          </div>
-
-          <div class="field">
-            <label><b>7)</b> Bozorlik xarajati</label>
-            <input type="number" id="c-bozorlik" inputmode="numeric" placeholder="0" oninput="calcC()" />
-          </div>
-
-          <div class="box">
-            <div class="box-head">
-              <span><b>8)</b> Oshpaz xizmati (ism va berilgan pul)</span>
-              <button type="button" class="btn-add" onclick="addCCook()">+ Oshpaz</button>
-            </div>
-            <div id="c-cooks"></div>
-            <div class="muted" style="text-align:right; font-weight:800; color:var(--c-main);">
-              Oshpazlar jami: <span id="c-cooks-tot">0</span> so‘m
-            </div>
-          </div>
-
-          <div class="g2">
-            <div class="field">
-              <label><b>9)</b> Ofitsant xizmati</label>
-              <input type="number" id="c-ofitsant" inputmode="numeric" placeholder="0" oninput="calcC()" />
-            </div>
-            <div class="field">
-              <label><b>10)</b> Moyka xizmati</label>
-              <input type="number" id="c-moyka" inputmode="numeric" placeholder="0" oninput="calcC()" />
-            </div>
-          </div>
-
-          <div class="g2">
-            <div class="field">
-              <label><b>11)</b> Dostavka xizmati</label>
-              <input type="number" id="c-dostavka" inputmode="numeric" placeholder="0" oninput="calcC()" />
-            </div>
-            <div class="field">
-              <label><b>12)</b> Prokat Stul - Chinni xizmati</label>
-              <input type="number" id="c-prokatx" inputmode="numeric" placeholder="0" oninput="calcC()" />
-            </div>
-          </div>
+  <div class="container">
+    <!-- 1. ZAKAZ FORMASI -->
+    <div id="sec-form" class="section active">
+      <div class="card">
+        <div class="card-title">
+          <span id="formHeading">Zakaz olish (1–12)</span>
+          <button type="button" class="btn-small" style="background:#6c757d;" onclick="resetForm()">Tozalash</button>
         </div>
 
-        <div class="calc-panel">
-          <div class="title">Hisob-kitob va Holat (13–20)</div>
-          <div class="row-line"><span><b>13)</b> Jami xarajatlar</span><b id="c-r-xarajat" class="neg">0 so‘m</b></div>
-          <div class="row-line"><span><b>14)</b> Foyda</span><b id="c-r-foyda" class="pos">0 so‘m</b></div>
+        <input type="hidden" id="editId" value="" />
 
-          <div class="split-2">
-            <div class="s-box"><div class="k">15) Ehsonga 5%</div><div class="v" id="c-r-ehson">0 so‘m</div></div>
-            <div class="s-box"><div class="k">16) Reklama 5%</div><div class="v" id="c-r-reklama">0 so‘m</div></div>
-            <div class="s-box"><div class="k">17) Bank 70%</div><div class="v" id="c-r-bank">0 so‘m</div></div>
-            <div class="s-box"><div class="k">18) Miraziz aka va Rasul 20%</div><div class="v" id="c-r-sherik">0 so‘m</div></div>
-          </div>
-
-          <div class="field" style="margin-top:12px;">
-            <label><b>19)</b> Holat</label>
-            <select id="c-holat">
-              <option value="Kutilmoqda">1. Kutilmoqda</option>
-              <option value="Yakunlangan">2. Yakunlangan</option>
-              <option value="Bekor qilingan">3. Bekor qilingan</option>
+        <div class="grid-2">
+          <div class="field">
+            <label>1) Tadbir turi</label>
+            <select id="eventType">
+              <option value="Kuyov navkar">1. Kuyov navkar</option>
+              <option value="To'y / Banket">2. To'y / Banket</option>
+              <option value="Osh / Marosim">3. Osh / Marosim</option>
+              <option value="Coffee Break">4. Coffee Break</option>
+              <option value="Furshеt / Korporativ">5. Furshet / Korporativ</option>
+              <option value="Boshqa tadbir">6. Boshqa tadbir</option>
             </select>
           </div>
-
           <div class="field">
-            <label><b>20)</b> Fikr va mulohaza uchun</label>
-            <textarea id="c-fikr" placeholder="Fikr va mulohaza..."></textarea>
-          </div>
-
-          <button class="btn-save" onclick="saveC()">Saqlash</button>
-          <button class="btn-cancel hidden" id="c-cancel-btn" onclick="resetCForm()">Bekor qilish</button>
-        </div>
-      </div>
-
-      <!-- 2. BUYURTMALAR -->
-      <div id="c-page-list" class="hidden">
-        <div class="field">
-          <input type="text" id="c-q" placeholder="Qidiruv: mijoz, telefon, tadbir..." oninput="renderCList()" />
-        </div>
-        <div class="chips">
-          <button class="chip active" onclick="setCFilter('ALL', this)">Barchasi</button>
-          <button class="chip" onclick="setCFilter('Kutilmoqda', this)">Kutilmoqda</button>
-          <button class="chip" onclick="setCFilter('Yakunlangan', this)">Yakunlangan</button>
-          <button class="chip" onclick="setCFilter('Bekor qilingan', this)">Bekor qilingan</button>
-        </div>
-        <div id="c-list-box"></div>
-      </div>
-
-      <!-- 3. 1 OYLIK GRAFIK -->
-      <div id="c-page-grafik" class="hidden">
-        <div class="card">
-          <div class="title">
-            <span>1 Oylik Grafik</span>
-            <input type="month" id="c-month-picker" style="width:auto; padding:6px 8px; font-size:12px;" onchange="renderCGrafik()" />
-          </div>
-          <div class="nums-3">
-            <div><span>Zakazlar</span><b id="cg-cnt">0 ta</b></div>
-            <div><span>Kelishilgan</span><b id="cg-rev">0</b></div>
-            <div><span>Foyda</span><b id="cg-prof" class="pos">0</b></div>
-          </div>
-          <div id="c-grafik-bars"></div>
-        </div>
-      </div>
-
-      <!-- 4. ARXIV (HAR OY KALENDAR BO'YICHA SAQLANADI) -->
-      <div id="c-page-arxiv" class="hidden">
-        <div class="card">
-          <div class="title">Oylik Arxiv (Kalendar bo‘yicha)</div>
-          <div class="muted" style="margin-bottom:10px;">Har oyning grafigi va natijasi shu yerda saqlanib turadi. Oy ustiga bosing.</div>
-          <div id="c-arxiv-box"></div>
-        </div>
-        <div class="card">
-          <div class="title">Nusxa olish / Tiklash</div>
-          <div class="g2">
-            <button class="btn-save" style="margin:0;" onclick="exportCCSV()">CSV yuklash</button>
-            <button class="btn-cancel" style="margin:0;" onclick="exportCJSON()">JSON nusxa</button>
-          </div>
-          <label class="btn-cancel" style="display:block; text-align:center; margin-top:8px;">
-            JSON dan tiklash
-            <input type="file" accept=".json" style="display:none;" onchange="importCJSON(event)" />
-          </label>
-        </div>
-      </div>
-    </div>
-  </div>
-
-  <!-- ===================================================================== -->
-  <!-- PROKAT (1–16)                                                         -->
-  <!-- ===================================================================== -->
-  <div id="sec-prokat" class="p-theme hidden">
-    <div class="sub-header">
-      <div class="sub-row">
-        <button class="sub-btn active" id="p-tab-zakaz" onclick="openPTab('zakaz')">Zakaz</button>
-        <button class="sub-btn" id="p-tab-list" onclick="openPTab('list')">Zakazlar (<span id="p-cnt-badge">0</span>)</button>
-        <button class="sub-btn" id="p-tab-grafik" onclick="openPTab('grafik')">1 Oylik Grafik</button>
-        <button class="sub-btn" id="p-tab-arxiv" onclick="openPTab('arxiv')">Arxiv</button>
-      </div>
-    </div>
-
-    <div class="wrap">
-      <!-- 1. PROKAT ZAKAZ (1–16) -->
-      <div id="p-page-zakaz">
-        <div class="card">
-          <div class="title"><span id="p-form-lbl">Prokat zakaz (1–9)</span></div>
-          <input type="hidden" id="p-edit-id" />
-
-          <div class="g3">
-            <div class="field"><label><b>1)</b> Ismi</label><input type="text" id="p-ism" placeholder="Ism" /></div>
-            <div class="field"><label><b>1)</b> Nomeri</label><input type="tel" id="p-nomer" placeholder="+998..." /></div>
-            <div class="field"><label><b>1)</b> Sanasi</label><input type="date" id="p-sana" /></div>
-          </div>
-
-          <div class="g2">
-            <div class="field"><label><b>2)</b> Manzil (yozma)</label><input type="text" id="p-manzil" placeholder="Manzil" /></div>
-            <div class="field"><label><b>3)</b> Odam soni</label><input type="number" id="p-odam" inputmode="numeric" placeholder="0" /></div>
-          </div>
-
-          <div class="box">
-            <div class="box-head"><b>4)</b> Pasuda soni</div>
-            <div class="g3">
-              <div class="field" style="margin:0;"><label>Tilla pasuda</label><input type="number" id="p-pt" inputmode="numeric" placeholder="0" /></div>
-              <div class="field" style="margin:0;"><label>Oq pasuda</label><input type="number" id="p-po" inputmode="numeric" placeholder="0" /></div>
-              <div class="field" style="margin:0;"><label>Yengi pasuda</label><input type="number" id="p-py" inputmode="numeric" placeholder="0" /></div>
-            </div>
-          </div>
-
-          <div class="box">
-            <div class="box-head"><b>5)</b> O‘rtasiga nojkalar</div>
-            <div class="g3">
-              <div class="field" style="margin:0;"><label>Xrustal</label><input type="number" id="p-nx" inputmode="numeric" placeholder="0" /></div>
-              <div class="field" style="margin:0;"><label>Quyosh</label><input type="number" id="p-nq" inputmode="numeric" placeholder="0" /></div>
-              <div class="field" style="margin:0;"><label>Tilla</label><input type="number" id="p-nt" inputmode="numeric" placeholder="0" /></div>
-            </div>
-          </div>
-
-          <div class="box">
-            <div class="box-head"><b>6)</b> Stul soni</div>
-            <div class="g2">
-              <div class="field" style="margin:0;"><label>Koja</label><input type="number" id="p-sk" inputmode="numeric" placeholder="0" /></div>
-              <div class="field" style="margin:0;"><label>Barhit</label><input type="number" id="p-sb" inputmode="numeric" placeholder="0" /></div>
-            </div>
-          </div>
-
-          <div class="g2">
-            <div class="field"><label><b>7)</b> Kelishilgan summa</label><input type="number" id="p-summa" inputmode="numeric" placeholder="0" oninput="calcP()" /></div>
-            <div class="field"><label><b>9)</b> Xarajatlar (Dostavka, Yo‘lkira)</label><input type="number" id="p-xarajat" inputmode="numeric" placeholder="0" oninput="calcP()" /></div>
-          </div>
-
-          <div class="field">
-            <label><b>8)</b> Singan pasuda (Ro‘yxati yozma)</label>
-            <textarea id="p-singan" placeholder="Singan pasuda ro‘yxati..."></textarea>
-          </div>
-        </div>
-
-        <div class="calc-panel">
-          <div class="title">Hisob-kitob va Holat (10–16)</div>
-          <div class="row-line"><span><b>10)</b> Foyda</span><b id="p-r-foyda" class="pos">0 so‘m</b></div>
-
-          <div class="split-2">
-            <div class="s-box"><div class="k">11) Akbar oylik 17.5%</div><div class="v" id="p-r-akbar">0 so‘m</div></div>
-            <div class="s-box"><div class="k">12) Shukur oylik 17.5%</div><div class="v" id="p-r-shukur">0 so‘m</div></div>
-            <div class="s-box"><div class="k">13) Texnik xarajatlar 2%</div><div class="v" id="p-r-texnik">0 so‘m</div></div>
-            <div class="s-box"><div class="k">14) Target reklamasi 5%</div><div class="v" id="p-r-target">0 so‘m</div></div>
-            <div class="s-box" style="grid-column:span 2;"><div class="k">15) Sof foyda Bank 60%</div><div class="v" id="p-r-bank">0 so‘m</div></div>
-          </div>
-
-          <div class="field" style="margin-top:12px;">
-            <label><b>16)</b> Holat</label>
-            <select id="p-holat">
-              <option value="Jarayonda">Jarayonda</option>
-              <option value="Tugatildi">Tugatildi</option>
-              <option value="Bekor qilindi">Bekor qilindi</option>
+            <label>5) Menu</label>
+            <select id="menuType">
+              <option value="Bronza">1. Bronza</option>
+              <option value="Kumush">2. Kumush</option>
+              <option value="Oltin">3. Oltin</option>
+              <option value="VIP">4. VIP</option>
+              <option value="Maxsus kelishuv">5. Maxsus kelishuv</option>
             </select>
           </div>
-
-          <button class="btn-save" onclick="saveP()">Saqlash</button>
-          <button class="btn-cancel hidden" id="p-cancel-btn" onclick="resetPForm()">Bekor qilish</button>
         </div>
-      </div>
 
-      <!-- 2. PROKAT ZAKAZLAR -->
-      <div id="p-page-list" class="hidden">
+        <div class="grid-2">
+          <div class="field">
+            <label>2) Buyurtma sanasi</label>
+            <input type="date" id="eventDate" />
+          </div>
+          <div class="field">
+            <label>2) Buyurtma vaqti</label>
+            <input type="time" id="eventTime" value="12:00" />
+          </div>
+        </div>
+
+        <div class="grid-2">
+          <div class="field">
+            <label>3) Mijoz ismi</label>
+            <input type="text" id="clientName" placeholder="Mijoz ismi" />
+          </div>
+          <div class="field">
+            <label>3) Telefon</label>
+            <input type="tel" id="clientPhone" placeholder="+998 90 ..." />
+          </div>
+        </div>
+
+        <div class="grid-2">
+          <div class="field">
+            <label>4) Mehmonlar soni</label>
+            <input type="text" inputmode="numeric" id="guestsCount" placeholder="0" oninput="formatAndCalc(this)" />
+          </div>
+          <div class="field">
+            <label>6) Kelishilgan summa</label>
+            <input type="text" inputmode="numeric" id="agreedAmount" placeholder="0" oninput="formatAndCalc(this)" />
+          </div>
+        </div>
+
         <div class="field">
-          <input type="text" id="p-q" placeholder="Qidiruv: ism, nomer, manzil, singan..." oninput="renderPList()" />
+          <label>7) Bozorlik xarajati</label>
+          <input type="text" inputmode="numeric" id="groceryCost" placeholder="0" oninput="formatAndCalc(this)" />
         </div>
-        <div class="chips">
-          <button class="chip active" onclick="setPFilter('ALL', this)">Barchasi</button>
-          <button class="chip" onclick="setPFilter('Jarayonda', this)">Jarayonda</button>
-          <button class="chip" onclick="setPFilter('Tugatildi', this)">Tugatildi</button>
-          <button class="chip" onclick="setPFilter('Bekor qilindi', this)">Bekor qilindi</button>
+
+        <div class="cook-box">
+          <div class="cook-header">
+            <label style="margin:0;font-size:12px;font-weight:800;">8) Oshpaz xizmati (ism va berilgan pul)</label>
+            <button type="button" class="btn-small" onclick="addCookRow()">+ Oshpaz</button>
+          </div>
+          <div id="cooksList"></div>
+          <div class="cook-total">Oshpazlar jami: <span id="cooksTotalDisplay">0 so'm</span></div>
         </div>
-        <div id="p-list-box"></div>
+
+        <div class="grid-2">
+          <div class="field">
+            <label>9) Ofitsant xizmati</label>
+            <input type="text" inputmode="numeric" id="waiterCost" placeholder="0" oninput="formatAndCalc(this)" />
+          </div>
+          <div class="field">
+            <label>10) Moyka xizmati</label>
+            <input type="text" inputmode="numeric" id="dishwashCost" placeholder="0" oninput="formatAndCalc(this)" />
+          </div>
+        </div>
+
+        <div class="grid-2">
+          <div class="field">
+            <label>11) Dostavka xizmati</label>
+            <input type="text" inputmode="numeric" id="deliveryCost" placeholder="0" oninput="formatAndCalc(this)" />
+          </div>
+          <div class="field">
+            <label>12) Prokat Stul - Chinni xizmati</label>
+            <input type="text" inputmode="numeric" id="rentalCost" placeholder="0" oninput="formatAndCalc(this)" />
+          </div>
+        </div>
       </div>
 
-      <!-- 3. PROKAT 1 OYLIK GRAFIK -->
-      <div id="p-page-grafik" class="hidden">
-        <div class="card">
-          <div class="title">
-            <span>1 Oylik Grafik</span>
-            <input type="month" id="p-month-picker" style="width:auto; padding:6px 8px; font-size:12px;" onchange="renderPGrafik()" />
-          </div>
-          <div class="nums-3">
-            <div><span>Zakazlar</span><b id="pg-cnt">0 ta</b></div>
-            <div><span>Kelishilgan</span><b id="pg-rev">0</b></div>
-            <div><span>Foyda</span><b id="pg-prof" class="pos">0</b></div>
-          </div>
-          <div id="p-grafik-bars"></div>
-        </div>
-      </div>
+      <!-- HISOB-KITOB -->
+      <div class="card highlight">
+        <div class="card-title">Hisob-kitob va Holat (13–20)</div>
 
-      <!-- 4. PROKAT ARXIV -->
-      <div id="p-page-arxiv" class="hidden">
-        <div class="card">
-          <div class="title">Oylik Arxiv (Kalendar bo‘yicha)</div>
-          <div class="muted" style="margin-bottom:10px;">Har oyning grafigi shu yerda saqlanib turadi. Oy ustiga bosing.</div>
-          <div id="p-arxiv-box"></div>
+        <div class="stat-row">
+          <span>13) Jami xarajatlar</span>
+          <span class="val-expense" id="totalExpenseDisplay">0 so'm</span>
         </div>
-        <div class="card">
-          <div class="title">Nusxa olish / Tiklash</div>
-          <div class="g2">
-            <button class="btn-save" style="margin:0;" onclick="exportPCSV()">CSV yuklash</button>
-            <button class="btn-cancel" style="margin:0;" onclick="exportPJSON()">JSON nusxa</button>
+
+        <div class="stat-row">
+          <span>14) Sof foyda</span>
+          <span class="val-profit" id="netProfitDisplay">0 so'm</span>
+        </div>
+
+        <div class="share-grid">
+          <div class="share-box">
+            <div class="lbl">15) Ehsonga 5%</div>
+            <div class="amt" id="charityDisplay">0 so'm</div>
           </div>
-          <label class="btn-cancel" style="display:block; text-align:center; margin-top:8px;">
-            JSON dan tiklash
-            <input type="file" accept=".json" style="display:none;" onchange="importPJSON(event)" />
-          </label>
+          <div class="share-box">
+            <div class="lbl">16) Reklama 5%</div>
+            <div class="amt" id="adsDisplay">0 so'm</div>
+          </div>
+          <div class="share-box">
+            <div class="lbl">17) Bank 70%</div>
+            <div class="amt" id="bankDisplay">0 so'm</div>
+          </div>
+          <div class="share-box">
+            <div class="lbl">18) Miraziz aka va Rasul 20%</div>
+            <div class="amt" id="partnersDisplay">0 so'm</div>
+          </div>
         </div>
+
+        <div class="grid-2">
+          <div class="field">
+            <label>19) Holat</label>
+            <select id="orderStatus">
+              <option value="Yangi zakaz">Yangi zakaz</option>
+              <option value="Tayyorgarlikda">Tayyorgarlikda</option>
+              <option value="Bajarildi">Bajarildi</option>
+            </select>
+          </div>
+          <div class="field">
+            <label>Zaklad (olingan pul)</label>
+            <input type="text" inputmode="numeric" id="depositAmount" placeholder="0" oninput="formatAndCalc(this)" />
+          </div>
+        </div>
+
+        <div class="field">
+          <label>20) Izoh / Qoldiq ma'lumot</label>
+          <input type="text" id="orderNote" placeholder="Qo'shimcha eslatma..." />
+        </div>
+
+        <button type="button" class="btn-main" onclick="saveOrder()">Buyurtmani saqlash</button>
       </div>
     </div>
-  </div>
 
-  <div class="toast" id="toast">Saqlandi</div>
+    <!-- 2. FAOL BUYURTMALAR -->
+    <div id="sec-orders" class="section">
+      <div id="ordersContainer"></div>
+    </div>
+
+    <!-- 3. 1 OYLIK TAHLIL -->
+    <div id="sec-stats" class="section">
+      <div class="card">
+        <div class="card-title">Oylik moliyaviy tahlil</div>
+        <div class="field">
+          <label>Oyni tanlang (Arxivlangan va faol buyurtmalar bo'yicha)</label>
+          <input type="month" id="statsMonth" onchange="renderStats()" />
+        </div>
+        <div id="statsContainer"></div>
+      </div>
+
+      <div class="card">
+        <div class="card-title">Ma'lumotlarni zaxiralash</div>
+        <button type="button" class="btn-secondary" onclick="exportBackup()">Barcha ma'lumotlarni fayl qilib yuklab olish</button>
+      </div>
+    </div>
+
+    <!-- 4. ARXIV -->
+    <div id="sec-archive" class="section">
+      <div id="archiveContainer"></div>
+    </div>
+  </div>
 
   <script>
-    const C_STORE = 'zp_catering_v3';
-    const P_STORE = 'zp_prokat_v3';
-    const C_ARCH_STORE = 'zp_c_archive_v3';
-    const P_ARCH_STORE = 'zp_p_archive_v3';
+    const STORAGE_KEY = 'miraziz_catering_orders_v2';
 
-    let cData = JSON.parse(localStorage.getItem(C_STORE) || '[]');
-    let pData = JSON.parse(localStorage.getItem(P_STORE) || '[]');
-    let cArch = JSON.parse(localStorage.getItem(C_ARCH_STORE) || '{}');
-    let pArch = JSON.parse(localStorage.getItem(P_ARCH_STORE) || '{}');
-
-    let cFilter = 'ALL';
-    let pFilter = 'ALL';
-
-    function money(n) { return Math.round(Number(n) || 0).toLocaleString('ru-RU') + " so‘m"; }
-    function num(n) { return Math.round(Number(n) || 0).toLocaleString('ru-RU'); }
-    function today() { return new Date().toISOString().slice(0, 10); }
-    function curMonth() { return new Date().toISOString().slice(0, 7); }
-
-    function notify(msg) {
-      const t = document.getElementById('toast');
-      t.textContent = msg;
-      t.classList.add('show');
-      setTimeout(() => t.classList.remove('show'), 2000);
+    function parseNum(val) {
+      if (!val) return 0;
+      const cleaned = String(val).replace(/[^\d.-]/g, '');
+      const num = parseFloat(cleaned);
+      return isNaN(num) ? 0 : num;
     }
 
-    function openSection(sec) {
-      const isC = sec === 'catering';
-      document.getElementById('sec-catering').classList.toggle('hidden', !isC);
-      document.getElementById('sec-prokat').classList.toggle('hidden', isC);
-      document.getElementById('btn-sec-catering').className = 'nav-btn' + (isC ? ' c-active' : '');
-      document.getElementById('btn-sec-prokat').className = 'nav-btn' + (!isC ? ' p-active' : '');
-      window.scrollTo({ top: 0, behavior: 'smooth' });
+    function formatNum(num) {
+      return Math.round(num).toString().replace(/\B(?=(\d{3})+(?!\d))/g, ' ');
     }
 
-    function openCTab(tab) {
-      ['zakaz', 'list', 'grafik', 'arxiv'].forEach(t => {
-        document.getElementById('c-page-' + t).classList.toggle('hidden', t !== tab);
-        document.getElementById('c-tab-' + t).classList.toggle('active', t === tab);
-      });
-      if (tab === 'grafik') renderCGrafik();
-      if (tab === 'arxiv') renderCArxiv();
+    function formatMoney(num) {
+      return formatNum(num) + " so'm";
     }
 
-    function openPTab(tab) {
-      ['zakaz', 'list', 'grafik', 'arxiv'].forEach(t => {
-        document.getElementById('p-page-' + t).classList.toggle('hidden', t !== tab);
-        document.getElementById('p-tab-' + t).classList.toggle('active', t === tab);
-      });
-      if (tab === 'grafik') renderPGrafik();
-      if (tab === 'arxiv') renderPArxiv();
+    function formatAndCalc(el) {
+      const raw = el.value.replace(/[^\d]/g, '');
+      el.value = raw ? formatNum(parseInt(raw, 10)) : '';
+      calculateAll();
     }
 
-    /* ---------------- CATERING ---------------- */
-    function addCCook(name = '', amt = '') {
-      const div = document.createElement('div');
-      div.className = 'cook-row';
-      div.innerHTML = `
-        <input type="text" class="cc-name" placeholder="Oshpaz ismi" value="${name}" />
-        <input type="number" class="cc-amt" inputmode="numeric" placeholder="Berilgan pul" value="${amt}" oninput="calcC()" />
-        <button type="button" class="btn-x" onclick="this.parentElement.remove(); calcC();">✕</button>
+    function addCookRow(name = '', amount = '') {
+      const list = document.getElementById('cooksList');
+      const row = document.createElement('div');
+      row.className = 'cook-row';
+      row.innerHTML = `
+        <input type="text" placeholder="Oshpaz ismi" value="${name}" />
+        <input type="text" inputmode="numeric" placeholder="Summa" value="${amount ? formatNum(amount) : ''}" oninput="formatAndCalc(this)" />
+        <button type="button" class="btn-del" onclick="this.parentElement.remove(); calculateAll();">✕</button>
       `;
-      document.getElementById('c-cooks').appendChild(div);
-      calcC();
+      list.appendChild(row);
+      calculateAll();
     }
 
-    function readCCooks() {
-      let arr = [], tot = 0;
-      document.querySelectorAll('#c-cooks .cook-row').forEach(r => {
-        const n = r.querySelector('.cc-name').value.trim();
-        const a = Number(r.querySelector('.cc-amt').value) || 0;
-        if (n || a > 0) { arr.push({ name: n || 'Oshpaz', amount: a }); tot += a; }
+    function getCooksData() {
+      const rows = document.querySelectorAll('#cooksList .cook-row');
+      const cooks = [];
+      let total = 0;
+      rows.forEach(r => {
+        const inputs = r.querySelectorAll('input');
+        const name = inputs[0].value.trim();
+        const amount = parseNum(inputs[1].value);
+        if (name || amount > 0) {
+          cooks.push({ name, amount });
+          total += amount;
+        }
       });
-      return { arr, tot };
+      return { cooks, total };
     }
 
-    function calcC() {
-      const summa = Number(document.getElementById('c-summa').value) || 0;
-      const bozorlik = Number(document.getElementById('c-bozorlik').value) || 0;
-      const cooks = readCCooks();
-      document.getElementById('c-cooks-tot').textContent = num(cooks.tot);
+    function calculateAll() {
+      const agreed = parseNum(document.getElementById('agreedAmount').value);
+      const grocery = parseNum(document.getElementById('groceryCost').value);
+      const waiter = parseNum(document.getElementById('waiterCost').value);
+      const dishwash = parseNum(document.getElementById('dishwashCost').value);
+      const delivery = parseNum(document.getElementById('deliveryCost').value);
+      const rental = parseNum(document.getElementById('rentalCost').value);
+      const cooksInfo = getCooksData();
 
-      const ofitsant = Number(document.getElementById('c-ofitsant').value) || 0;
-      const moyka = Number(document.getElementById('c-moyka').value) || 0;
-      const dostavka = Number(document.getElementById('c-dostavka').value) || 0;
-      const prokatx = Number(document.getElementById('c-prokatx').value) || 0;
+      document.getElementById('cooksTotalDisplay').textContent = formatMoney(cooksInfo.total);
 
-      const xarajat = bozorlik + cooks.tot + ofitsant + moyka + dostavka + prokatx;
-      const foyda = summa - xarajat;
-      const base = foyda > 0 ? foyda : 0;
+      const totalExpense = grocery + cooksInfo.total + waiter + dishwash + delivery + rental;
+      const profit = agreed - totalExpense;
 
-      const ehson = base * 0.05;
-      const reklama = base * 0.05;
-      const bank = base * 0.70;
-      const sherik = base * 0.20;
+      const positiveProfit = profit > 0 ? profit : 0;
+      const charity = positiveProfit * 0.05;
+      const ads = positiveProfit * 0.05;
+      const bank = positiveProfit * 0.70;
+      const partners = positiveProfit * 0.20;
 
-      document.getElementById('c-r-xarajat').textContent = money(xarajat);
-      const fe = document.getElementById('c-r-foyda');
-      fe.textContent = money(foyda);
-      fe.className = foyda >= 0 ? 'pos' : 'neg';
+      document.getElementById('totalExpenseDisplay').textContent = formatMoney(totalExpense);
 
-      document.getElementById('c-r-ehson').textContent = money(ehson);
-      document.getElementById('c-r-reklama').textContent = money(reklama);
-      document.getElementById('c-r-bank').textContent = money(bank);
-      document.getElementById('c-r-sherik').textContent = money(sherik);
+      const profitEl = document.getElementById('netProfitDisplay');
+      profitEl.textContent = formatMoney(profit);
+      profitEl.className = profit >= 0 ? 'val-profit' : 'val-loss';
 
-      return { summa, bozorlik, cooks, ofitsant, moyka, dostavka, prokatx, xarajat, foyda, ehson, reklama, bank, sherik };
+      document.getElementById('charityDisplay').textContent = formatMoney(charity);
+      document.getElementById('adsDisplay').textContent = formatMoney(ads);
+      document.getElementById('bankDisplay').textContent = formatMoney(bank);
+      document.getElementById('partnersDisplay').textContent = formatMoney(partners);
+
+      return {
+        agreed,
+        grocery,
+        cooks: cooksInfo.cooks,
+        cooksTotal: cooksInfo.total,
+        waiter,
+        dishwash,
+        delivery,
+        rental,
+        totalExpense,
+        profit,
+        charity,
+        ads,
+        bank,
+        partners
+      };
     }
 
-    function syncCArchive() {
-      const map = {};
-      cData.forEach(o => {
-        if (o.holat === 'Bekor qilingan') return;
-        const m = (o.sana || '').slice(0, 7);
-        if (!m) return;
-        if (!map[m]) map[m] = { month: m, count: 0, rev: 0, exp: 0, prof: 0, ehson: 0, reklama: 0, bank: 0, sherik: 0, updatedAt: today() };
-        map[m].count += 1;
-        map[m].rev += Number(o.summa) || 0;
-        map[m].exp += Number(o.xarajat) || 0;
-        map[m].prof += Number(o.foyda) || 0;
-        map[m].ehson += Number(o.ehson) || 0;
-        map[m].reklama += Number(o.reklama) || 0;
-        map[m].bank += Number(o.bank) || 0;
-        map[m].sherik += Number(o.sherik) || 0;
-      });
-      cArch = map;
-      localStorage.setItem(C_ARCH_STORE, JSON.stringify(cArch));
+    function getOrders() {
+      try {
+        return JSON.parse(localStorage.getItem(STORAGE_KEY)) || [];
+      } catch (e) {
+        return [];
+      }
     }
 
-    function saveC() {
-      const mijoz = document.getElementById('c-mijoz').value.trim();
-      if (!mijoz) { alert("Mijoz ismini kiriting"); return; }
-      const c = calcC();
-      const editId = document.getElementById('c-edit-id').value;
-      const sana = document.getElementById('c-sana').value || today();
+    function setOrders(list) {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(list));
+      updateCounts();
+    }
 
-      const item = {
-        id: editId ? Number(editId) : Date.now(),
-        tadbir: document.getElementById('c-tadbir').value,
-        sana,
-        vaqt: document.getElementById('c-vaqt').value,
-        mijoz,
-        tel: document.getElementById('c-tel').value.trim(),
-        mehmon: Number(document.getElementById('c-mehmon').value) || 0,
-        menu: document.getElementById('c-menu').value,
-        summa: c.summa,
-        bozorlik: c.bozorlik,
-        oshpazlar: c.cooks.arr,
-        oshpazJami: c.cooks.tot,
-        ofitsant: c.ofitsant,
-        moyka: c.moyka,
-        dostavka: c.dostavka,
-        prokatx: c.prokatx,
-        xarajat: c.xarajat,
-        foyda: c.foyda,
-        ehson: c.ehson,
-        reklama: c.reklama,
-        bank: c.bank,
-        sherik: c.sherik,
-        holat: document.getElementById('c-holat').value,
-        fikr: document.getElementById('c-fikr').value.trim()
+    function saveOrder() {
+      const calc = calculateAll();
+      const clientName = document.getElementById('clientName').value.trim() || 'Nomsiz mijoz';
+      const eventDate = document.getElementById('eventDate').value || new Date().toISOString().slice(0, 10);
+      const editId = document.getElementById('editId').value;
+
+      const orderObj = {
+        id: editId || String(Date.now()),
+        eventType: document.getElementById('eventType').value,
+        menuType: document.getElementById('menuType').value,
+        eventDate,
+        eventTime: document.getElementById('eventTime').value,
+        clientName,
+        clientPhone: document.getElementById('clientPhone').value.trim(),
+        guests: parseNum(document.getElementById('guestsCount').value),
+        deposit: parseNum(document.getElementById('depositAmount').value),
+        status: document.getElementById('orderStatus').value,
+        note: document.getElementById('orderNote').value.trim(),
+        archived: false,
+        ...calc
       };
 
+      const orders = getOrders();
       if (editId) {
-        const idx = cData.findIndex(x => x.id === Number(editId));
-        if (idx > -1) cData[idx] = item;
+        const idx = orders.findIndex(o => o.id === editId);
+        if (idx !== -1) {
+          orderObj.archived = orders[idx].archived;
+          orders[idx] = orderObj;
+        }
       } else {
-        cData.unshift(item);
+        orders.unshift(orderObj);
       }
 
-      localStorage.setItem(C_STORE, JSON.stringify(cData));
-      syncCArchive();
-      refreshC();
-      resetCForm();
-      openCTab('list');
-      notify("Zakaz saqlandi");
+      setOrders(orders);
+      resetForm();
+      alert('Buyurtma aniq hisob-kitob bilan saqlandi!');
+      switchTab('orders', document.querySelectorAll('.nav-btn')[1]);
     }
 
-    function editC(id) {
-      const o = cData.find(x => x.id === id);
-      if (!o) return;
-      document.getElementById('c-edit-id').value = o.id;
-      document.getElementById('c-form-lbl').textContent = "Zakazni tahrirlash";
-      document.getElementById('c-cancel-btn').classList.remove('hidden');
-
-      document.getElementById('c-tadbir').value = o.tadbir;
-      document.getElementById('c-sana').value = o.sana;
-      document.getElementById('c-vaqt').value = o.vaqt || '12:00';
-      document.getElementById('c-mijoz').value = o.mijoz;
-      document.getElementById('c-tel').value = o.tel || '';
-      document.getElementById('c-mehmon').value = o.mehmon || '';
-      document.getElementById('c-menu').value = o.menu;
-      document.getElementById('c-summa').value = o.summa || '';
-      document.getElementById('c-bozorlik').value = o.bozorlik || '';
-      document.getElementById('c-ofitsant').value = o.ofitsant || '';
-      document.getElementById('c-moyka').value = o.moyka || '';
-      document.getElementById('c-dostavka').value = o.dostavka || '';
-      document.getElementById('c-prokatx').value = o.prokatx || '';
-      document.getElementById('c-holat').value = o.holat;
-      document.getElementById('c-fikr').value = o.fikr || '';
-
-      const box = document.getElementById('c-cooks');
-      box.innerHTML = '';
-      if (o.oshpazlar && o.oshpazlar.length) o.oshpazlar.forEach(k => addCCook(k.name, k.amount));
-      else addCCook();
-
-      calcC();
-      openCTab('zakaz');
+    function resetForm() {
+      document.getElementById('editId').value = '';
+      document.getElementById('formHeading').textContent = 'Zakaz olish (1–12)';
+      document.getElementById('clientName').value = '';
+      document.getElementById('clientPhone').value = '';
+      document.getElementById('guestsCount').value = '';
+      document.getElementById('agreedAmount').value = '';
+      document.getElementById('groceryCost').value = '';
+      document.getElementById('waiterCost').value = '';
+      document.getElementById('dishwashCost').value = '';
+      document.getElementById('deliveryCost').value = '';
+      document.getElementById('rentalCost').value = '';
+      document.getElementById('depositAmount').value = '';
+      document.getElementById('orderNote').value = '';
+      document.getElementById('cooksList').innerHTML = '';
+      calculateAll();
     }
 
-    function delC(id) {
-      if (!confirm("O‘chirilsinmi?")) return;
-      cData = cData.filter(x => x.id !== id);
-      localStorage.setItem(C_STORE, JSON.stringify(cData));
-      syncCArchive();
-      refreshC();
-      notify("O‘chirildi");
+    function editOrder(id) {
+      const order = getOrders().find(o => o.id === id);
+      if (!order) return;
+
+      document.getElementById('editId').value = order.id;
+      document.getElementById('formHeading').textContent = 'Buyurtmani tahrirlash';
+      document.getElementById('eventType').value = order.eventType;
+      document.getElementById('menuType').value = order.menuType;
+      document.getElementById('eventDate').value = order.eventDate;
+      document.getElementById('eventTime').value = order.eventTime;
+      document.getElementById('clientName').value = order.clientName;
+      document.getElementById('clientPhone').value = order.clientPhone || '';
+      document.getElementById('guestsCount').value = order.guests ? formatNum(order.guests) : '';
+      document.getElementById('agreedAmount').value = order.agreed ? formatNum(order.agreed) : '';
+      document.getElementById('groceryCost').value = order.grocery ? formatNum(order.grocery) : '';
+      document.getElementById('waiterCost').value = order.waiter ? formatNum(order.waiter) : '';
+      document.getElementById('dishwashCost').value = order.dishwash ? formatNum(order.dishwash) : '';
+      document.getElementById('deliveryCost').value = order.delivery ? formatNum(order.delivery) : '';
+      document.getElementById('rentalCost').value = order.rental ? formatNum(order.rental) : '';
+      document.getElementById('depositAmount').value = order.deposit ? formatNum(order.deposit) : '';
+      document.getElementById('orderStatus').value = order.status;
+      document.getElementById('orderNote').value = order.note || '';
+
+      const cooksList = document.getElementById('cooksList');
+      cooksList.innerHTML = '';
+      if (order.cooks && order.cooks.length) {
+        order.cooks.forEach(c => addCookRow(c.name, c.amount));
+      }
+
+      calculateAll();
+      switchTab('form', document.querySelectorAll('.nav-btn')[0]);
     }
 
-    function resetCForm() {
-      document
+    function toggleArchive(id) {
+      const orders = getOrders();
+      const idx = orders.findIndex(o => o.id === id);
+      if (idx !== -1) {
+        orders[idx].archived = !orders[idx].archived;
+        setOrders(orders);
+        renderOrders();
+        renderArchive();
+      }
+    }
+
+    function deleteOrder(id) {
+      if (!confirm("Rostdan ham bu buyurtmani o'chirmoqchimisiz?")) return;
+      const orders = getOrders().filter(o => o.id !== id);
+      setOrders(orders);
+      renderOrders();
+      renderArchive();
+    }
+
+    function buildOrderCard(o, isArchive) {
+      const remaining = (o.agreed || 0) - (o.deposit || 0);
+      return `
+        <div class="order-card">
+          <div class="order-top">
+            <div>
+              <div class="order-name">${o.clientName} (${o.eventType})</div>
+              <div class="order-meta">
+                Sana: <b>${o.eventDate}</b> ${o.eventTime || ''} | Mehmon: <b>${o.guests || 0} ta</b> | Menu: <b>${o.menuType}</b><br/>
+                Tel: ${o.clientPhone || '-'} | Qoldiq to'lov: <b>${formatMoney(remaining)}</b>
+              </div>
+            </div>
+            <span class="status-pill">${o.status}</span>
+          </div>
+          <div class="order-nums">
+            <div>Kelishilgan:<br/><b>${formatMoney(o.agreed)}</b></div>
+            <div>Xarajat:<br/><b style="color:#dc3545">${formatMoney(o.totalExpense)}</b></div>
+            <div>Sof foyda:<br/><b style="color:#0f5132">${formatMoney(o.profit)}</b></div>
+          </div>
+          <div class="order-actions">
+            <button style="background:#e8f5ee;color:#0f5132;" onclick="editOrder('${o.id}')">Tahrirlash</button>
+            <button style="background:#fff3cd;color:#856404;" onclick="toggleArchive('${o.id}')">${isArchive ? 'Qaytarish' : 'Arxivlash'}</button>
+            <button style="background:#fee2e2;color:#dc3545;" onclick="deleteOrder('${o.id}')">O'chirish</button>
+          </div>
+        </div>
+      `;
+    }
+
+    function renderOrders() {
+      const active = getOrders().filter(o => !o.archived);
+      const container = document.getElementById('ordersContainer');
+      if (!active.length) {
+        container.innerHTML = '<div class="empty">Hozircha faol buyurtmalar yo\'q.</div>';
+        return;
+      }
+      container.innerHTML = active.map(o => buildOrderCard(o, false)).join('');
+    }
+
+    function renderArchive() {
+      const archived = getOrders().filter(o => o.archived);
+      const container = document.getElementById('archiveContainer');
+      if (!archived.length) {
+        container.innerHTML = '<div class="empty">Arxivda buyurtmalar yo\'q.</div>';
+        return;
+      }
+      container.innerHTML = archived.map(o => buildOrderCard(o, true)).join('');
+    }
+
+    function renderStats() {
+      const monthVal = document.getElementById('statsMonth').value;
+      const all = getOrders();
+      const filtered = monthVal ? all.filter(o => (o.eventDate || '').startsWith(monthVal)) : all;
+
+      let totalSum = 0, totalExp = 0, totalProf = 0, totalGuests = 0;
+      let totalCharity = 0, totalAds = 0, totalBank = 0, totalPartners = 0;
+
+      filtered.forEach(o => {
+        totalSum += o.agreed || 0;
+        totalExp += o.totalExpense || 0;
+        totalProf += o.profit || 0;
+        totalGuests += o.guests || 0;
+        totalCharity += o.charity || 0;
+        totalAds += o.ads || 0;
+        totalBank += o.bank || 0;
+        totalPartners += o.partners || 0;
+      });
+
+      document.getElementById('statsContainer').innerHTML = `
+        <div class="stat-row"><span>Tadbirlar soni:</span><b>${filtered.length} ta (${totalGuests} mehmon)</b></div>
+        <div class="stat-row"><span>Jami kelishilgan tushum:</span><b>${formatMoney(totalSum)}</b></div>
+        <div class="stat-row"><span>Jami xarajatlar:</span><b class="val-expense">${formatMoney(totalExp)}</b></div>
+        <div class="stat-row"><span>Jami sof foyda:</span><b class="val-profit">${formatMoney(totalProf)}</b></div>
+        <div class="share-grid">
+          <div class="share-box"><div class="lbl">Ehson (5%)</div><div class="amt">${formatMoney(totalCharity)}</div></div>
+          <div class="share-box"><div class="lbl">Reklama (5%)</div><div class="amt">${formatMoney(totalAds)}</div></div>
+          <div class="share-box"><div class="lbl">Bank (70%)</div><div class="amt">${formatMoney(totalBank)}</div></div>
+          <div class="share-box"><div class="lbl">Miraziz aka va Rasul (20%)</div><div class="amt">${formatMoney(totalPartners)}</div></div>
+        </div>
+      `;
+    }
+
+    function updateCounts() {
+      const activeCount = getOrders().filter(o => !o.archived).length;
+      document.getElementById('tabOrdersBtn').textContent = `Buyurtmalar (${activeCount})`;
+    }
+
+    function switchTab(tab, btn) {
+      document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+      document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
+      document.getElementById('sec-' + tab).classList.add('active');
+      if (btn) btn.classList.add('active');
+
+      if (tab === 'orders') renderOrders();
+      if (tab === 'archive') renderArchive();
+      if (tab === 'stats') renderStats();
+    }
+
+    function exportBackup() {
+      const dataStr = JSON.stringify(getOrders(), null, 2);
+      const blob = new Blob([dataStr], { type: 'application/json' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `catering_backup_${new Date().toISOString().slice(0,10)}.json`;
+      a.click();
+    }
+
+    (function init() {
+      const today = new Date().toISOString().slice(0, 10);
+      document.getElementById('eventDate').value = today;
+      document.getElementById('statsMonth').value = today.slice(0, 7);
+      updateCounts();
+      calculateAll();
+    })();
+  </script>
+</body>
+</html>
