@@ -3,21 +3,24 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>Catering Hisob-Kitob</title>
+  <title>Catering Hisob-Kitob PRO</title>
   <style>
     :root {
-      --primary: #146c43;
-      --primary-dark: #0f5132;
-      --primary-light: #e8f5ee;
-      --bg: #f2f5f3;
-      --card: #ffffff;
-      --text: #1c2420;
-      --muted: #5c6b63;
-      --border: #d7e2dc;
-      --danger: #dc3545;
-      --warning: #d97706;
-      --warn-bg: #fef3c7;
-      --radius: 14px;
+      --bg: #eef3f0;
+      --surface: #ffffff;
+      --surface-soft: #f6faf8;
+      --primary: #0f5132;
+      --primary-2: #198754;
+      --primary-tint: #e6f4ec;
+      --ink: #132019;
+      --muted: #55675e;
+      --line: #d4e0d9;
+      --danger: #c92a2a;
+      --danger-tint: #fff5f5;
+      --warn: #b45309;
+      --warn-tint: #fef3c7;
+      --radius: 16px;
+      --shadow: 0 6px 20px rgba(15, 81, 50, 0.06);
     }
 
     * {
@@ -29,125 +32,133 @@
       margin: 0;
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
       background: var(--bg);
-      color: var(--text);
-      padding-bottom: 44px;
+      color: var(--ink);
+      padding-bottom: 56px;
     }
 
-    .topbar {
-      background: var(--primary-dark);
+    .header {
+      background: linear-gradient(135deg, #0b3d26 0%, #146c43 100%);
       color: #fff;
       padding: 14px 14px 12px;
       position: sticky;
       top: 0;
-      z-index: 50;
-      box-shadow: 0 2px 10px rgba(0,0,0,0.12);
+      z-index: 60;
+      box-shadow: 0 4px 16px rgba(11, 61, 38, 0.22);
     }
 
-    .brand-row {
+    .header-top {
       display: flex;
       justify-content: space-between;
       align-items: center;
       margin-bottom: 10px;
     }
 
-    .brand-title {
+    .app-title {
       font-size: 18px;
       font-weight: 800;
       letter-spacing: 0.2px;
     }
 
-    .brand-badge {
-      background: rgba(255,255,255,0.16);
+    .app-sub {
+      font-size: 11px;
+      background: rgba(255, 255, 255, 0.16);
       padding: 4px 10px;
-      border-radius: 20px;
-      font-size: 12px;
-      font-weight: 600;
+      border-radius: 999px;
+      font-weight: 700;
     }
 
-    .nav-tabs {
+    .tabs {
       display: grid;
       grid-template-columns: repeat(4, 1fr);
       gap: 6px;
     }
 
-    .nav-btn {
+    .tab-btn {
       border: none;
-      background: rgba(255,255,255,0.12);
+      background: rgba(255, 255, 255, 0.13);
       color: #fff;
       padding: 9px 4px;
-      border-radius: 10px;
+      border-radius: 11px;
       font-size: 12px;
       font-weight: 700;
       cursor: pointer;
-      transition: 0.15s;
+      transition: 0.15s ease;
     }
 
-    .nav-btn.active {
+    .tab-btn.active {
       background: #fff;
-      color: var(--primary-dark);
+      color: var(--primary);
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.12);
     }
 
-    .container {
-      max-width: 600px;
+    .wrap {
+      max-width: 640px;
       margin: 0 auto;
       padding: 12px;
     }
 
-    .section {
+    .panel {
       display: none;
     }
 
-    .section.active {
+    .panel.active {
       display: block;
     }
 
-    .alert-banner {
-      background: var(--warn-bg);
+    .alert-box {
+      background: var(--warn-tint);
       border: 1px solid #f59e0b;
       color: #78350f;
-      border-radius: 12px;
-      padding: 10px 12px;
+      border-radius: 14px;
+      padding: 11px 13px;
       margin-bottom: 12px;
       font-size: 13px;
       font-weight: 700;
+      line-height: 1.45;
     }
 
     .card {
-      background: var(--card);
+      background: var(--surface);
+      border: 1px solid var(--line);
       border-radius: var(--radius);
-      padding: 14px;
+      padding: 15px;
       margin-bottom: 12px;
-      border: 1px solid var(--border);
-      box-shadow: 0 1px 4px rgba(0,0,0,0.03);
+      box-shadow: var(--shadow);
     }
 
-    .card.highlight {
-      background: var(--primary-light);
+    .card.summary-card {
+      background: var(--primary-tint);
       border-color: #b7dec9;
     }
 
-    .card-title {
-      font-size: 16px;
-      font-weight: 800;
-      color: var(--primary-dark);
-      margin: 0 0 12px;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-    }
-
-    .step-badge {
+    .stage-pill {
       display: inline-block;
       background: var(--primary);
       color: #fff;
       font-size: 11px;
       font-weight: 800;
-      padding: 3px 9px;
-      border-radius: 20px;
+      padding: 3px 10px;
+      border-radius: 999px;
       margin-bottom: 8px;
+      letter-spacing: 0.3px;
     }
 
-    .grid-2 {
+    .card-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    .card-title {
+      margin: 0;
+      font-size: 16px;
+      font-weight: 800;
+      color: var(--primary);
+    }
+
+    .row-2 {
       display: grid;
       grid-template-columns: 1fr 1fr;
       gap: 10px;
@@ -161,36 +172,36 @@
       display: block;
       font-size: 12px;
       font-weight: 700;
+      color: var(--ink);
       margin-bottom: 5px;
-      color: var(--text);
     }
 
     input, select, textarea {
       width: 100%;
-      padding: 10px 11px;
-      border: 1px solid #cbd8d1;
-      border-radius: 10px;
+      padding: 10px 12px;
+      border: 1px solid #c5d5cc;
+      border-radius: 11px;
+      background: var(--surface-soft);
+      color: var(--ink);
       font-size: 15px;
-      background: #f8fbf9;
-      color: var(--text);
       font-family: inherit;
     }
 
     input:focus, select:focus, textarea:focus {
       outline: none;
-      border-color: var(--primary);
+      border-color: var(--primary-2);
       background: #fff;
     }
 
-    .cook-box {
-      background: #f4f9f6;
-      border: 1px solid var(--border);
-      border-radius: 12px;
+    .cooks-panel {
+      background: var(--surface-soft);
+      border: 1px solid var(--line);
+      border-radius: 13px;
       padding: 10px;
       margin-bottom: 10px;
     }
 
-    .cook-header {
+    .cooks-top {
       display: flex;
       justify-content: space-between;
       align-items: center;
@@ -198,145 +209,147 @@
       margin-bottom: 8px;
     }
 
-    .btn-small {
-      background: var(--primary);
-      color: #fff;
-      border: none;
-      border-radius: 8px;
-      padding: 7px 12px;
-      font-size: 13px;
-      font-weight: 700;
-      cursor: pointer;
-      white-space: nowrap;
-    }
-
-    .cook-row {
+    .cook-line {
       display: grid;
-      grid-template-columns: 1.3fr 1fr 34px;
+      grid-template-columns: 1.35fr 1fr 34px;
       gap: 6px;
       margin-bottom: 6px;
     }
 
-    .btn-del {
-      background: #fee2e2;
-      color: var(--danger);
+    .btn-mini {
       border: none;
-      border-radius: 8px;
+      background: var(--primary-2);
+      color: #fff;
+      padding: 7px 12px;
+      border-radius: 9px;
+      font-size: 12px;
+      font-weight: 800;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    .btn-x {
+      border: none;
+      background: var(--danger-tint);
+      color: var(--danger);
+      border-radius: 9px;
       font-weight: 800;
       cursor: pointer;
     }
 
-    .cook-total {
+    .cooks-sum {
       text-align: right;
       font-size: 13px;
       font-weight: 800;
-      color: var(--primary-dark);
+      color: var(--primary);
       margin-top: 4px;
     }
 
-    .stat-row {
+    .metric-row {
       display: flex;
       justify-content: space-between;
       align-items: center;
       padding: 8px 0;
-      border-bottom: 1px dashed #c4dfd0;
+      border-bottom: 1px dashed #c1decb;
       font-size: 14px;
       font-weight: 700;
     }
 
-    .stat-row:last-child {
+    .metric-row:last-child {
       border-bottom: none;
     }
 
-    .val-expense { color: var(--danger); font-weight: 800; }
-    .val-profit { color: var(--primary-dark); font-weight: 800; font-size: 16px; }
-    .val-loss { color: var(--danger); font-weight: 800; font-size: 16px; }
+    .num-exp { color: var(--danger); font-weight: 800; }
+    .num-ok { color: var(--primary); font-weight: 800; font-size: 16px; }
+    .num-bad { color: var(--danger); font-weight: 800; font-size: 16px; }
 
-    .share-grid {
+    .shares-grid {
       display: grid;
       grid-template-columns: 1fr 1fr;
       gap: 8px;
-      margin: 10px 0;
+      margin: 10px 0 4px;
     }
 
-    .share-box {
+    .share-item {
       background: #fff;
-      border: 1px solid #cce3d6;
-      border-radius: 10px;
-      padding: 9px 10px;
+      border: 1px solid #c8e1d2;
+      border-radius: 12px;
+      padding: 10px;
     }
 
-    .share-box .lbl {
+    .share-name {
       font-size: 11px;
-      color: var(--muted);
       font-weight: 700;
+      color: var(--muted);
     }
 
-    .share-box .amt {
+    .share-val {
       font-size: 14px;
       font-weight: 800;
-      color: var(--primary-dark);
+      color: var(--primary);
       margin-top: 3px;
     }
 
-    .btn-main {
+    .btn-save {
       width: 100%;
+      border: none;
       background: var(--primary);
       color: #fff;
-      border: none;
       padding: 13px;
-      border-radius: 12px;
+      border-radius: 13px;
       font-size: 15px;
       font-weight: 800;
       cursor: pointer;
-      margin-top: 6px;
+      margin-top: 8px;
     }
 
-    .btn-secondary {
+    .btn-ghost {
       width: 100%;
-      background: #e5ece8;
-      color: var(--text);
-      border: none;
+      border: 1px solid var(--line);
+      background: #f8faf9;
+      color: var(--ink);
       padding: 10px;
-      border-radius: 10px;
+      border-radius: 11px;
       font-size: 13px;
       font-weight: 700;
       cursor: pointer;
       margin-top: 6px;
     }
 
-    .filter-bar {
+    .filter-row {
       display: flex;
       gap: 8px;
       margin-bottom: 12px;
       align-items: center;
     }
 
-    .date-group {
+    .day-block {
       margin-bottom: 14px;
     }
 
-    .date-group-header {
-      background: var(--primary-dark);
+    .day-banner {
+      background: var(--primary);
       color: #fff;
       padding: 8px 12px;
-      border-radius: 10px;
+      border-radius: 11px;
       font-size: 13px;
       font-weight: 800;
       margin-bottom: 8px;
       display: flex;
       justify-content: space-between;
+      align-items: center;
     }
 
-    .order-card {
+    .order-item {
       background: #fff;
-      border: 1px solid var(--border);
-      border-radius: 12px;
+      border: 1px solid var(--line);
+      border-radius: 14px;
       padding: 12px;
       margin-bottom: 10px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.03);
     }
 
-    .order-top {
+    .order-head {
       display: flex;
       justify-content: space-between;
       align-items: flex-start;
@@ -344,109 +357,129 @@
       margin-bottom: 6px;
     }
 
-    .order-name {
-      font-weight: 800;
+    .order-title {
       font-size: 15px;
+      font-weight: 800;
     }
 
-    .status-pill {
+    .tag {
+      background: var(--primary-tint);
+      color: var(--primary);
       font-size: 11px;
       font-weight: 800;
-      padding: 3px 8px;
-      border-radius: 20px;
-      background: var(--primary-light);
-      color: var(--primary-dark);
+      padding: 3px 9px;
+      border-radius: 999px;
       white-space: nowrap;
     }
 
-    .order-meta {
+    .order-sub {
       font-size: 12px;
       color: var(--muted);
       line-height: 1.5;
       margin-bottom: 8px;
     }
 
-    .order-nums {
+    .order-3col {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
       gap: 6px;
-      background: #f7faf8;
+      background: var(--surface-soft);
+      border: 1px solid #e1ece6;
       padding: 8px;
-      border-radius: 8px;
+      border-radius: 10px;
       font-size: 12px;
       margin-bottom: 8px;
     }
 
-    .details-box {
-      background: #f3f8f5;
-      border: 1px solid #d5e5dc;
-      border-radius: 8px;
-      padding: 9px 10px;
+    .detail-drawer {
+      display: none;
+      background: #f4f9f6;
+      border: 1px solid #cce0d4;
+      border-radius: 10px;
+      padding: 10px;
       font-size: 12px;
       line-height: 1.55;
       margin-bottom: 8px;
-      display: none;
     }
 
-    .details-box.open {
+    .detail-drawer.open {
       display: block;
     }
 
-    .order-actions {
+    .order-btns {
       display: flex;
       gap: 6px;
       flex-wrap: wrap;
     }
 
-    .order-actions button {
+    .order-btns button {
       flex: 1;
-      min-width: 72px;
-      padding: 7px 8px;
+      min-width: 74px;
       border: none;
-      border-radius: 8px;
+      padding: 7px 8px;
+      border-radius: 9px;
       font-size: 12px;
       font-weight: 700;
       cursor: pointer;
     }
 
-    .empty {
+    .type-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 8px;
+      font-size: 12px;
+    }
+
+    .type-table th, .type-table td {
+      padding: 8px 6px;
+      border-bottom: 1px solid var(--line);
+      text-align: left;
+    }
+
+    .type-table th {
+      color: var(--muted);
+      font-weight: 800;
+      background: var(--surface-soft);
+    }
+
+    .empty-state {
       text-align: center;
       color: var(--muted);
-      padding: 28px 12px;
+      padding: 30px 12px;
       font-size: 14px;
     }
   </style>
 </head>
 <body>
 
-  <div class="topbar">
-    <div class="brand-row">
-      <div class="brand-title">Catering Hisob-Kitob</div>
-      <div class="brand-badge">Bosqichli Tizim</div>
+  <header class="header">
+    <div class="header-top">
+      <div class="app-title">Catering Hisob-Kitob</div>
+      <div class="app-sub">To'liq Tahlil Tizimi</div>
     </div>
-    <div class="nav-tabs">
-      <button class="nav-btn active" onclick="switchTab('form', this)">Zakaz</button>
-      <button class="nav-btn" id="tabOrdersBtn" onclick="switchTab('orders', this)">Buyurtmalar (0)</button>
-      <button class="nav-btn" onclick="switchTab('stats', this)">1 Oylik Tahlil</button>
-      <button class="nav-btn" onclick="switchTab('archive', this)">Arxiv</button>
-    </div>
-  </div>
+    <nav class="tabs">
+      <button class="tab-btn active" onclick="openPanel('form', this)">Zakaz</button>
+      <button class="tab-btn" id="ordersCountTab" onclick="openPanel('orders', this)">Buyurtmalar (0)</button>
+      <button class="tab-btn" onclick="openPanel('stats', this)">1 Oylik Tahlil</button>
+      <button class="tab-btn" onclick="openPanel('archive', this)">Arxiv</button>
+    </nav>
+  </header>
 
-  <div class="container">
-    <div id="reminderBanner" class="alert-banner" style="display:none;"></div>
+  <main class="wrap">
+    <div id="tomorrowAlert" class="alert-box" style="display:none;"></div>
 
-    <!-- 1. ZAKAZ FORMASI -->
-    <div id="sec-form" class="section active">
+    <!-- 1. ZAKAZ VA XARAJATLAR -->
+    <section id="panel-form" class="panel active">
       <div class="card">
-        <span class="step-badge">1-ETAP: ZAKAZ OLISH</span>
-        <div class="card-title">
-          <span id="formHeading">Yangi zakaz kiritish</span>
-          <button type="button" class="btn-small" style="background:#6c757d;" onclick="resetForm()">Tozalash</button>
+        <span class="stage-pill">1-BOSQICH: ZAKAZ OLISH</span>
+        <div class="card-head">
+          <h2 class="card-title" id="formTitle">Yangi buyurtma</h2>
+          <button type="button" class="btn-mini" style="background:#6c757d;" onclick="clearForm()">Tozalash</button>
         </div>
 
-        <input type="hidden" id="editId" value="" />
+        <input type="hidden" id="recordId" value="" />
 
-        <div class="grid-2">
+        <div class="row-2">
           <div class="field">
             <label>1) Tadbir turi</label>
             <select id="eventType">
@@ -470,7 +503,7 @@
           </div>
         </div>
 
-        <div class="grid-2">
+        <div class="row-2">
           <div class="field">
             <label>3) Tadbir sanasi</label>
             <input type="date" id="eventDate" />
@@ -481,7 +514,7 @@
           </div>
         </div>
 
-        <div class="grid-2">
+        <div class="row-2">
           <div class="field">
             <label>5) Mijoz ismi</label>
             <input type="text" id="clientName" placeholder="Mijoz ismi" />
@@ -492,25 +525,25 @@
           </div>
         </div>
 
-        <div class="grid-2">
+        <div class="row-2">
           <div class="field">
             <label>7) Mehmonlar soni</label>
-            <input type="text" inputmode="numeric" id="guestsCount" placeholder="0" oninput="formatAndCalc(this)" />
+            <input type="text" inputmode="numeric" id="guestsInput" placeholder="0" oninput="onMoneyInput(this)" />
           </div>
           <div class="field">
             <label>8) Kelishilgan summa</label>
-            <input type="text" inputmode="numeric" id="agreedAmount" placeholder="0" oninput="formatAndCalc(this)" />
+            <input type="text" inputmode="numeric" id="agreedInput" placeholder="0" oninput="onMoneyInput(this)" />
           </div>
         </div>
 
-        <div class="grid-2">
+        <div class="row-2">
           <div class="field">
             <label>9) Zaklad (olingan pul)</label>
-            <input type="text" inputmode="numeric" id="depositAmount" placeholder="0" oninput="formatAndCalc(this)" />
+            <input type="text" inputmode="numeric" id="depositInput" placeholder="0" oninput="onMoneyInput(this)" />
           </div>
           <div class="field">
-            <label>10) Holat</label>
-            <select id="orderStatus">
+            <label>10) Buyurtma holati</label>
+            <select id="statusInput">
               <option value="Zakaz olindi">Zakaz olindi</option>
               <option value="Jarayonda">Jarayonda</option>
               <option value="Bajarildi">Bajarildi</option>
@@ -520,216 +553,233 @@
       </div>
 
       <div class="card">
-        <span class="step-badge">2-ETAP: XARAJATLAR VA TAFSILOTLAR</span>
-        <div class="card-title">Xarajatlarni alohida kiritish</div>
+        <span class="stage-pill">2-BOSQICH: XARAJATLAR VA TAFSILOT</span>
+        <div class="card-head">
+          <h2 class="card-title">Xarajatlarni kiritish</h2>
+        </div>
 
         <div class="field">
           <label>11) Bozorlik xarajati</label>
-          <input type="text" inputmode="numeric" id="groceryCost" placeholder="0" oninput="formatAndCalc(this)" />
+          <input type="text" inputmode="numeric" id="groceryInput" placeholder="0" oninput="onMoneyInput(this)" />
         </div>
 
-        <div class="cook-box">
-          <div class="cook-header">
-            <label style="margin:0;font-size:12px;font-weight:800;">12) Oshpaz xizmati (ism va berilgan pul)</label>
-            <button type="button" class="btn-small" onclick="addCookRow()">+ Oshpaz</button>
+        <div class="cooks-panel">
+          <div class="cooks-top">
+            <label style="margin:0;font-size:12px;font-weight:800;">12) Oshpaz xizmati (ism va summa)</label>
+            <button type="button" class="btn-mini" onclick="addCook()">+ Oshpaz</button>
           </div>
-          <div id="cooksList"></div>
-          <div class="cook-total">Oshpazlar jami: <span id="cooksTotalDisplay">0 so'm</span></div>
+          <div id="cooksContainer"></div>
+          <div class="cooks-sum">Oshpazlar jami: <span id="cooksTotalText">0 so'm</span></div>
         </div>
 
-        <div class="grid-2">
+        <div class="row-2">
           <div class="field">
             <label>13) Ofitsant xizmati</label>
-            <input type="text" inputmode="numeric" id="waiterCost" placeholder="0" oninput="formatAndCalc(this)" />
+            <input type="text" inputmode="numeric" id="waiterInput" placeholder="0" oninput="onMoneyInput(this)" />
           </div>
           <div class="field">
             <label>14) Moyka xizmati</label>
-            <input type="text" inputmode="numeric" id="dishwashCost" placeholder="0" oninput="formatAndCalc(this)" />
+            <input type="text" inputmode="numeric" id="dishwashInput" placeholder="0" oninput="onMoneyInput(this)" />
           </div>
         </div>
 
-        <div class="grid-2">
+        <div class="row-2">
           <div class="field">
             <label>15) Dostavka xizmati</label>
-            <input type="text" inputmode="numeric" id="deliveryCost" placeholder="0" oninput="formatAndCalc(this)" />
+            <input type="text" inputmode="numeric" id="deliveryInput" placeholder="0" oninput="onMoneyInput(this)" />
           </div>
           <div class="field">
             <label>16) Prokat Stul - Chinni</label>
-            <input type="text" inputmode="numeric" id="rentalCost" placeholder="0" oninput="formatAndCalc(this)" />
+            <input type="text" inputmode="numeric" id="rentalInput" placeholder="0" oninput="onMoneyInput(this)" />
           </div>
         </div>
 
         <div class="field">
-          <label>17) Batafsil eslatma / Kelishuv tafsilotlari</label>
-          <textarea id="orderNote" rows="2" placeholder="Menyu kelishuvi, joylashuv yoki qo'shimcha xarajat tafsiloti..."></textarea>
+          <label>17) Batafsil eslatma / Kelishuv tafsiloti</label>
+          <textarea id="noteInput" rows="2" placeholder="Tadbir tafsiloti, kelishuv sharti yoki qo'shimcha xarajat izohi..."></textarea>
         </div>
       </div>
 
-      <!-- HISOB-KITOB -->
-      <div class="card highlight">
-        <span class="step-badge">3-ETAP: HISOB-KITOB VA ULUSHLAR</span>
-        <div class="card-title">Avtomatik yakuniy hisob</div>
+      <div class="card summary-card">
+        <span class="stage-pill">3-BOSQICH: AVTOMATIK TAHLIL VA ULUSHLAR</span>
+        <div class="card-head">
+          <h2 class="card-title">Hisob-kitob natijasi</h2>
+        </div>
 
-        <div class="stat-row">
+        <div class="metric-row">
           <span>Jami xarajatlar</span>
-          <span class="val-expense" id="totalExpenseDisplay">0 so'm</span>
+          <span class="num-exp" id="expTotalText">0 so'm</span>
         </div>
-
-        <div class="stat-row">
+        <div class="metric-row">
           <span>Sof foyda</span>
-          <span class="val-profit" id="netProfitDisplay">0 so'm</span>
+          <span class="num-ok" id="profitTotalText">0 so'm</span>
+        </div>
+        <div class="metric-row">
+          <span>Qoldiq to'lov (mijozdan)</span>
+          <span id="remainText">0 so'm</span>
         </div>
 
-        <div class="share-grid">
-          <div class="share-box">
-            <div class="lbl">Ehsonga 5%</div>
-            <div class="amt" id="charityDisplay">0 so'm</div>
+        <div class="shares-grid">
+          <div class="share-item">
+            <div class="share-name">Ehsonga 5%</div>
+            <div class="share-val" id="shareCharityText">0 so'm</div>
           </div>
-          <div class="share-box">
-            <div class="lbl">Reklama 5%</div>
-            <div class="amt" id="adsDisplay">0 so'm</div>
+          <div class="share-item">
+            <div class="share-name">Reklama 5%</div>
+            <div class="share-val" id="shareAdsText">0 so'm</div>
           </div>
-          <div class="share-box">
-            <div class="lbl">Bank 70%</div>
-            <div class="amt" id="bankDisplay">0 so'm</div>
+          <div class="share-item">
+            <div class="share-name">Bank 70%</div>
+            <div class="share-val" id="shareBankText">0 so'm</div>
           </div>
-          <div class="share-box">
-            <div class="lbl">Miraziz aka va Rasul 20%</div>
-            <div class="amt" id="partnersDisplay">0 so'm</div>
+          <div class="share-item">
+            <div class="share-name">Miraziz aka va Rasul 20%</div>
+            <div class="share-val" id="sharePartnersText">0 so'm</div>
           </div>
         </div>
 
-        <button type="button" class="btn-main" onclick="saveOrder()">Buyurtmani saqlash</button>
+        <button type="button" class="btn-save" onclick="saveRecord()">Buyurtmani saqlash</button>
       </div>
-    </div>
+    </section>
 
-    <!-- 2. FAOL BUYURTMALAR -->
-    <div id="sec-orders" class="section">
-      <div class="filter-bar">
-        <input type="date" id="filterDate" onchange="renderOrders()" />
-        <button type="button" class="btn-small" style="background:#6c757d;" onclick="document.getElementById('filterDate').value=''; renderOrders();">Barcha sanalar</button>
+    <!-- 2. BUYURTMALAR -->
+    <section id="panel-orders" class="panel">
+      <div class="filter-row">
+        <input type="date" id="filterByDate" onchange="renderOrdersList()" />
+        <button type="button" class="btn-mini" style="background:#6c757d;" onclick="document.getElementById('filterByDate').value=''; renderOrdersList();">Hammasi</button>
       </div>
-      <div id="ordersContainer"></div>
-    </div>
+      <div id="ordersListBox"></div>
+    </section>
 
     <!-- 3. 1 OYLIK TAHLIL -->
-    <div id="sec-stats" class="section">
+    <section id="panel-stats" class="panel">
       <div class="card">
-        <div class="card-title">Oylik moliyaviy va odam soni tahlili</div>
-        <div class="field">
-          <label>Oyni tanlang (Arxivlangan va faol buyurtmalar bo'yicha)</label>
-          <input type="month" id="statsMonth" onchange="renderStats()" />
+        <div class="card-head">
+          <h2 class="card-title">1 Oylik To'liq Tahlil</h2>
         </div>
-        <div id="statsContainer"></div>
+        <div class="field">
+          <label>Oyni tanlang (Faol va arxiv zakazlar hisobga olinadi)</label>
+          <input type="month" id="monthPicker" onchange="renderMonthlyReport()" />
+        </div>
+        <div id="monthlyReportBox"></div>
       </div>
 
       <div class="card">
-        <div class="card-title">Ma'lumotlarni zaxiralash</div>
-        <button type="button" class="btn-secondary" onclick="exportBackup()">Barcha ma'lumotlarni fayl qilib yuklab olish</button>
+        <div class="card-head">
+          <h2 class="card-title">Ma'lumotlar zaxirasi</h2>
+        </div>
+        <button type="button" class="btn-ghost" onclick="downloadJsonBackup()">Zaxira nusxa yuklab olish (.json)</button>
+        <button type="button" class="btn-ghost" onclick="document.getElementById('restoreFileInput').click()">Zaxira fayldan tiklash (.json)</button>
+        <input type="file" id="restoreFileInput" accept=".json" style="display:none;" onchange="restoreJsonBackup(event)" />
       </div>
-    </div>
+    </section>
 
     <!-- 4. ARXIV -->
-    <div id="sec-archive" class="section">
-      <div id="archiveContainer"></div>
-    </div>
-  </div>
+    <section id="panel-archive" class="panel">
+      <div id="archiveListBox"></div>
+    </section>
+  </main>
 
   <script>
-    const STORAGE_KEY = 'miraziz_catering_orders_v3';
+    const DB_KEY = 'miraziz_catering_pro_v4';
 
-    function parseNum(val) {
-      if (!val) return 0;
-      const cleaned = String(val).replace(/[^\d.-]/g, '');
-      const num = parseFloat(cleaned);
-      return isNaN(num) ? 0 : num;
+    function toNumber(raw) {
+      if (raw === null || raw === undefined) return 0;
+      const clean = String(raw).replace(/[^\d.-]/g, '');
+      const n = parseFloat(clean);
+      return Number.isFinite(n) ? n : 0;
     }
 
-    function formatNum(num) {
-      return Math.round(num).toString().replace(/\B(?=(\d{3})+(?!\d))/g, ' ');
+    function fmtInt(n) {
+      return Math.round(n || 0).toString().replace(/\B(?=(\d{3})+(?!\d))/g, ' ');
     }
 
-    function formatMoney(num) {
-      return formatNum(num) + " so'm";
+    function fmtSum(n) {
+      return fmtInt(n) + " so'm";
     }
 
-    function formatAndCalc(el) {
-      const raw = el.value.replace(/[^\d]/g, '');
-      el.value = raw ? formatNum(parseInt(raw, 10)) : '';
-      calculateAll();
+    function onMoneyInput(inputEl) {
+      const digits = inputEl.value.replace(/[^\d]/g, '');
+      inputEl.value = digits ? fmtInt(parseInt(digits, 10)) : '';
+      recalcForm();
     }
 
-    function addCookRow(name = '', amount = '') {
-      const list = document.getElementById('cooksList');
-      const row = document.createElement('div');
-      row.className = 'cook-row';
-      row.innerHTML = `
-        <input type="text" placeholder="Oshpaz ismi" value="${name}" />
-        <input type="text" inputmode="numeric" placeholder="Summa" value="${amount ? formatNum(amount) : ''}" oninput="formatAndCalc(this)" />
-        <button type="button" class="btn-del" onclick="this.parentElement.remove(); calculateAll();">✕</button>
+    function addCook(name = '', amount = 0) {
+      const box = document.getElementById('cooksContainer');
+      const div = document.createElement('div');
+      div.className = 'cook-line';
+      div.innerHTML = `
+        <input type="text" placeholder="Oshpaz ismi" value="${escapeHtml(name)}" />
+        <input type="text" inputmode="numeric" placeholder="Summa" value="${amount > 0 ? fmtInt(amount) : ''}" oninput="onMoneyInput(this)" />
+        <button type="button" class="btn-x" onclick="this.parentElement.remove(); recalcForm();">✕</button>
       `;
-      list.appendChild(row);
-      calculateAll();
+      box.appendChild(div);
+      recalcForm();
     }
 
-    function getCooksData() {
-      const rows = document.querySelectorAll('#cooksList .cook-row');
-      const cooks = [];
-      let total = 0;
-      rows.forEach(r => {
-        const inputs = r.querySelectorAll('input');
+    function collectCooks() {
+      const lines = document.querySelectorAll('#cooksContainer .cook-line');
+      const list = [];
+      let sum = 0;
+      lines.forEach(line => {
+        const inputs = line.querySelectorAll('input');
         const name = inputs[0].value.trim();
-        const amount = parseNum(inputs[1].value);
+        const amount = toNumber(inputs[1].value);
         if (name || amount > 0) {
-          cooks.push({ name, amount });
-          total += amount;
+          list.push({ name: name || 'Oshpaz', amount });
+          sum += amount;
         }
       });
-      return { cooks, total };
+      return { list, sum };
     }
 
-    function calculateAll() {
-      const agreed = parseNum(document.getElementById('agreedAmount').value);
-      const grocery = parseNum(document.getElementById('groceryCost').value);
-      const waiter = parseNum(document.getElementById('waiterCost').value);
-      const dishwash = parseNum(document.getElementById('dishwashCost').value);
-      const delivery = parseNum(document.getElementById('deliveryCost').value);
-      const rental = parseNum(document.getElementById('rentalCost').value);
-      const cooksInfo = getCooksData();
+    function recalcForm() {
+      const agreed = toNumber(document.getElementById('agreedInput').value);
+      const deposit = toNumber(document.getElementById('depositInput').value);
+      const grocery = toNumber(document.getElementById('groceryInput').value);
+      const waiter = toNumber(document.getElementById('waiterInput').value);
+      const dishwash = toNumber(document.getElementById('dishwashInput').value);
+      const delivery = toNumber(document.getElementById('deliveryInput').value);
+      const rental = toNumber(document.getElementById('rentalInput').value);
+      const cooks = collectCooks();
 
-      document.getElementById('cooksTotalDisplay').textContent = formatMoney(cooksInfo.total);
+      document.getElementById('cooksTotalText').textContent = fmtSum(cooks.sum);
 
-      const totalExpense = grocery + cooksInfo.total + waiter + dishwash + delivery + rental;
-      const profit = agreed - totalExpense;
+      const expenseTotal = grocery + cooks.sum + waiter + dishwash + delivery + rental;
+      const netProfit = agreed - expenseTotal;
+      const remain = agreed - deposit;
 
-      const positiveProfit = profit > 0 ? profit : 0;
-      const charity = positiveProfit * 0.05;
-      const ads = positiveProfit * 0.05;
-      const bank = positiveProfit * 0.70;
-      const partners = positiveProfit * 0.20;
+      const baseShare = netProfit > 0 ? netProfit : 0;
+      const charity = baseShare * 0.05;
+      const ads = baseShare * 0.05;
+      const bank = baseShare * 0.70;
+      const partners = baseShare * 0.20;
 
-      document.getElementById('totalExpenseDisplay').textContent = formatMoney(totalExpense);
+      document.getElementById('expTotalText').textContent = fmtSum(expenseTotal);
 
-      const profitEl = document.getElementById('netProfitDisplay');
-      profitEl.textContent = formatMoney(profit);
-      profitEl.className = profit >= 0 ? 'val-profit' : 'val-loss';
+      const profitEl = document.getElementById('profitTotalText');
+      profitEl.textContent = fmtSum(netProfit);
+      profitEl.className = netProfit >= 0 ? 'num-ok' : 'num-bad';
 
-      document.getElementById('charityDisplay').textContent = formatMoney(charity);
-      document.getElementById('adsDisplay').textContent = formatMoney(ads);
-      document.getElementById('bankDisplay').textContent = formatMoney(bank);
-      document.getElementById('partnersDisplay').textContent = formatMoney(partners);
+      document.getElementById('remainText').textContent = fmtSum(remain);
+      document.getElementById('shareCharityText').textContent = fmtSum(charity);
+      document.getElementById('shareAdsText').textContent = fmtSum(ads);
+      document.getElementById('shareBankText').textContent = fmtSum(bank);
+      document.getElementById('sharePartnersText').textContent = fmtSum(partners);
 
       return {
         agreed,
+        deposit,
+        remain,
         grocery,
-        cooks: cooksInfo.cooks,
-        cooksTotal: cooksInfo.total,
+        cooks: cooks.list,
+        cooksTotal: cooks.sum,
         waiter,
         dishwash,
         delivery,
         rental,
-        totalExpense,
-        profit,
+        expenseTotal,
+        netProfit,
         charity,
         ads,
         bank,
@@ -737,129 +787,89 @@
       };
     }
 
-    function getOrders() {
+    function readAllOrders() {
       try {
-        return JSON.parse(localStorage.getItem(STORAGE_KEY)) || [];
+        const raw = localStorage.getItem(DB_KEY);
+        const parsed = raw ? JSON.parse(raw) : [];
+        return Array.isArray(parsed) ? parsed : [];
       } catch (e) {
         return [];
       }
     }
 
-    function setOrders(list) {
-      localStorage.setItem(STORAGE_KEY, JSON.stringify(list));
-      updateCounts();
-      renderReminderBanner();
+    function writeAllOrders(list) {
+      localStorage.setItem(DB_KEY, JSON.stringify(list));
+      refreshBadges();
+      renderTomorrowBanner();
     }
 
-    function saveOrder() {
-      const calc = calculateAll();
-      const clientName = document.getElementById('clientName').value.trim() || 'Nomsiz mijoz';
+    function saveRecord() {
+      const calc = recalcForm();
+      const idVal = document.getElementById('recordId').value;
       const eventDate = document.getElementById('eventDate').value || new Date().toISOString().slice(0, 10);
-      const editId = document.getElementById('editId').value;
+      const clientName = document.getElementById('clientName').value.trim() || 'Nomsiz mijoz';
 
-      const orderObj = {
-        id: editId || String(Date.now()),
+      const record = {
+        id: idVal || String(Date.now()),
         eventType: document.getElementById('eventType').value,
         menuType: document.getElementById('menuType').value,
         eventDate,
-        eventTime: document.getElementById('eventTime').value,
+        eventTime: document.getElementById('eventTime').value || '',
         clientName,
         clientPhone: document.getElementById('clientPhone').value.trim(),
-        guests: parseNum(document.getElementById('guestsCount').value),
-        deposit: parseNum(document.getElementById('depositAmount').value),
-        status: document.getElementById('orderStatus').value,
-        note: document.getElementById('orderNote').value.trim(),
+        guests: toNumber(document.getElementById('guestsInput').value),
+        status: document.getElementById('statusInput').value,
+        note: document.getElementById('noteInput').value.trim(),
         archived: false,
         ...calc
       };
 
-      const orders = getOrders();
-      if (editId) {
-        const idx = orders.findIndex(o => o.id === editId);
-        if (idx !== -1) {
-          orderObj.archived = orders[idx].archived;
-          orders[idx] = orderObj;
+      const orders = readAllOrders();
+      if (idVal) {
+        const i = orders.findIndex(item => item.id === idVal);
+        if (i !== -1) {
+          record.archived = Boolean(orders[i].archived);
+          orders[i] = record;
         }
       } else {
-        orders.unshift(orderObj);
+        orders.unshift(record);
       }
 
-      setOrders(orders);
-      resetForm();
-      alert('Buyurtma saqlandi! Xarajat va tafsilotlarni keyinchalik ham tahrirlab ko‘rishingiz mumkin.');
-      switchTab('orders', document.querySelectorAll('.nav-btn')[1]);
+      writeAllOrders(orders);
+      clearForm();
+      alert('Buyurtma va xarajatlar hisob-kitobi saqlandi!');
+      openPanel('orders', document.querySelectorAll('.tab-btn')[1]);
     }
 
-    function resetForm() {
-      document.getElementById('editId').value = '';
-      document.getElementById('formHeading').textContent = 'Yangi zakaz kiritish';
+    function clearForm() {
+      document.getElementById('recordId').value = '';
+      document.getElementById('formTitle').textContent = 'Yangi buyurtma';
       document.getElementById('clientName').value = '';
       document.getElementById('clientPhone').value = '';
-      document.getElementById('guestsCount').value = '';
-      document.getElementById('agreedAmount').value = '';
-      document.getElementById('depositAmount').value = '';
-      document.getElementById('groceryCost').value = '';
-      document.getElementById('waiterCost').value = '';
-      document.getElementById('dishwashCost').value = '';
-      document.getElementById('deliveryCost').value = '';
-      document.getElementById('rentalCost').value = '';
-      document.getElementById('orderNote').value = '';
-      document.getElementById('cooksList').innerHTML = '';
-      calculateAll();
+      document.getElementById('guestsInput').value = '';
+      document.getElementById('agreedInput').value = '';
+      document.getElementById('depositInput').value = '';
+      document.getElementById('groceryInput').value = '';
+      document.getElementById('waiterInput').value = '';
+      document.getElementById('dishwashInput').value = '';
+      document.getElementById('deliveryInput').value = '';
+      document.getElementById('rentalInput').value = '';
+      document.getElementById('noteInput').value = '';
+      document.getElementById('cooksContainer').innerHTML = '';
+      recalcForm();
     }
 
-    function editOrder(id) {
-      const order = getOrders().find(o => o.id === id);
-      if (!order) return;
+    function editRecord(id) {
+      const o = readAllOrders().find(item => item.id === id);
+      if (!o) return;
 
-      document.getElementById('editId').value = order.id;
-      document.getElementById('formHeading').textContent = 'Zakaz tafsiloti va xarajatlarini kiritish';
-      document.getElementById('eventType').value = order.eventType;
-      document.getElementById('menuType').value = order.menuType;
-      document.getElementById('eventDate').value = order.eventDate;
-      document.getElementById('eventTime').value = order.eventTime;
-      document.getElementById('clientName').value = order.clientName;
-      document.getElementById('clientPhone').value = order.clientPhone || '';
-      document.getElementById('guestsCount').value = order.guests ? formatNum(order.guests) : '';
-      document.getElementById('agreedAmount').value = order.agreed ? formatNum(order.agreed) : '';
-      document.getElementById('depositAmount').value = order.deposit ? formatNum(order.deposit) : '';
-      document.getElementById('orderStatus').value = order.status;
-      document.getElementById('groceryCost').value = order.grocery ? formatNum(order.grocery) : '';
-      document.getElementById('waiterCost').value = order.waiter ? formatNum(order.waiter) : '';
-      document.getElementById('dishwashCost').value = order.dishwash ? formatNum(order.dishwash) : '';
-      document.getElementById('deliveryCost').value = order.delivery ? formatNum(order.delivery) : '';
-      document.getElementById('rentalCost').value = order.rental ? formatNum(order.rental) : '';
-      document.getElementById('orderNote').value = order.note || '';
-
-      const cooksList = document.getElementById('cooksList');
-      cooksList.innerHTML = '';
-      if (order.cooks && order.cooks.length) {
-        order.cooks.forEach(c => addCookRow(c.name, c.amount));
-      }
-
-      calculateAll();
-      switchTab('form', document.querySelectorAll('.nav-btn')[0]);
-    }
-
-    function toggleDetails(id) {
-      const el = document.getElementById('details-' + id);
-      if (el) el.classList.toggle('open');
-    }
-
-    function downloadReminder(id) {
-      const o = getOrders().find(x => x.id === id);
-      if (!o || !o.eventDate) return;
-
-      const d = new Date(o.eventDate + 'T09:00:00');
-      d.setDate(d.getDate() - 1);
-      const pad = n => String(n).padStart(2, '0');
-      const dtStart = `${d.getFullYear()}${pad(d.getMonth()+1)}${pad(d.getDate())}T090000`;
-      const dtEnd = `${d.getFullYear()}${pad(d.getMonth()+1)}${pad(d.getDate())}T093000`;
-
-      const summary = `Eslatma (1 kun qoldi): ${o.eventType} — ${o.clientName}`;
-      const desc = `Sana: ${o.eventDate} ${o.eventTime || ''} | Mehmon: ${o.guests || 0} | Menu: ${o.menuType} | Kelishilgan: ${formatMoney(o.agreed)} | Zaklad: ${formatMoney(o.deposit)}`;
-
-      const ics = [
-        'BEGIN:VCALENDAR',
-        'VERSION:2.0',
-        'BEGIN:VEVENT',
+      document.getElementById('recordId').value = o.id;
+      document.getElementById('formTitle').textContent = 'Zakaz tafsiloti va xarajatni tahrirlash';
+      document.getElementById('eventType').value = o.eventType || 'Kuyov navkar';
+      document.getElementById('menuType').value = o.menuType || 'Bronza';
+      document.getElementById('eventDate').value = o.eventDate || '';
+      document.getElementById('eventTime').value = o.eventTime || '12:00';
+      document.getElementById('clientName').value = o.clientName || '';
+      document.getElementById('clientPhone').value = o.clientPhone || '';
+      document.getElementById('guestsInput').value = o.guests ? fmtInt(o.guests) : '';
+      document.getElementById('agreedInput').value = o.agreed ? fmtInt(o.
