@@ -16,6 +16,7 @@
       --border: #d7e2dc;
       --danger: #dc3545;
       --warning: #d97706;
+      --warn-bg: #fef3c7;
       --radius: 14px;
     }
 
@@ -29,7 +30,7 @@
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
       background: var(--bg);
       color: var(--text);
-      padding-bottom: 40px;
+      padding-bottom: 44px;
     }
 
     .topbar {
@@ -100,6 +101,17 @@
       display: block;
     }
 
+    .alert-banner {
+      background: var(--warn-bg);
+      border: 1px solid #f59e0b;
+      color: #78350f;
+      border-radius: 12px;
+      padding: 10px 12px;
+      margin-bottom: 12px;
+      font-size: 13px;
+      font-weight: 700;
+    }
+
     .card {
       background: var(--card);
       border-radius: var(--radius);
@@ -122,6 +134,17 @@
       display: flex;
       justify-content: space-between;
       align-items: center;
+    }
+
+    .step-badge {
+      display: inline-block;
+      background: var(--primary);
+      color: #fff;
+      font-size: 11px;
+      font-weight: 800;
+      padding: 3px 9px;
+      border-radius: 20px;
+      margin-bottom: 8px;
     }
 
     .grid-2 {
@@ -282,6 +305,29 @@
       margin-top: 6px;
     }
 
+    .filter-bar {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 12px;
+      align-items: center;
+    }
+
+    .date-group {
+      margin-bottom: 14px;
+    }
+
+    .date-group-header {
+      background: var(--primary-dark);
+      color: #fff;
+      padding: 8px 12px;
+      border-radius: 10px;
+      font-size: 13px;
+      font-weight: 800;
+      margin-bottom: 8px;
+      display: flex;
+      justify-content: space-between;
+    }
+
     .order-card {
       background: #fff;
       border: 1px solid var(--border);
@@ -310,6 +356,7 @@
       border-radius: 20px;
       background: var(--primary-light);
       color: var(--primary-dark);
+      white-space: nowrap;
     }
 
     .order-meta {
@@ -330,6 +377,21 @@
       margin-bottom: 8px;
     }
 
+    .details-box {
+      background: #f3f8f5;
+      border: 1px solid #d5e5dc;
+      border-radius: 8px;
+      padding: 9px 10px;
+      font-size: 12px;
+      line-height: 1.55;
+      margin-bottom: 8px;
+      display: none;
+    }
+
+    .details-box.open {
+      display: block;
+    }
+
     .order-actions {
       display: flex;
       gap: 6px;
@@ -338,6 +400,7 @@
 
     .order-actions button {
       flex: 1;
+      min-width: 72px;
       padding: 7px 8px;
       border: none;
       border-radius: 8px;
@@ -359,7 +422,7 @@
   <div class="topbar">
     <div class="brand-row">
       <div class="brand-title">Catering Hisob-Kitob</div>
-      <div class="brand-badge">Alohida Tizim</div>
+      <div class="brand-badge">Bosqichli Tizim</div>
     </div>
     <div class="nav-tabs">
       <button class="nav-btn active" onclick="switchTab('form', this)">Zakaz</button>
@@ -370,11 +433,14 @@
   </div>
 
   <div class="container">
+    <div id="reminderBanner" class="alert-banner" style="display:none;"></div>
+
     <!-- 1. ZAKAZ FORMASI -->
     <div id="sec-form" class="section active">
       <div class="card">
+        <span class="step-badge">1-ETAP: ZAKAZ OLISH</span>
         <div class="card-title">
-          <span id="formHeading">Zakaz olish (1–12)</span>
+          <span id="formHeading">Yangi zakaz kiritish</span>
           <button type="button" class="btn-small" style="background:#6c757d;" onclick="resetForm()">Tozalash</button>
         </div>
 
@@ -384,67 +450,87 @@
           <div class="field">
             <label>1) Tadbir turi</label>
             <select id="eventType">
-              <option value="Kuyov navkar">1. Kuyov navkar</option>
-              <option value="To'y / Banket">2. To'y / Banket</option>
-              <option value="Osh / Marosim">3. Osh / Marosim</option>
-              <option value="Coffee Break">4. Coffee Break</option>
-              <option value="Furshеt / Korporativ">5. Furshet / Korporativ</option>
-              <option value="Boshqa tadbir">6. Boshqa tadbir</option>
+              <option value="Kuyov navkar">Kuyov navkar</option>
+              <option value="Osh">Osh</option>
+              <option value="Banket">Banket</option>
+              <option value="Furshet">Furshet</option>
+              <option value="Tugilgan kun">Tugilgan kun</option>
+              <option value="Boshqa Tadbir">Boshqa Tadbir</option>
             </select>
           </div>
           <div class="field">
-            <label>5) Menu</label>
+            <label>2) Menu</label>
             <select id="menuType">
-              <option value="Bronza">1. Bronza</option>
-              <option value="Kumush">2. Kumush</option>
-              <option value="Oltin">3. Oltin</option>
-              <option value="VIP">4. VIP</option>
-              <option value="Maxsus kelishuv">5. Maxsus kelishuv</option>
+              <option value="Bronza">Bronza</option>
+              <option value="Kumush">Kumush</option>
+              <option value="Oltin">Oltin</option>
+              <option value="VIP">VIP</option>
+              <option value="Kelishuv">Kelishuv</option>
             </select>
           </div>
         </div>
 
         <div class="grid-2">
           <div class="field">
-            <label>2) Buyurtma sanasi</label>
+            <label>3) Tadbir sanasi</label>
             <input type="date" id="eventDate" />
           </div>
           <div class="field">
-            <label>2) Buyurtma vaqti</label>
+            <label>4) Tadbir vaqti</label>
             <input type="time" id="eventTime" value="12:00" />
           </div>
         </div>
 
         <div class="grid-2">
           <div class="field">
-            <label>3) Mijoz ismi</label>
+            <label>5) Mijoz ismi</label>
             <input type="text" id="clientName" placeholder="Mijoz ismi" />
           </div>
           <div class="field">
-            <label>3) Telefon</label>
+            <label>6) Telefon</label>
             <input type="tel" id="clientPhone" placeholder="+998 90 ..." />
           </div>
         </div>
 
         <div class="grid-2">
           <div class="field">
-            <label>4) Mehmonlar soni</label>
+            <label>7) Mehmonlar soni</label>
             <input type="text" inputmode="numeric" id="guestsCount" placeholder="0" oninput="formatAndCalc(this)" />
           </div>
           <div class="field">
-            <label>6) Kelishilgan summa</label>
+            <label>8) Kelishilgan summa</label>
             <input type="text" inputmode="numeric" id="agreedAmount" placeholder="0" oninput="formatAndCalc(this)" />
           </div>
         </div>
 
+        <div class="grid-2">
+          <div class="field">
+            <label>9) Zaklad (olingan pul)</label>
+            <input type="text" inputmode="numeric" id="depositAmount" placeholder="0" oninput="formatAndCalc(this)" />
+          </div>
+          <div class="field">
+            <label>10) Holat</label>
+            <select id="orderStatus">
+              <option value="Zakaz olindi">Zakaz olindi</option>
+              <option value="Jarayonda">Jarayonda</option>
+              <option value="Bajarildi">Bajarildi</option>
+            </select>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <span class="step-badge">2-ETAP: XARAJATLAR VA TAFSILOTLAR</span>
+        <div class="card-title">Xarajatlarni alohida kiritish</div>
+
         <div class="field">
-          <label>7) Bozorlik xarajati</label>
+          <label>11) Bozorlik xarajati</label>
           <input type="text" inputmode="numeric" id="groceryCost" placeholder="0" oninput="formatAndCalc(this)" />
         </div>
 
         <div class="cook-box">
           <div class="cook-header">
-            <label style="margin:0;font-size:12px;font-weight:800;">8) Oshpaz xizmati (ism va berilgan pul)</label>
+            <label style="margin:0;font-size:12px;font-weight:800;">12) Oshpaz xizmati (ism va berilgan pul)</label>
             <button type="button" class="btn-small" onclick="addCookRow()">+ Oshpaz</button>
           </div>
           <div id="cooksList"></div>
@@ -453,78 +539,64 @@
 
         <div class="grid-2">
           <div class="field">
-            <label>9) Ofitsant xizmati</label>
+            <label>13) Ofitsant xizmati</label>
             <input type="text" inputmode="numeric" id="waiterCost" placeholder="0" oninput="formatAndCalc(this)" />
           </div>
           <div class="field">
-            <label>10) Moyka xizmati</label>
+            <label>14) Moyka xizmati</label>
             <input type="text" inputmode="numeric" id="dishwashCost" placeholder="0" oninput="formatAndCalc(this)" />
           </div>
         </div>
 
         <div class="grid-2">
           <div class="field">
-            <label>11) Dostavka xizmati</label>
+            <label>15) Dostavka xizmati</label>
             <input type="text" inputmode="numeric" id="deliveryCost" placeholder="0" oninput="formatAndCalc(this)" />
           </div>
           <div class="field">
-            <label>12) Prokat Stul - Chinni xizmati</label>
+            <label>16) Prokat Stul - Chinni</label>
             <input type="text" inputmode="numeric" id="rentalCost" placeholder="0" oninput="formatAndCalc(this)" />
           </div>
+        </div>
+
+        <div class="field">
+          <label>17) Batafsil eslatma / Kelishuv tafsilotlari</label>
+          <textarea id="orderNote" rows="2" placeholder="Menyu kelishuvi, joylashuv yoki qo'shimcha xarajat tafsiloti..."></textarea>
         </div>
       </div>
 
       <!-- HISOB-KITOB -->
       <div class="card highlight">
-        <div class="card-title">Hisob-kitob va Holat (13–20)</div>
+        <span class="step-badge">3-ETAP: HISOB-KITOB VA ULUSHLAR</span>
+        <div class="card-title">Avtomatik yakuniy hisob</div>
 
         <div class="stat-row">
-          <span>13) Jami xarajatlar</span>
+          <span>Jami xarajatlar</span>
           <span class="val-expense" id="totalExpenseDisplay">0 so'm</span>
         </div>
 
         <div class="stat-row">
-          <span>14) Sof foyda</span>
+          <span>Sof foyda</span>
           <span class="val-profit" id="netProfitDisplay">0 so'm</span>
         </div>
 
         <div class="share-grid">
           <div class="share-box">
-            <div class="lbl">15) Ehsonga 5%</div>
+            <div class="lbl">Ehsonga 5%</div>
             <div class="amt" id="charityDisplay">0 so'm</div>
           </div>
           <div class="share-box">
-            <div class="lbl">16) Reklama 5%</div>
+            <div class="lbl">Reklama 5%</div>
             <div class="amt" id="adsDisplay">0 so'm</div>
           </div>
           <div class="share-box">
-            <div class="lbl">17) Bank 70%</div>
+            <div class="lbl">Bank 70%</div>
             <div class="amt" id="bankDisplay">0 so'm</div>
           </div>
           <div class="share-box">
-            <div class="lbl">18) Miraziz aka va Rasul 20%</div>
+            <div class="lbl">Miraziz aka va Rasul 20%</div>
             <div class="amt" id="partnersDisplay">0 so'm</div>
           </div>
-        </div>
-
-        <div class="grid-2">
-          <div class="field">
-            <label>19) Holat</label>
-            <select id="orderStatus">
-              <option value="Yangi zakaz">Yangi zakaz</option>
-              <option value="Tayyorgarlikda">Tayyorgarlikda</option>
-              <option value="Bajarildi">Bajarildi</option>
-            </select>
-          </div>
-          <div class="field">
-            <label>Zaklad (olingan pul)</label>
-            <input type="text" inputmode="numeric" id="depositAmount" placeholder="0" oninput="formatAndCalc(this)" />
-          </div>
-        </div>
-
-        <div class="field">
-          <label>20) Izoh / Qoldiq ma'lumot</label>
-          <input type="text" id="orderNote" placeholder="Qo'shimcha eslatma..." />
         </div>
 
         <button type="button" class="btn-main" onclick="saveOrder()">Buyurtmani saqlash</button>
@@ -533,13 +605,17 @@
 
     <!-- 2. FAOL BUYURTMALAR -->
     <div id="sec-orders" class="section">
+      <div class="filter-bar">
+        <input type="date" id="filterDate" onchange="renderOrders()" />
+        <button type="button" class="btn-small" style="background:#6c757d;" onclick="document.getElementById('filterDate').value=''; renderOrders();">Barcha sanalar</button>
+      </div>
       <div id="ordersContainer"></div>
     </div>
 
     <!-- 3. 1 OYLIK TAHLIL -->
     <div id="sec-stats" class="section">
       <div class="card">
-        <div class="card-title">Oylik moliyaviy tahlil</div>
+        <div class="card-title">Oylik moliyaviy va odam soni tahlili</div>
         <div class="field">
           <label>Oyni tanlang (Arxivlangan va faol buyurtmalar bo'yicha)</label>
           <input type="month" id="statsMonth" onchange="renderStats()" />
@@ -560,7 +636,7 @@
   </div>
 
   <script>
-    const STORAGE_KEY = 'miraziz_catering_orders_v2';
+    const STORAGE_KEY = 'miraziz_catering_orders_v3';
 
     function parseNum(val) {
       if (!val) return 0;
@@ -672,6 +748,7 @@
     function setOrders(list) {
       localStorage.setItem(STORAGE_KEY, JSON.stringify(list));
       updateCounts();
+      renderReminderBanner();
     }
 
     function saveOrder() {
@@ -709,23 +786,23 @@
 
       setOrders(orders);
       resetForm();
-      alert('Buyurtma aniq hisob-kitob bilan saqlandi!');
+      alert('Buyurtma saqlandi! Xarajat va tafsilotlarni keyinchalik ham tahrirlab ko‘rishingiz mumkin.');
       switchTab('orders', document.querySelectorAll('.nav-btn')[1]);
     }
 
     function resetForm() {
       document.getElementById('editId').value = '';
-      document.getElementById('formHeading').textContent = 'Zakaz olish (1–12)';
+      document.getElementById('formHeading').textContent = 'Yangi zakaz kiritish';
       document.getElementById('clientName').value = '';
       document.getElementById('clientPhone').value = '';
       document.getElementById('guestsCount').value = '';
       document.getElementById('agreedAmount').value = '';
+      document.getElementById('depositAmount').value = '';
       document.getElementById('groceryCost').value = '';
       document.getElementById('waiterCost').value = '';
       document.getElementById('dishwashCost').value = '';
       document.getElementById('deliveryCost').value = '';
       document.getElementById('rentalCost').value = '';
-      document.getElementById('depositAmount').value = '';
       document.getElementById('orderNote').value = '';
       document.getElementById('cooksList').innerHTML = '';
       calculateAll();
@@ -736,7 +813,7 @@
       if (!order) return;
 
       document.getElementById('editId').value = order.id;
-      document.getElementById('formHeading').textContent = 'Buyurtmani tahrirlash';
+      document.getElementById('formHeading').textContent = 'Zakaz tafsiloti va xarajatlarini kiritish';
       document.getElementById('eventType').value = order.eventType;
       document.getElementById('menuType').value = order.menuType;
       document.getElementById('eventDate').value = order.eventDate;
@@ -745,13 +822,13 @@
       document.getElementById('clientPhone').value = order.clientPhone || '';
       document.getElementById('guestsCount').value = order.guests ? formatNum(order.guests) : '';
       document.getElementById('agreedAmount').value = order.agreed ? formatNum(order.agreed) : '';
+      document.getElementById('depositAmount').value = order.deposit ? formatNum(order.deposit) : '';
+      document.getElementById('orderStatus').value = order.status;
       document.getElementById('groceryCost').value = order.grocery ? formatNum(order.grocery) : '';
       document.getElementById('waiterCost').value = order.waiter ? formatNum(order.waiter) : '';
       document.getElementById('dishwashCost').value = order.dishwash ? formatNum(order.dishwash) : '';
       document.getElementById('deliveryCost').value = order.delivery ? formatNum(order.delivery) : '';
       document.getElementById('rentalCost').value = order.rental ? formatNum(order.rental) : '';
-      document.getElementById('depositAmount').value = order.deposit ? formatNum(order.deposit) : '';
-      document.getElementById('orderStatus').value = order.status;
       document.getElementById('orderNote').value = order.note || '';
 
       const cooksList = document.getElementById('cooksList');
@@ -764,139 +841,25 @@
       switchTab('form', document.querySelectorAll('.nav-btn')[0]);
     }
 
-    function toggleArchive(id) {
-      const orders = getOrders();
-      const idx = orders.findIndex(o => o.id === id);
-      if (idx !== -1) {
-        orders[idx].archived = !orders[idx].archived;
-        setOrders(orders);
-        renderOrders();
-        renderArchive();
-      }
+    function toggleDetails(id) {
+      const el = document.getElementById('details-' + id);
+      if (el) el.classList.toggle('open');
     }
 
-    function deleteOrder(id) {
-      if (!confirm("Rostdan ham bu buyurtmani o'chirmoqchimisiz?")) return;
-      const orders = getOrders().filter(o => o.id !== id);
-      setOrders(orders);
-      renderOrders();
-      renderArchive();
-    }
+    function downloadReminder(id) {
+      const o = getOrders().find(x => x.id === id);
+      if (!o || !o.eventDate) return;
 
-    function buildOrderCard(o, isArchive) {
-      const remaining = (o.agreed || 0) - (o.deposit || 0);
-      return `
-        <div class="order-card">
-          <div class="order-top">
-            <div>
-              <div class="order-name">${o.clientName} (${o.eventType})</div>
-              <div class="order-meta">
-                Sana: <b>${o.eventDate}</b> ${o.eventTime || ''} | Mehmon: <b>${o.guests || 0} ta</b> | Menu: <b>${o.menuType}</b><br/>
-                Tel: ${o.clientPhone || '-'} | Qoldiq to'lov: <b>${formatMoney(remaining)}</b>
-              </div>
-            </div>
-            <span class="status-pill">${o.status}</span>
-          </div>
-          <div class="order-nums">
-            <div>Kelishilgan:<br/><b>${formatMoney(o.agreed)}</b></div>
-            <div>Xarajat:<br/><b style="color:#dc3545">${formatMoney(o.totalExpense)}</b></div>
-            <div>Sof foyda:<br/><b style="color:#0f5132">${formatMoney(o.profit)}</b></div>
-          </div>
-          <div class="order-actions">
-            <button style="background:#e8f5ee;color:#0f5132;" onclick="editOrder('${o.id}')">Tahrirlash</button>
-            <button style="background:#fff3cd;color:#856404;" onclick="toggleArchive('${o.id}')">${isArchive ? 'Qaytarish' : 'Arxivlash'}</button>
-            <button style="background:#fee2e2;color:#dc3545;" onclick="deleteOrder('${o.id}')">O'chirish</button>
-          </div>
-        </div>
-      `;
-    }
+      const d = new Date(o.eventDate + 'T09:00:00');
+      d.setDate(d.getDate() - 1);
+      const pad = n => String(n).padStart(2, '0');
+      const dtStart = `${d.getFullYear()}${pad(d.getMonth()+1)}${pad(d.getDate())}T090000`;
+      const dtEnd = `${d.getFullYear()}${pad(d.getMonth()+1)}${pad(d.getDate())}T093000`;
 
-    function renderOrders() {
-      const active = getOrders().filter(o => !o.archived);
-      const container = document.getElementById('ordersContainer');
-      if (!active.length) {
-        container.innerHTML = '<div class="empty">Hozircha faol buyurtmalar yo\'q.</div>';
-        return;
-      }
-      container.innerHTML = active.map(o => buildOrderCard(o, false)).join('');
-    }
+      const summary = `Eslatma (1 kun qoldi): ${o.eventType} — ${o.clientName}`;
+      const desc = `Sana: ${o.eventDate} ${o.eventTime || ''} | Mehmon: ${o.guests || 0} | Menu: ${o.menuType} | Kelishilgan: ${formatMoney(o.agreed)} | Zaklad: ${formatMoney(o.deposit)}`;
 
-    function renderArchive() {
-      const archived = getOrders().filter(o => o.archived);
-      const container = document.getElementById('archiveContainer');
-      if (!archived.length) {
-        container.innerHTML = '<div class="empty">Arxivda buyurtmalar yo\'q.</div>';
-        return;
-      }
-      container.innerHTML = archived.map(o => buildOrderCard(o, true)).join('');
-    }
-
-    function renderStats() {
-      const monthVal = document.getElementById('statsMonth').value;
-      const all = getOrders();
-      const filtered = monthVal ? all.filter(o => (o.eventDate || '').startsWith(monthVal)) : all;
-
-      let totalSum = 0, totalExp = 0, totalProf = 0, totalGuests = 0;
-      let totalCharity = 0, totalAds = 0, totalBank = 0, totalPartners = 0;
-
-      filtered.forEach(o => {
-        totalSum += o.agreed || 0;
-        totalExp += o.totalExpense || 0;
-        totalProf += o.profit || 0;
-        totalGuests += o.guests || 0;
-        totalCharity += o.charity || 0;
-        totalAds += o.ads || 0;
-        totalBank += o.bank || 0;
-        totalPartners += o.partners || 0;
-      });
-
-      document.getElementById('statsContainer').innerHTML = `
-        <div class="stat-row"><span>Tadbirlar soni:</span><b>${filtered.length} ta (${totalGuests} mehmon)</b></div>
-        <div class="stat-row"><span>Jami kelishilgan tushum:</span><b>${formatMoney(totalSum)}</b></div>
-        <div class="stat-row"><span>Jami xarajatlar:</span><b class="val-expense">${formatMoney(totalExp)}</b></div>
-        <div class="stat-row"><span>Jami sof foyda:</span><b class="val-profit">${formatMoney(totalProf)}</b></div>
-        <div class="share-grid">
-          <div class="share-box"><div class="lbl">Ehson (5%)</div><div class="amt">${formatMoney(totalCharity)}</div></div>
-          <div class="share-box"><div class="lbl">Reklama (5%)</div><div class="amt">${formatMoney(totalAds)}</div></div>
-          <div class="share-box"><div class="lbl">Bank (70%)</div><div class="amt">${formatMoney(totalBank)}</div></div>
-          <div class="share-box"><div class="lbl">Miraziz aka va Rasul (20%)</div><div class="amt">${formatMoney(totalPartners)}</div></div>
-        </div>
-      `;
-    }
-
-    function updateCounts() {
-      const activeCount = getOrders().filter(o => !o.archived).length;
-      document.getElementById('tabOrdersBtn').textContent = `Buyurtmalar (${activeCount})`;
-    }
-
-    function switchTab(tab, btn) {
-      document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
-      document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
-      document.getElementById('sec-' + tab).classList.add('active');
-      if (btn) btn.classList.add('active');
-
-      if (tab === 'orders') renderOrders();
-      if (tab === 'archive') renderArchive();
-      if (tab === 'stats') renderStats();
-    }
-
-    function exportBackup() {
-      const dataStr = JSON.stringify(getOrders(), null, 2);
-      const blob = new Blob([dataStr], { type: 'application/json' });
-      const url = URL.createObjectURL(blob);
-      const a = document.createElement('a');
-      a.href = url;
-      a.download = `catering_backup_${new Date().toISOString().slice(0,10)}.json`;
-      a.click();
-    }
-
-    (function init() {
-      const today = new Date().toISOString().slice(0, 10);
-      document.getElementById('eventDate').value = today;
-      document.getElementById('statsMonth').value = today.slice(0, 7);
-      updateCounts();
-      calculateAll();
-    })();
-  </script>
-</body>
-</html>
+      const ics = [
+        'BEGIN:VCALENDAR',
+        'VERSION:2.0',
+        'BEGIN:VEVENT',
