@@ -140,6 +140,12 @@
       font-family: inherit;
       outline: none;
     }
+    textarea.menu-full-area {
+      min-height: 115px;
+      background: #fff;
+      line-height: 1.5;
+      resize: vertical;
+    }
     input:focus, select:focus, textarea:focus {
       border-color: var(--brand-2);
       background: #fff;
@@ -167,13 +173,6 @@
     .sub-label { margin: 0; font-size: 12px; font-weight: 800; color: var(--brand); }
     body.mode-prokat .sub-label { color: var(--prokat); }
 
-    .menu-line {
-      display: grid;
-      grid-template-columns: 1.4fr 0.7fr 0.9fr 36px;
-      gap: 6px;
-      margin-bottom: 6px;
-      align-items: center;
-    }
     .cook-line {
       display: grid;
       grid-template-columns: 1.35fr 1fr 36px;
@@ -188,7 +187,7 @@
       margin-bottom: 6px;
       align-items: center;
     }
-    .menu-line input, .cook-line input, .inv-line input {
+    .cook-line input, .inv-line input {
       background: #fff;
       padding: 8px;
       font-size: 13px;
@@ -336,6 +335,7 @@
       font-size: 12px;
       line-height: 1.6;
       margin-bottom: 8px;
+      white-space: pre-line;
     }
     body.mode-prokat .detail-drawer {
       background: #f8faff;
@@ -456,13 +456,9 @@
             </div>
           </div>
 
-          <div class="sub-box">
-            <div class="sub-top">
-              <label class="sub-label">Menu Tarkibi (yozma)</label>
-              <button type="button" class="btn-mini" onclick="zAddMenuBand('', 0, 0)">+ Menu bandi</button>
-            </div>
-            <div id="z-menuItemsContainer"></div>
-            <div class="sub-sum">Menu Tarkibi jami: <span id="z-menuItemsTotalText">0 so'm</span></div>
+          <div class="field">
+            <label>Menu Tarkibi (to'liq yozma)</label>
+            <textarea id="z-menuText" class="menu-full-area" rows="4" placeholder="Menu tarkibini to'liq yozing..."></textarea>
           </div>
         </div>
 
@@ -910,63 +906,6 @@
       zRecalc();
     }
 
-    function zAddMenuBand(title, qty, amount) {
-      var box = document.getElementById('z-menuItemsContainer');
-      var row = document.createElement('div');
-      row.className = 'menu-line';
-
-      var inp1 = document.createElement('input');
-      inp1.type = 'text';
-      inp1.placeholder = 'Menu Tarkibi (yozma)';
-      inp1.value = title ? String(title) : '';
-
-      var inp2 = document.createElement('input');
-      inp2.type = 'text';
-      inp2.inputMode = 'numeric';
-      inp2.placeholder = 'Soni';
-      inp2.value = qty && qty > 0 ? fmtInt(qty) : '';
-      inp2.oninput = function() { zMoney(this); };
-
-      var inp3 = document.createElement('input');
-      inp3.type = 'text';
-      inp3.inputMode = 'numeric';
-      inp3.placeholder = 'Summa';
-      inp3.value = amount && amount > 0 ? fmtInt(amount) : '';
-      inp3.oninput = function() { zMoney(this); };
-
-      var del = document.createElement('button');
-      del.type = 'button';
-      del.className = 'btn-x';
-      del.textContent = 'X';
-      del.onclick = function() {
-        if (row.parentNode) row.parentNode.removeChild(row);
-        zRecalc();
-      };
-
-      row.appendChild(inp1);
-      row.appendChild(inp2);
-      row.appendChild(inp3);
-      row.appendChild(del);
-      box.appendChild(row);
-      zRecalc();
-    }
-
-    function zCollectMenuBands() {
-      var rows = document.querySelectorAll('#z-menuItemsContainer .menu-line');
-      var list = [], sum = 0;
-      for (var i = 0; i < rows.length; i++) {
-        var ins = rows[i].getElementsByTagName('input');
-        var nm = ins[0] ? String(ins[0].value || '').trim() : '';
-        var q = ins[1] ? toNum(ins[1].value) : 0;
-        var am = ins[2] ? toNum(ins[2].value) : 0;
-        if (nm || q > 0 || am > 0) {
-          list.push({ name: nm || 'Menu bandi', qty: q, amount: am });
-          sum += am;
-        }
-      }
-      return { list: list, sum: sum };
-    }
-
     function zAddCook(name, amount) {
       var box = document.getElementById('z-cooksContainer');
       var row = document.createElement('div');
@@ -1024,10 +963,7 @@
       var delivery = toNum(document.getElementById('z-deliveryInput').value);
       var rental = toNum(document.getElementById('z-rentalInput').value);
 
-      var m = zCollectMenuBands();
       var c = zCollectCooks();
-
-      document.getElementById('z-menuItemsTotalText').textContent = fmtSum(m.sum);
       document.getElementById('z-cooksTotalText').textContent = fmtSum(c.sum);
 
       var exp = grocery + c.sum + waiter + dishwash + delivery + rental;
@@ -1048,7 +984,6 @@
 
       return {
         agreed: agreed, deposit: deposit, remain: remain,
-        menuBands: m.list, menuBandsTotal: m.sum,
         grocery: grocery, cooks: c.list, cooksTotal: c.sum,
         waiter: waiter, dishwash: dishwash, delivery: delivery, rental: rental,
         expenseTotal: exp, netProfit: profit,
@@ -1064,15 +999,14 @@
       document.getElementById('z-guestsInput').value = '';
       document.getElementById('z-agreedInput').value = '';
       document.getElementById('z-depositInput').value = '';
+      document.getElementById('z-menuText').value = '';
       document.getElementById('z-groceryInput').value = '';
       document.getElementById('z-waiterInput').value = '';
       document.getElementById('z-dishwashInput').value = '';
       document.getElementById('z-deliveryInput').value = '';
       document.getElementById('z-rentalInput').value = '';
       document.getElementById('z-noteInput').value = '';
-      document.getElementById('z-menuItemsContainer').innerHTML = '';
       document.getElementById('z-cooksContainer').innerHTML = '';
-      zAddMenuBand('', 0, 0);
       zAddCook('', 0);
       zRecalc();
     }
@@ -1090,10 +1024,10 @@
         clientPhone: String(document.getElementById('z-clientPhone').value || '').trim(),
         guests: toNum(document.getElementById('z-guestsInput').value),
         status: document.getElementById('z-statusInput').value,
+        menuText: String(document.getElementById('z-menuText').value || '').trim(),
         note: String(document.getElementById('z-noteInput').value || '').trim(),
         archived: false,
         agreed: c.agreed, deposit: c.deposit, remain: c.remain,
-        menuBands: c.menuBands, menuBandsTotal: c.menuBandsTotal,
         grocery: c.grocery, cooks: c.cooks, cooksTotal: c.cooksTotal,
         waiter: c.waiter, dishwash: c.dishwash, delivery: c.delivery, rental: c.rental,
         expenseTotal: c.expenseTotal, netProfit: c.netProfit,
@@ -1135,21 +1069,13 @@
       document.getElementById('z-statusInput').value = o.status || 'Zakaz olindi';
       document.getElementById('z-agreedInput').value = o.agreed ? fmtInt(o.agreed) : '';
       document.getElementById('z-depositInput').value = o.deposit ? fmtInt(o.deposit) : '';
+      document.getElementById('z-menuText').value = o.menuText || '';
       document.getElementById('z-groceryInput').value = o.grocery ? fmtInt(o.grocery) : '';
       document.getElementById('z-waiterInput').value = o.waiter ? fmtInt(o.waiter) : '';
       document.getElementById('z-dishwashInput').value = o.dishwash ? fmtInt(o.dishwash) : '';
       document.getElementById('z-deliveryInput').value = o.delivery ? fmtInt(o.delivery) : '';
       document.getElementById('z-rentalInput').value = o.rental ? fmtInt(o.rental) : '';
       document.getElementById('z-noteInput').value = o.note || '';
-
-      document.getElementById('z-menuItemsContainer').innerHTML = '';
-      if (o.menuBands && o.menuBands.length) {
-        for (var m = 0; m < o.menuBands.length; m++) {
-          zAddMenuBand(o.menuBands[m].name, o.menuBands[m].qty, o.menuBands[m].amount);
-        }
-      } else {
-        zAddMenuBand('', 0, 0);
-      }
 
       document.getElementById('z-cooksContainer').innerHTML = '';
       if (o.cooks && o.cooks.length) {
@@ -1166,14 +1092,6 @@
 
     function zCardHtml(o, isArch) {
       var rem = (o.agreed || 0) - (o.deposit || 0);
-      var menuStr = 'Kiritilmagan';
-      if (o.menuBands && o.menuBands.length) {
-        var mArr = [];
-        for (var m = 0; m < o.menuBands.length; m++) {
-          mArr.push(esc(o.menuBands[m].name) + (o.menuBands[m].qty ? ' (' + o.menuBands[m].qty + ')' : '') + ': ' + fmtSum(o.menuBands[m].amount));
-        }
-        menuStr = mArr.join(', ');
-      }
       var cooksStr = 'Kiritilmagan';
       if (o.cooks && o.cooks.length) {
         var arr = [];
@@ -1201,10 +1119,10 @@
             '<div>Sof foyda:<br/><b style="color:#0f5132">' + fmtSum(o.netProfit) + '</b></div>' +
           '</div>' +
           '<div id="z-drawer-' + esc(o.id) + '" class="detail-drawer">' +
-            '<b>Menu Tarkibi:</b> ' + menuStr + ' (Jami: ' + fmtSum(o.menuBandsTotal) + ')<br/>' +
-            '<b>Xarajatlar:</b> Bozorlik <b>' + fmtSum(o.grocery) + '</b> • Oshpazlar <b>' + cooksStr + '</b> (Jami: ' + fmtSum(o.cooksTotal) + ') • Ofitsant <b>' + fmtSum(o.waiter) + '</b> • Moyka <b>' + fmtSum(o.dishwash) + '</b> • Dostavka <b>' + fmtSum(o.delivery) + '</b> • Prokat ijarasi va summa <b>' + fmtSum(o.rental) + '</b><br/>' +
+            '<b>Menu Tarkibi:</b>\n' + esc(o.menuText || 'Kiritilmagan') + '\n\n' +
+            '<b>Xarajatlar:</b> Bozorlik <b>' + fmtSum(o.grocery) + '</b> • Oshpazlar <b>' + cooksStr + '</b> (Jami: ' + fmtSum(o.cooksTotal) + ') • Ofitsant <b>' + fmtSum(o.waiter) + '</b> • Moyka <b>' + fmtSum(o.dishwash) + '</b> • Dostavka <b>' + fmtSum(o.delivery) + '</b> • Prokat ijarasi va summa <b>' + fmtSum(o.rental) + '</b>\n' +
             '<b>Ulushlar:</b> Ehson(5%) ' + fmtSum(o.charity) + ' • Reklama(5%) ' + fmtSum(o.ads) + ' • Bank(70%) ' + fmtSum(o.bank) + ' • MR 20% ' + fmtSum(o.partners) +
-            (o.note ? '<br/><b>Tadbir Izoh:</b> ' + esc(o.note) : '') +
+            (o.note ? '\n<b>Tadbir Izoh:</b> ' + esc(o.note) : '') +
           '</div>' +
           '<div class="order-btns">' +
             '<button type="button" style="background:#e2e8f0;color:#1e293b;" onclick="toggleDrawer(\'z-drawer-' + esc(o.id) + '\')">Tafsilot</button>' +
@@ -1489,10 +1407,10 @@
             '<div>Sof foyda:<br/><b style="color:#1e3a8a">' + fmtSum(o.netProfit) + '</b></div>' +
           '</div>' +
           '<div id="p-drawer-' + esc(o.id) + '" class="detail-drawer">' +
-            '<b>Anjomlar:</b> ' + itemStr + ' (Jami: ' + fmtSum(o.itemsTotal) + ')<br/>' +
-            '<b>Xarajatlar:</b> Dostavka <b>' + fmtSum(o.delivery) + '</b> • Yukchi <b>' + fmtSum(o.worker) + '</b> • Yuvish <b>' + fmtSum(o.clean) + '</b> • Boshqa <b>' + fmtSum(o.other) + '</b><br/>' +
+            '<b>Anjomlar:</b> ' + itemStr + ' (Jami: ' + fmtSum(o.itemsTotal) + ')\n' +
+            '<b>Xarajatlar:</b> Dostavka <b>' + fmtSum(o.delivery) + '</b> • Yukchi <b>' + fmtSum(o.worker) + '</b> • Yuvish <b>' + fmtSum(o.clean) + '</b> • Boshqa <b>' + fmtSum(o.other) + '</b>\n' +
             '<b>Ulushlar:</b> Ehson(5%) ' + fmtSum(o.charity) + ' • Reklama(5%) ' + fmtSum(o.ads) + ' • Bank(70%) ' + fmtSum(o.bank) + ' • MR 20% ' + fmtSum(o.partners) +
-            (o.note ? '<br/><b>Prokat Izoh:</b> ' + esc(o.note) : '') +
+            (o.note ? '\n<b>Prokat Izoh:</b> ' + esc(o.note) : '') +
           '</div>' +
           '<div class="order-btns">' +
             '<button type="button" style="background:#e2e8f0;color:#1e293b;" onclick="toggleDrawer(\'p-drawer-' + esc(o.id) + '\')">Tafsilot</button>' +
@@ -1614,7 +1532,6 @@
       ev.target.value = '';
     }
 
-    zAddMenuBand('', 0, 0);
     zAddCook('', 0);
     pAddItem('', 0, 0);
     zRecalc();
