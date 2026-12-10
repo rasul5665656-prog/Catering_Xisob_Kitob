@@ -1161,3 +1161,17 @@
       if (!o) return;
 
       document.getElementById('z-recordId').value = o.id;
+      document.getElementById('z-formTitle').textContent = 'Tahrirlash: ' + o.clientName;
+      document.getElementById('z-eventType').value = o.eventType || 'Banket';
+      document.getElementById('z-menuType').value = o.menuType || 'Bronza';
+      document.getElementById('z-eventDate').value = o.eventDate || '';
+      document.getElementById('z-eventTime').value = o.eventTime || '12:00';
+      document.getElementById('z-clientName').value = o.clientName || '';
+      document.getElementById('z-clientPhone').value = o.clientPhone || '';
+      document.getElementById('z-guestsInput').value = o.guests ? fmtInt(o.guests) : '';
+      var st = o.status || 'Zakaz olindi';
+      if (st !== 'Zakaz olindi' && st !== 'Zakaz tugatildi' && st !== 'Zakaz bekor qilindi') st = 'Zakaz olindi';
+      document.getElementById('z-statusInput').value = st;
+      document.getElementById('z-agreedInput').value = o.agreed ? fmtInt(o.agreed) : '';
+      document.getElementById('z-depositInput').value = o.deposit ? fmtInt(o.deposit) : '';
+      document.getElementById('z
