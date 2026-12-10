@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>Zakaz Banket — Menu va Hisob-Kitob</title>
+  <title>Zakaz Banket &amp; Prokat Banket</title>
   <style>
     :root {
       --bg: #eef3f0;
@@ -15,6 +15,9 @@
       --brand: #0f5132;
       --brand-2: #198754;
       --brand-soft: #e6f4ec;
+      --prokat: #1e3a8a;
+      --prokat-2: #2563eb;
+      --prokat-soft: #eff6ff;
       --danger: #c92a2a;
       --danger-soft: #fff5f5;
       --info: #1d4ed8;
@@ -36,24 +39,36 @@
       top: 0;
       z-index: 100;
       box-shadow: 0 4px 14px rgba(15, 81, 50, 0.16);
+      transition: background 0.2s ease;
     }
-    .header-inner { max-width: 700px; margin: 0 auto; }
-    .header-top {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
+    body.mode-prokat .header {
+      background: linear-gradient(135deg, #172554 0%, #1e3a8a 65%, #2563eb 100%);
+      box-shadow: 0 4px 14px rgba(30, 58, 138, 0.18);
+    }
+    .header-inner { max-width: 720px; margin: 0 auto; }
+    .page-switcher {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
       gap: 8px;
       margin-bottom: 10px;
     }
-    .app-title { font-size: 17px; font-weight: 900; }
-    .app-sub {
-      font-size: 11px;
-      background: rgba(255,255,255,0.18);
+    .page-btn {
       border: 1px solid rgba(255,255,255,0.25);
-      padding: 3px 10px;
-      border-radius: 999px;
-      font-weight: 800;
-      white-space: nowrap;
+      background: rgba(255,255,255,0.14);
+      color: #fff;
+      padding: 10px 8px;
+      border-radius: 12px;
+      font-size: 13px;
+      font-weight: 900;
+      cursor: pointer;
+    }
+    .page-btn.active {
+      background: #fff;
+      color: var(--brand);
+      border-color: #fff;
+    }
+    body.mode-prokat .page-btn.active {
+      color: var(--prokat);
     }
     .tabs {
       display: grid;
@@ -64,16 +79,21 @@
       border: 1px solid rgba(255,255,255,0.16);
       background: rgba(255,255,255,0.12);
       color: #fff;
-      padding: 10px 4px;
-      border-radius: 11px;
+      padding: 9px 4px;
+      border-radius: 10px;
       font-size: 12px;
       font-weight: 800;
       cursor: pointer;
     }
     .tab-btn.active { background: #fff; color: var(--brand); border-color: #fff; }
-    .wrap { max-width: 700px; margin: 0 auto; padding: 12px; }
+    body.mode-prokat .tab-btn.active { color: var(--prokat); }
+
+    .wrap { max-width: 720px; margin: 0 auto; padding: 12px; }
+    .page-view { display: none; }
+    .page-view.active { display: block; }
     .panel { display: none; }
     .panel.active { display: block; }
+
     .card {
       background: var(--surface);
       border: 1px solid var(--line);
@@ -86,6 +106,10 @@
       background: linear-gradient(180deg, #effaf4 0%, #e3f4ea 100%);
       border-color: #b7dec9;
     }
+    body.mode-prokat .card.summary-card {
+      background: linear-gradient(180deg, #eff6ff 0%, #dbeafe 100%);
+      border-color: #bfdbfe;
+    }
     .card-head {
       display: flex;
       justify-content: space-between;
@@ -94,6 +118,8 @@
       margin-bottom: 12px;
     }
     .card-title { margin: 0; font-size: 15px; font-weight: 900; color: var(--brand); }
+    body.mode-prokat .card-title { color: var(--prokat); }
+
     .row-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
     .field { margin-bottom: 10px; }
     .field label {
@@ -118,6 +144,12 @@
       border-color: var(--brand-2);
       background: #fff;
     }
+    body.mode-prokat input:focus,
+    body.mode-prokat select:focus,
+    body.mode-prokat textarea:focus {
+      border-color: var(--prokat-2);
+    }
+
     .sub-box {
       background: var(--surface-soft);
       border: 1px solid var(--line);
@@ -132,6 +164,9 @@
       gap: 8px;
       margin-bottom: 8px;
     }
+    .sub-label { margin: 0; font-size: 12px; font-weight: 800; color: var(--brand); }
+    body.mode-prokat .sub-label { color: var(--prokat); }
+
     .menu-line {
       display: grid;
       grid-template-columns: 1.4fr 0.7fr 0.9fr 36px;
@@ -146,7 +181,18 @@
       margin-bottom: 6px;
       align-items: center;
     }
-    .menu-line input, .cook-line input { background: #fff; padding: 8px 8px; font-size: 13px; }
+    .inv-line {
+      display: grid;
+      grid-template-columns: 1.35fr 0.7fr 0.9fr 36px;
+      gap: 6px;
+      margin-bottom: 6px;
+      align-items: center;
+    }
+    .menu-line input, .cook-line input, .inv-line input {
+      background: #fff;
+      padding: 8px;
+      font-size: 13px;
+    }
     .btn-mini {
       border: none;
       background: var(--brand-2);
@@ -157,6 +203,9 @@
       font-weight: 800;
       cursor: pointer;
       white-space: nowrap;
+    }
+    body.mode-prokat .btn-mini.prokat-add {
+      background: var(--prokat-2);
     }
     .btn-x {
       border: none;
@@ -175,6 +224,8 @@
       color: var(--brand);
       margin-top: 4px;
     }
+    body.mode-prokat .sub-sum { color: var(--prokat); }
+
     .metric-row {
       display: flex;
       justify-content: space-between;
@@ -188,7 +239,9 @@
     .metric-row:last-child { border-bottom: none; }
     .num-exp { color: var(--danger); font-weight: 900; }
     .num-ok { color: var(--brand); font-weight: 900; font-size: 16px; }
+    body.mode-prokat .num-ok { color: var(--prokat); }
     .num-bad { color: var(--danger); font-weight: 900; font-size: 16px; }
+
     .shares-grid {
       display: grid;
       grid-template-columns: 1fr 1fr;
@@ -201,8 +254,11 @@
       border-radius: 12px;
       padding: 10px 11px;
     }
+    body.mode-prokat .share-item { border-color: #bfdbfe; }
     .share-name { font-size: 11px; font-weight: 800; color: var(--muted); }
     .share-val { font-size: 15px; font-weight: 900; color: var(--brand); margin-top: 3px; }
+    body.mode-prokat .share-val { color: var(--prokat); }
+
     .btn-save {
       width: 100%;
       border: none;
@@ -215,6 +271,10 @@
       cursor: pointer;
       margin-top: 10px;
       box-shadow: 0 4px 12px rgba(25, 135, 84, 0.22);
+    }
+    .btn-save.prokat-save {
+      background: linear-gradient(135deg, #1e3a8a 0%, #2563eb 100%);
+      box-shadow: 0 4px 12px rgba(37, 99, 235, 0.22);
     }
     .btn-ghost {
       width: 100%;
@@ -253,6 +313,7 @@
       border-radius: 999px;
       white-space: nowrap;
     }
+    .tag.prokat-tag { background: var(--prokat-soft); color: var(--prokat); }
     .tag.done { background: var(--info-soft); color: var(--info); }
     .order-sub { font-size: 12px; color: var(--muted); line-height: 1.55; margin-bottom: 8px; }
     .order-3col {
@@ -276,6 +337,10 @@
       line-height: 1.6;
       margin-bottom: 8px;
     }
+    body.mode-prokat .detail-drawer {
+      background: #f8faff;
+      border-color: #dbeafe;
+    }
     .detail-drawer.open { display: block; }
     .order-btns { display: flex; gap: 6px; flex-wrap: wrap; }
     .order-btns button {
@@ -295,12 +360,12 @@
 
   <header class="header">
     <div class="header-inner">
-      <div class="header-top">
-        <div class="app-title">Zakaz Banket</div>
-        <div class="app-sub">Menu &amp; Hisob</div>
+      <div class="page-switcher">
+        <button type="button" id="pageBtn-zakaz" class="page-btn active" onclick="switchPage('zakaz')">Zakaz Banket</button>
+        <button type="button" id="pageBtn-prokat" class="page-btn" onclick="switchPage('prokat')">Prokat Banket</button>
       </div>
       <nav class="tabs">
-        <button type="button" id="tab-form" class="tab-btn active" onclick="showTab('form')">Zakaz</button>
+        <button type="button" id="tab-form" class="tab-btn active" onclick="showTab('form')">Yangi</button>
         <button type="button" id="tab-orders" class="tab-btn" onclick="showTab('orders')">Buyurtmalar (0)</button>
         <button type="button" id="tab-stats" class="tab-btn" onclick="showTab('stats')">1 Oylik Tahlil</button>
         <button type="button" id="tab-archive" class="tab-btn" onclick="showTab('archive')">Arxiv</button>
@@ -309,222 +374,411 @@
   </header>
 
   <main class="wrap">
-    <section id="panel-form" class="panel active">
-      <div class="card">
-        <div class="card-head">
-          <h2 class="card-title" id="formTitle">1) Tadbir, Menu va Mijoz</h2>
-          <button type="button" class="btn-mini" style="background:#64748b;" onclick="clearForm()">Tozalash</button>
+    <!-- ==================== 1-SAHIFA: ZAKAZ BANKET ==================== -->
+    <div id="page-zakaz" class="page-view active">
+      <section id="z-panel-form" class="panel active">
+        <div class="card">
+          <div class="card-head">
+            <h2 class="card-title" id="z-formTitle">Zakaz Banket — 1) Tadbir, Menu va Mijoz</h2>
+            <button type="button" class="btn-mini" style="background:#64748b;" onclick="zClearForm()">Tozalash</button>
+          </div>
+
+          <input type="hidden" id="z-recordId" value="" />
+
+          <div class="row-2">
+            <div class="field">
+              <label>Tadbir turi</label>
+              <select id="z-eventType">
+                <option value="Banket">Banket</option>
+                <option value="Kuyov navkar">Kuyov navkar</option>
+                <option value="Osh">Osh</option>
+                <option value="Furshet">Furshet</option>
+                <option value="Tug'ilgan kun">Tug'ilgan kun</option>
+                <option value="Boshqa Tadbir">Boshqa Tadbir</option>
+              </select>
+            </div>
+            <div class="field">
+              <label>Menu turi</label>
+              <select id="z-menuType">
+                <option value="Bronza">Bronza</option>
+                <option value="Sliver">Sliver</option>
+                <option value="Gold">Gold</option>
+                <option value="Maxsus kelishuv">Maxsus kelishuv</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="row-2">
+            <div class="field">
+              <label>Tadbir sanasi</label>
+              <input type="date" id="z-eventDate" value="2026-12-10" />
+            </div>
+            <div class="field">
+              <label>Tadbir vaqti</label>
+              <input type="time" id="z-eventTime" value="12:00" />
+            </div>
+          </div>
+
+          <div class="row-2">
+            <div class="field">
+              <label>Mijoz ismi</label>
+              <input type="text" id="z-clientName" placeholder="Mijoz ismi" />
+            </div>
+            <div class="field">
+              <label>Telefon nomeri</label>
+              <input type="tel" id="z-clientPhone" placeholder="+998 90 ..." />
+            </div>
+          </div>
+
+          <div class="row-2">
+            <div class="field">
+              <label>Mehmonlar soni</label>
+              <input type="text" inputmode="numeric" id="z-guestsInput" placeholder="0" oninput="zMoney(this)" />
+            </div>
+            <div class="field">
+              <label>Buyurtma holati</label>
+              <select id="z-statusInput">
+                <option value="Zakaz olindi">Zakaz olindi</option>
+                <option value="Jarayonda">Jarayonda</option>
+                <option value="Bajarildi">Bajarildi</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="row-2">
+            <div class="field">
+              <label>Kelishilgan summa</label>
+              <input type="text" inputmode="numeric" id="z-agreedInput" placeholder="0" oninput="zMoney(this)" />
+            </div>
+            <div class="field">
+              <label>Zaklad (olingan pul)</label>
+              <input type="text" inputmode="numeric" id="z-depositInput" placeholder="0" oninput="zMoney(this)" />
+            </div>
+          </div>
+
+          <div class="sub-box">
+            <div class="sub-top">
+              <label class="sub-label">Menu Tarkibi (yozma)</label>
+              <button type="button" class="btn-mini" onclick="zAddMenuBand('', 0, 0)">+ Menu bandi</button>
+            </div>
+            <div id="z-menuItemsContainer"></div>
+            <div class="sub-sum">Menu Tarkibi jami: <span id="z-menuItemsTotalText">0 so'm</span></div>
+          </div>
         </div>
 
-        <input type="hidden" id="recordId" value="" />
+        <div class="card">
+          <div class="card-head">
+            <h2 class="card-title">Zakaz Banket — 2) Xarajatlar</h2>
+          </div>
 
-        <div class="row-2">
           <div class="field">
-            <label>Tadbir turi</label>
-            <select id="eventType">
-              <option value="Banket">Banket</option>
-              <option value="Kuyov navkar">Kuyov navkar</option>
-              <option value="Osh">Osh</option>
-              <option value="Furshet">Furshet</option>
-              <option value="Tug'ilgan kun">Tug'ilgan kun</option>
-              <option value="Boshqa Tadbir">Boshqa Tadbir</option>
-            </select>
+            <label>Bozorlik xarajati</label>
+            <input type="text" inputmode="numeric" id="z-groceryInput" placeholder="0" oninput="zMoney(this)" />
+          </div>
+
+          <div class="sub-box">
+            <div class="sub-top">
+              <label class="sub-label">Oshpaz xizmati (ism va summa)</label>
+              <button type="button" class="btn-mini" onclick="zAddCook('', 0)">+ Oshpaz</button>
+            </div>
+            <div id="z-cooksContainer"></div>
+            <div class="sub-sum">Oshpazlar jami: <span id="z-cooksTotalText">0 so'm</span></div>
+          </div>
+
+          <div class="row-2">
+            <div class="field">
+              <label>Ofitsant xizmati</label>
+              <input type="text" inputmode="numeric" id="z-waiterInput" placeholder="0" oninput="zMoney(this)" />
+            </div>
+            <div class="field">
+              <label>Moyka xizmati</label>
+              <input type="text" inputmode="numeric" id="z-dishwashInput" placeholder="0" oninput="zMoney(this)" />
+            </div>
+          </div>
+
+          <div class="row-2">
+            <div class="field">
+              <label>Dostavka xizmati</label>
+              <input type="text" inputmode="numeric" id="z-deliveryInput" placeholder="0" oninput="zMoney(this)" />
+            </div>
+            <div class="field">
+              <label>Prokat ijarasi va summa</label>
+              <input type="text" inputmode="numeric" id="z-rentalInput" placeholder="0" oninput="zMoney(this)" />
+            </div>
+          </div>
+
+          <div class="field">
+            <label>Tadbir Izoh</label>
+            <textarea id="z-noteInput" rows="2" placeholder="Tadbir izoh..."></textarea>
+          </div>
+        </div>
+
+        <div class="card summary-card">
+          <div class="card-head">
+            <h2 class="card-title">Zakaz Banket — 3) Hisob-Kitob va Ulushlar</h2>
+          </div>
+
+          <div class="metric-row">
+            <span>Jami xarajatlar:</span>
+            <span class="num-exp" id="z-expTotalText">0 so'm</span>
+          </div>
+          <div class="metric-row">
+            <span>Sof foyda:</span>
+            <span class="num-ok" id="z-profitTotalText">0 so'm</span>
+          </div>
+          <div class="metric-row">
+            <span>Qoldiq to'lov (mijozdan):</span>
+            <span id="z-remainText">0 so'm</span>
+          </div>
+
+          <div class="shares-grid">
+            <div class="share-item">
+              <div class="share-name">Ehson (5%)</div>
+              <div class="share-val" id="z-shareCharityText">0 so'm</div>
+            </div>
+            <div class="share-item">
+              <div class="share-name">Reklama (5%)</div>
+              <div class="share-val" id="z-shareAdsText">0 so'm</div>
+            </div>
+            <div class="share-item">
+              <div class="share-name">Bank (70%)</div>
+              <div class="share-val" id="z-shareBankText">0 so'm</div>
+            </div>
+            <div class="share-item">
+              <div class="share-name">MR 20%</div>
+              <div class="share-val" id="z-sharePartnersText">0 so'm</div>
+            </div>
+          </div>
+
+          <button type="button" class="btn-save" onclick="zSaveRecord()">Zakaz Banketni saqlash</button>
+        </div>
+      </section>
+
+      <section id="z-panel-orders" class="panel">
+        <div class="filter-row">
+          <input type="date" id="z-filterByDate" onchange="zRenderOrders()" />
+          <button type="button" class="btn-mini" style="background:#64748b;" onclick="document.getElementById('z-filterByDate').value=''; zRenderOrders();">Hammasi</button>
+        </div>
+        <div id="z-ordersListBox"></div>
+      </section>
+
+      <section id="z-panel-stats" class="panel">
+        <div class="card">
+          <div class="card-head">
+            <h2 class="card-title">Zakaz Banket — 1 Oylik Tahlil</h2>
           </div>
           <div class="field">
-            <label>Menu turi</label>
-            <select id="menuType">
-              <option value="Bronza">Bronza</option>
-              <option value="Sliver">Sliver</option>
-              <option value="Gold">Gold</option>
-              <option value="Maxsus kelishuv">Maxsus kelishuv</option>
-            </select>
+            <label>Oyni tanlang (bo'sh bo'lsa barchasi)</label>
+            <input type="month" id="z-monthPicker" value="2026-12" onchange="zRenderStats()" />
+          </div>
+          <div id="z-monthlyReportBox"></div>
+        </div>
+        <div class="card">
+          <div class="card-head">
+            <h2 class="card-title">Zakaz Banket Zaxira (.json)</h2>
+          </div>
+          <button type="button" class="btn-ghost" onclick="downloadBackup('zakaz')">Zakaz Banket zaxira yuklab olish (.json)</button>
+          <button type="button" class="btn-ghost" onclick="document.getElementById('z-restoreInput').click()">Zaxira fayldan tiklash (.json)</button>
+          <input type="file" id="z-restoreInput" accept=".json" style="display:none;" onchange="restoreBackup(event, 'zakaz')" />
+        </div>
+      </section>
+
+      <section id="z-panel-archive" class="panel">
+        <div id="z-archiveListBox"></div>
+      </section>
+    </div>
+
+    <!-- ==================== 2-SAHIFA: PROKAT BANKET ==================== -->
+    <div id="page-prokat" class="page-view">
+      <section id="p-panel-form" class="panel active">
+        <div class="card">
+          <div class="card-head">
+            <h2 class="card-title" id="p-formTitle">Prokat Banket — 1) Ijara va Mijoz</h2>
+            <button type="button" class="btn-mini prokat-add" style="background:#64748b;" onclick="pClearForm()">Tozalash</button>
+          </div>
+
+          <input type="hidden" id="p-recordId" value="" />
+
+          <div class="row-2">
+            <div class="field">
+              <label>Ijara turi</label>
+              <select id="p-rentalType">
+                <option value="Banket anjomlari">Banket anjomlari</option>
+                <option value="Stol va stullar">Stol va stullar</option>
+                <option value="Idish-tovoq">Idish-tovoq</option>
+                <option value="To'liq komplekt">To'liq komplekt</option>
+                <option value="Maxsus kelishuv">Maxsus kelishuv</option>
+              </select>
+            </div>
+            <div class="field">
+              <label>Ijara muddati / holati</label>
+              <select id="p-statusInput">
+                <option value="Ijara rasmiylashtirildi">Ijara rasmiylashtirildi</option>
+                <option value="Mijozda (ijarada)">Mijozda (ijarada)</option>
+                <option value="Qaytarildi / Yakunlandi">Qaytarildi / Yakunlandi</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="row-2">
+            <div class="field">
+              <label>Berilgan sana</label>
+              <input type="date" id="p-eventDate" value="2026-12-10" />
+            </div>
+            <div class="field">
+              <label>Qaytarish sanasi</label>
+              <input type="date" id="p-returnDate" value="2026-12-11" />
+            </div>
+          </div>
+
+          <div class="row-2">
+            <div class="field">
+              <label>Mijoz / Prokatchi ismi</label>
+              <input type="text" id="p-clientName" placeholder="Mijoz ismi" />
+            </div>
+            <div class="field">
+              <label>Telefon nomeri</label>
+              <input type="tel" id="p-clientPhone" placeholder="+998 90 ..." />
+            </div>
+          </div>
+
+          <div class="row-2">
+            <div class="field">
+              <label>Kelishilgan ijara summasi</label>
+              <input type="text" inputmode="numeric" id="p-agreedInput" placeholder="0" oninput="pMoney(this)" />
+            </div>
+            <div class="field">
+              <label>Zaklad / Avans</label>
+              <input type="text" inputmode="numeric" id="p-depositInput" placeholder="0" oninput="pMoney(this)" />
+            </div>
+          </div>
+
+          <div class="sub-box">
+            <div class="sub-top">
+              <label class="sub-label">Prokat Anjomlari (nomi, soni, summasi)</label>
+              <button type="button" class="btn-mini prokat-add" onclick="pAddItem('', 0, 0)">+ Anjom</button>
+            </div>
+            <div id="p-itemsContainer"></div>
+            <div class="sub-sum">Anjomlar jami: <span id="p-itemsTotalText">0 so'm</span></div>
           </div>
         </div>
 
-        <div class="row-2">
+        <div class="card">
+          <div class="card-head">
+            <h2 class="card-title">Prokat Banket — 2) Xarajatlar va Izoh</h2>
+          </div>
+
+          <div class="row-2">
+            <div class="field">
+              <label>Dostavka / Yuk mashina</label>
+              <input type="text" inputmode="numeric" id="p-deliveryInput" placeholder="0" oninput="pMoney(this)" />
+            </div>
+            <div class="field">
+              <label>Yukchi / Ishchi xizmati</label>
+              <input type="text" inputmode="numeric" id="p-workerInput" placeholder="0" oninput="pMoney(this)" />
+            </div>
+          </div>
+
+          <div class="row-2">
+            <div class="field">
+              <label>Yuvish / Tozalash xarajati</label>
+              <input type="text" inputmode="numeric" id="p-cleanInput" placeholder="0" oninput="pMoney(this)" />
+            </div>
+            <div class="field">
+              <label>Boshqa prokat xarajati</label>
+              <input type="text" inputmode="numeric" id="p-otherInput" placeholder="0" oninput="pMoney(this)" />
+            </div>
+          </div>
+
           <div class="field">
-            <label>Tadbir sanasi</label>
-            <input type="date" id="eventDate" value="2026-12-10" />
+            <label>Prokat Izoh</label>
+            <textarea id="p-noteInput" rows="2" placeholder="Prokat izoh..."></textarea>
+          </div>
+        </div>
+
+        <div class="card summary-card">
+          <div class="card-head">
+            <h2 class="card-title">Prokat Banket — 3) Hisob-Kitob va Ulushlar</h2>
+          </div>
+
+          <div class="metric-row">
+            <span>Jami prokat xarajatlari:</span>
+            <span class="num-exp" id="p-expTotalText">0 so'm</span>
+          </div>
+          <div class="metric-row">
+            <span>Sof foyda:</span>
+            <span class="num-ok" id="p-profitTotalText">0 so'm</span>
+          </div>
+          <div class="metric-row">
+            <span>Qoldiq to'lov (mijozdan):</span>
+            <span id="p-remainText">0 so'm</span>
+          </div>
+
+          <div class="shares-grid">
+            <div class="share-item">
+              <div class="share-name">Ehson (5%)</div>
+              <div class="share-val" id="p-shareCharityText">0 so'm</div>
+            </div>
+            <div class="share-item">
+              <div class="share-name">Reklama (5%)</div>
+              <div class="share-val" id="p-shareAdsText">0 so'm</div>
+            </div>
+            <div class="share-item">
+              <div class="share-name">Bank (70%)</div>
+              <div class="share-val" id="p-shareBankText">0 so'm</div>
+            </div>
+            <div class="share-item">
+              <div class="share-name">MR 20%</div>
+              <div class="share-val" id="p-sharePartnersText">0 so'm</div>
+            </div>
+          </div>
+
+          <button type="button" class="btn-save prokat-save" onclick="pSaveRecord()">Prokat Banketni saqlash</button>
+        </div>
+      </section>
+
+      <section id="p-panel-orders" class="panel">
+        <div class="filter-row">
+          <input type="date" id="p-filterByDate" onchange="pRenderOrders()" />
+          <button type="button" class="btn-mini prokat-add" style="background:#64748b;" onclick="document.getElementById('p-filterByDate').value=''; pRenderOrders();">Hammasi</button>
+        </div>
+        <div id="p-ordersListBox"></div>
+      </section>
+
+      <section id="p-panel-stats" class="panel">
+        <div class="card">
+          <div class="card-head">
+            <h2 class="card-title">Prokat Banket — 1 Oylik Tahlil</h2>
           </div>
           <div class="field">
-            <label>Tadbir vaqti</label>
-            <input type="time" id="eventTime" value="12:00" />
+            <label>Oyni tanlang (bo'sh bo'lsa barchasi)</label>
+            <input type="month" id="p-monthPicker" value="2026-12" onchange="pRenderStats()" />
           </div>
+          <div id="p-monthlyReportBox"></div>
         </div>
-
-        <div class="row-2">
-          <div class="field">
-            <label>Mijoz ismi</label>
-            <input type="text" id="clientName" placeholder="Mijoz ismi" />
+        <div class="card">
+          <div class="card-head">
+            <h2 class="card-title">Prokat Banket Zaxira (.json)</h2>
           </div>
-          <div class="field">
-            <label>Telefon nomeri</label>
-            <input type="tel" id="clientPhone" placeholder="+998 90 ..." />
-          </div>
+          <button type="button" class="btn-ghost" onclick="downloadBackup('prokat')">Prokat Banket zaxira yuklab olish (.json)</button>
+          <button type="button" class="btn-ghost" onclick="document.getElementById('p-restoreInput').click()">Zaxira fayldan tiklash (.json)</button>
+          <input type="file" id="p-restoreInput" accept=".json" style="display:none;" onchange="restoreBackup(event, 'prokat')" />
         </div>
+      </section>
 
-        <div class="row-2">
-          <div class="field">
-            <label>Mehmonlar soni</label>
-            <input type="text" inputmode="numeric" id="guestsInput" placeholder="0" />
-          </div>
-          <div class="field">
-            <label>Buyurtma holati</label>
-            <select id="statusInput">
-              <option value="Zakaz olindi">Zakaz olindi</option>
-              <option value="Jarayonda">Jarayonda</option>
-              <option value="Bajarildi">Bajarildi</option>
-            </select>
-          </div>
-        </div>
-
-        <div class="row-2">
-          <div class="field">
-            <label>Kelishilgan summa</label>
-            <input type="text" inputmode="numeric" id="agreedInput" placeholder="0" />
-          </div>
-          <div class="field">
-            <label>Zaklad (olingan pul)</label>
-            <input type="text" inputmode="numeric" id="depositInput" placeholder="0" />
-          </div>
-        </div>
-
-        <div class="sub-box">
-          <div class="sub-top">
-            <label style="margin:0;font-size:12px;font-weight:800;color:#0f5132;">Menu Tarkibi (yozma)</label>
-            <button type="button" id="addMenuBtn" class="btn-mini">+ Menu bandi</button>
-          </div>
-          <div id="menuItemsContainer"></div>
-          <div class="sub-sum">Menu Tarkibi jami: <span id="menuItemsTotalText">0 so'm</span></div>
-        </div>
-      </div>
-
-      <div class="card">
-        <div class="card-head">
-          <h2 class="card-title">2) Banket Xarajatlari</h2>
-        </div>
-
-        <div class="field">
-          <label>Bozorlik xarajati</label>
-          <input type="text" inputmode="numeric" id="groceryInput" placeholder="0" />
-        </div>
-
-        <div class="sub-box">
-          <div class="sub-top">
-            <label style="margin:0;font-size:12px;font-weight:800;color:#0f5132;">Oshpaz xizmati (ism va summa)</label>
-            <button type="button" id="addCookBtn" class="btn-mini">+ Oshpaz</button>
-          </div>
-          <div id="cooksContainer"></div>
-          <div class="sub-sum">Oshpazlar jami: <span id="cooksTotalText">0 so'm</span></div>
-        </div>
-
-        <div class="row-2">
-          <div class="field">
-            <label>Ofitsant xizmati</label>
-            <input type="text" inputmode="numeric" id="waiterInput" placeholder="0" />
-          </div>
-          <div class="field">
-            <label>Moyka xizmati</label>
-            <input type="text" inputmode="numeric" id="dishwashInput" placeholder="0" />
-          </div>
-        </div>
-
-        <div class="row-2">
-          <div class="field">
-            <label>Dostavka xizmati</label>
-            <input type="text" inputmode="numeric" id="deliveryInput" placeholder="0" />
-          </div>
-          <div class="field">
-            <label>Prokat ijarasi va summa</label>
-            <input type="text" inputmode="numeric" id="rentalInput" placeholder="0" />
-          </div>
-        </div>
-
-        <div class="field">
-          <label>Tadbir Izoh</label>
-          <textarea id="noteInput" rows="2" placeholder="Tadbir izoh..."></textarea>
-        </div>
-      </div>
-
-      <div class="card summary-card">
-        <div class="card-head">
-          <h2 class="card-title">3) Hisob-Kitob va Ulushlar</h2>
-        </div>
-
-        <div class="metric-row">
-          <span>Jami xarajatlar:</span>
-          <span class="num-exp" id="expTotalText">0 so'm</span>
-        </div>
-        <div class="metric-row">
-          <span>Sof foyda:</span>
-          <span class="num-ok" id="profitTotalText">0 so'm</span>
-        </div>
-        <div class="metric-row">
-          <span>Qoldiq to'lov (mijozdan):</span>
-          <span id="remainText">0 so'm</span>
-        </div>
-
-        <div class="shares-grid">
-          <div class="share-item">
-            <div class="share-name">Ehson (5%)</div>
-            <div class="share-val" id="shareCharityText">0 so'm</div>
-          </div>
-          <div class="share-item">
-            <div class="share-name">Reklama (5%)</div>
-            <div class="share-val" id="shareAdsText">0 so'm</div>
-          </div>
-          <div class="share-item">
-            <div class="share-name">Bank (70%)</div>
-            <div class="share-val" id="shareBankText">0 so'm</div>
-          </div>
-          <div class="share-item">
-            <div class="share-name">MR 20%</div>
-            <div class="share-val" id="sharePartnersText">0 so'm</div>
-          </div>
-        </div>
-
-        <button type="button" class="btn-save" onclick="saveRecord()">Zakaz Banketni saqlash</button>
-      </div>
-    </section>
-
-    <section id="panel-orders" class="panel">
-      <div class="filter-row">
-        <input type="date" id="filterByDate" onchange="renderOrdersList()" />
-        <button type="button" class="btn-mini" style="background:#64748b;" onclick="document.getElementById('filterByDate').value=''; renderOrdersList();">Hammasi</button>
-      </div>
-      <div id="ordersListBox"></div>
-    </section>
-
-    <section id="panel-stats" class="panel">
-      <div class="card">
-        <div class="card-head">
-          <h2 class="card-title">1 Oylik Zakaz Banket Tahlil</h2>
-        </div>
-        <div class="field">
-          <label>Oyni tanlang (bo'sh bo'lsa barchasi)</label>
-          <input type="month" id="monthPicker" value="2026-12" onchange="renderMonthlyReport()" />
-        </div>
-        <div id="monthlyReportBox"></div>
-      </div>
-
-      <div class="card">
-        <div class="card-head">
-          <h2 class="card-title">Ma'lumotlar zaxirasi (.json)</h2>
-        </div>
-        <button type="button" class="btn-ghost" onclick="downloadJsonBackup()">Zaxira nusxa yuklab olish (.json)</button>
-        <button type="button" class="btn-ghost" onclick="document.getElementById('restoreFileInput').click()">Zaxira fayldan tiklash (.json)</button>
-        <input type="file" id="restoreFileInput" accept=".json" style="display:none;" onchange="restoreJsonBackup(event)" />
-      </div>
-    </section>
-
-    <section id="panel-archive" class="panel">
-      <div id="archiveListBox"></div>
-    </section>
+      <section id="p-panel-archive" class="panel">
+        <div id="p-archiveListBox"></div>
+      </section>
+    </div>
   </main>
 
   <script>
-    var DB_KEY = 'zakaz_banket_menu_v1';
-    var memoryOrders = [];
+    var Z_DB_KEY = 'zakaz_banket_page_v1';
+    var P_DB_KEY = 'prokat_banket_page_v1';
+    var zMem = [];
+    var pMem = [];
+    var activePage = 'zakaz';
+    var activeTab = 'form';
     var DIGITS = '0123456789';
 
     function onlyDigits(v) {
@@ -543,6 +797,8 @@
 
     function fmtInt(n) {
       var r = Math.round(n || 0);
+      var neg = r < 0;
+      if (neg) r = Math.abs(r);
       var s = String(r);
       var out = '';
       var cnt = 0;
@@ -551,7 +807,7 @@
         cnt++;
         if (cnt % 3 === 0 && i > 0) out = ' ' + out;
       }
-      return out;
+      return (neg ? '-' : '') + out;
     }
 
     function fmtSum(n) {
@@ -566,112 +822,138 @@
         .split('"').join('&quot;');
     }
 
-    function formatMoneyField(el) {
-      if (!el) return;
-      var d = onlyDigits(el.value);
-      var formatted = d ? fmtInt(parseInt(d, 10)) : '';
-      if (el.value !== formatted) {
-        el.value = formatted;
-      }
-      recalcForm();
-    }
-
-    function bindMoneyField(id) {
-      var el = document.getElementById(id);
-      if (!el) return;
-      el.addEventListener('input', function() {
-        formatMoneyField(this);
-      });
-    }
-
-    function readOrders() {
+    function readDb(kind) {
+      var key = kind === 'prokat' ? P_DB_KEY : Z_DB_KEY;
+      var fallback = kind === 'prokat' ? pMem : zMem;
       try {
         if (window.localStorage) {
-          var raw = window.localStorage.getItem(DB_KEY);
+          var raw = window.localStorage.getItem(key);
           if (raw) {
             var p = JSON.parse(raw);
             if (p && p.length !== undefined) {
-              memoryOrders = p;
+              if (kind === 'prokat') pMem = p; else zMem = p;
               return p;
             }
           }
         }
       } catch (e) {}
-      return memoryOrders || [];
+      return fallback || [];
     }
 
-    function writeOrders(list) {
-      memoryOrders = list || [];
+    function writeDb(kind, list) {
+      var key = kind === 'prokat' ? P_DB_KEY : Z_DB_KEY;
+      if (kind === 'prokat') pMem = list || []; else zMem = list || [];
       try {
         if (window.localStorage) {
-          window.localStorage.setItem(DB_KEY, JSON.stringify(memoryOrders));
+          window.localStorage.setItem(key, JSON.stringify(list || []));
         }
       } catch (e) {}
-      refreshBadges();
+      refreshOrdersBadge();
     }
 
-    function createRowHtml(kind, ph1, ph2, ph3, v1, v2, v3) {
+    function refreshOrdersBadge() {
+      var list = readDb(activePage);
+      var n = 0;
+      for (var i = 0; i < list.length; i++) {
+        if (!list[i].archived) n++;
+      }
+      var tabEl = document.getElementById('tab-orders');
+      if (tabEl) tabEl.textContent = 'Buyurtmalar (' + n + ')';
+    }
+
+    function switchPage(page) {
+      activePage = page === 'prokat' ? 'prokat' : 'zakaz';
+      document.body.className = activePage === 'prokat' ? 'mode-prokat' : '';
+
+      document.getElementById('pageBtn-zakaz').className = activePage === 'zakaz' ? 'page-btn active' : 'page-btn';
+      document.getElementById('pageBtn-prokat').className = activePage === 'prokat' ? 'page-btn active' : 'page-btn';
+
+      document.getElementById('page-zakaz').className = activePage === 'zakaz' ? 'page-view active' : 'page-view';
+      document.getElementById('page-prokat').className = activePage === 'prokat' ? 'page-view active' : 'page-view';
+
+      showTab(activeTab);
+    }
+
+    function showTab(tab) {
+      activeTab = tab || 'form';
+      var tabNames = ['form', 'orders', 'stats', 'archive'];
+      for (var j = 0; j < tabNames.length; j++) {
+        var b = document.getElementById('tab-' + tabNames[j]);
+        if (b) b.className = tabNames[j] === activeTab ? 'tab-btn active' : 'tab-btn';
+      }
+
+      var prefix = activePage === 'prokat' ? 'p-' : 'z-';
+      for (var i = 0; i < tabNames.length; i++) {
+        var p = document.getElementById(prefix + 'panel-' + tabNames[i]);
+        if (p) p.className = tabNames[i] === activeTab ? 'panel active' : 'panel';
+      }
+
+      refreshOrdersBadge();
+      if (activePage === 'zakaz') {
+        if (activeTab === 'orders') zRenderOrders();
+        if (activeTab === 'archive') zRenderArchive();
+        if (activeTab === 'stats') zRenderStats();
+      } else {
+        if (activeTab === 'orders') pRenderOrders();
+        if (activeTab === 'archive') pRenderArchive();
+        if (activeTab === 'stats') pRenderStats();
+      }
+      window.scrollTo(0, 0);
+    }
+
+    /* ---------------- ZAKAZ BANKET LOGIKASI ---------------- */
+    function zMoney(el) {
+      if (!el) return;
+      var d = onlyDigits(el.value);
+      var f = d ? fmtInt(parseInt(d, 10)) : '';
+      if (el.value !== f) el.value = f;
+      zRecalc();
+    }
+
+    function zAddMenuBand(title, qty, amount) {
+      var box = document.getElementById('z-menuItemsContainer');
       var row = document.createElement('div');
-      row.className = kind === 'menu' ? 'menu-line' : 'cook-line';
+      row.className = 'menu-line';
 
       var inp1 = document.createElement('input');
       inp1.type = 'text';
-      inp1.placeholder = ph1;
-      inp1.value = v1 ? String(v1) : '';
-      inp1.addEventListener('input', function() { recalcForm(); });
+      inp1.placeholder = 'Menu Tarkibi (yozma)';
+      inp1.value = title ? String(title) : '';
+
+      var inp2 = document.createElement('input');
+      inp2.type = 'text';
+      inp2.inputMode = 'numeric';
+      inp2.placeholder = 'Soni';
+      inp2.value = qty && qty > 0 ? fmtInt(qty) : '';
+      inp2.oninput = function() { zMoney(this); };
+
+      var inp3 = document.createElement('input');
+      inp3.type = 'text';
+      inp3.inputMode = 'numeric';
+      inp3.placeholder = 'Summa';
+      inp3.value = amount && amount > 0 ? fmtInt(amount) : '';
+      inp3.oninput = function() { zMoney(this); };
+
+      var del = document.createElement('button');
+      del.type = 'button';
+      del.className = 'btn-x';
+      del.textContent = 'X';
+      del.onclick = function() {
+        if (row.parentNode) row.parentNode.removeChild(row);
+        zRecalc();
+      };
 
       row.appendChild(inp1);
-
-      if (kind === 'menu') {
-        var inp2 = document.createElement('input');
-        inp2.type = 'text';
-        inp2.inputMode = 'numeric';
-        inp2.placeholder = ph2;
-        inp2.value = v2 && v2 > 0 ? fmtInt(v2) : '';
-        inp2.addEventListener('input', function() { formatMoneyField(this); });
-        row.appendChild(inp2);
-
-        var inp3 = document.createElement('input');
-        inp3.type = 'text';
-        inp3.inputMode = 'numeric';
-        inp3.placeholder = ph3;
-        inp3.value = v3 && v3 > 0 ? fmtInt(v3) : '';
-        inp3.addEventListener('input', function() { formatMoneyField(this); });
-        row.appendChild(inp3);
-      } else {
-        var cookSum = document.createElement('input');
-        cookSum.type = 'text';
-        cookSum.inputMode = 'numeric';
-        cookSum.placeholder = ph2;
-        cookSum.value = v2 && v2 > 0 ? fmtInt(v2) : '';
-        cookSum.addEventListener('input', function() { formatMoneyField(this); });
-        row.appendChild(cookSum);
-      }
-
-      var delBtn = document.createElement('button');
-      delBtn.type = 'button';
-      delBtn.className = 'btn-x';
-      delBtn.textContent = 'X';
-      delBtn.addEventListener('click', function() {
-        if (row.parentNode) row.parentNode.removeChild(row);
-        recalcForm();
-      });
-      row.appendChild(delBtn);
-
-      return row;
+      row.appendChild(inp2);
+      row.appendChild(inp3);
+      row.appendChild(del);
+      box.appendChild(row);
+      zRecalc();
     }
 
-    function addMenuBand(title, qty, amount) {
-      var box = document.getElementById('menuItemsContainer');
-      if (!box) return;
-      box.appendChild(createRowHtml('menu', 'Menu Tarkibi (yozma)', 'Soni', 'Summa', title, qty, amount));
-      recalcForm();
-    }
-
-    function collectMenuBands() {
-      var rows = document.querySelectorAll('#menuItemsContainer .menu-line');
-      var list = [];
-      var sum = 0;
+    function zCollectMenuBands() {
+      var rows = document.querySelectorAll('#z-menuItemsContainer .menu-line');
+      var list = [], sum = 0;
       for (var i = 0; i < rows.length; i++) {
         var ins = rows[i].getElementsByTagName('input');
         var nm = ins[0] ? String(ins[0].value || '').trim() : '';
@@ -685,17 +967,42 @@
       return { list: list, sum: sum };
     }
 
-    function addCook(name, amount) {
-      var box = document.getElementById('cooksContainer');
-      if (!box) return;
-      box.appendChild(createRowHtml('cook', 'Oshpaz ismi', 'Summa', '', name, amount, 0));
-      recalcForm();
+    function zAddCook(name, amount) {
+      var box = document.getElementById('z-cooksContainer');
+      var row = document.createElement('div');
+      row.className = 'cook-line';
+
+      var inp1 = document.createElement('input');
+      inp1.type = 'text';
+      inp1.placeholder = 'Oshpaz ismi';
+      inp1.value = name ? String(name) : '';
+
+      var inp2 = document.createElement('input');
+      inp2.type = 'text';
+      inp2.inputMode = 'numeric';
+      inp2.placeholder = 'Summa';
+      inp2.value = amount && amount > 0 ? fmtInt(amount) : '';
+      inp2.oninput = function() { zMoney(this); };
+
+      var del = document.createElement('button');
+      del.type = 'button';
+      del.className = 'btn-x';
+      del.textContent = 'X';
+      del.onclick = function() {
+        if (row.parentNode) row.parentNode.removeChild(row);
+        zRecalc();
+      };
+
+      row.appendChild(inp1);
+      row.appendChild(inp2);
+      row.appendChild(del);
+      box.appendChild(row);
+      zRecalc();
     }
 
-    function collectCooks() {
-      var rows = document.querySelectorAll('#cooksContainer .cook-line');
-      var list = [];
-      var sum = 0;
+    function zCollectCooks() {
+      var rows = document.querySelectorAll('#z-cooksContainer .cook-line');
+      var list = [], sum = 0;
       for (var i = 0; i < rows.length; i++) {
         var ins = rows[i].getElementsByTagName('input');
         var nm = ins[0] ? String(ins[0].value || '').trim() : '';
@@ -708,143 +1015,91 @@
       return { list: list, sum: sum };
     }
 
-    function recalcForm() {
-      var agreed = toNum(document.getElementById('agreedInput').value);
-      var deposit = toNum(document.getElementById('depositInput').value);
-      var grocery = toNum(document.getElementById('groceryInput').value);
-      var waiter = toNum(document.getElementById('waiterInput').value);
-      var dishwash = toNum(document.getElementById('dishwashInput').value);
-      var delivery = toNum(document.getElementById('deliveryInput').value);
-      var rental = toNum(document.getElementById('rentalInput').value);
+    function zRecalc() {
+      var agreed = toNum(document.getElementById('z-agreedInput').value);
+      var deposit = toNum(document.getElementById('z-depositInput').value);
+      var grocery = toNum(document.getElementById('z-groceryInput').value);
+      var waiter = toNum(document.getElementById('z-waiterInput').value);
+      var dishwash = toNum(document.getElementById('z-dishwashInput').value);
+      var delivery = toNum(document.getElementById('z-deliveryInput').value);
+      var rental = toNum(document.getElementById('z-rentalInput').value);
 
-      var menuBands = collectMenuBands();
-      var cooks = collectCooks();
+      var m = zCollectMenuBands();
+      var c = zCollectCooks();
 
-      document.getElementById('menuItemsTotalText').textContent = fmtSum(menuBands.sum);
-      document.getElementById('cooksTotalText').textContent = fmtSum(cooks.sum);
+      document.getElementById('z-menuItemsTotalText').textContent = fmtSum(m.sum);
+      document.getElementById('z-cooksTotalText').textContent = fmtSum(c.sum);
 
-      var expenseTotal = grocery + cooks.sum + waiter + dishwash + delivery + rental;
-      var netProfit = agreed - expenseTotal;
+      var exp = grocery + c.sum + waiter + dishwash + delivery + rental;
+      var profit = agreed - exp;
       var remain = agreed - deposit;
+      var base = profit > 0 ? profit : 0;
 
-      var baseShare = netProfit > 0 ? netProfit : 0;
-      var charity = baseShare * 0.05;
-      var ads = baseShare * 0.05;
-      var bank = baseShare * 0.70;
-      var partners = baseShare * 0.20;
+      document.getElementById('z-expTotalText').textContent = fmtSum(exp);
+      var pEl = document.getElementById('z-profitTotalText');
+      pEl.textContent = fmtSum(profit);
+      pEl.className = profit >= 0 ? 'num-ok' : 'num-bad';
 
-      document.getElementById('expTotalText').textContent = fmtSum(expenseTotal);
-
-      var pEl = document.getElementById('profitTotalText');
-      pEl.textContent = fmtSum(netProfit);
-      pEl.className = netProfit >= 0 ? 'num-ok' : 'num-bad';
-
-      document.getElementById('remainText').textContent = fmtSum(remain);
-      document.getElementById('shareCharityText').textContent = fmtSum(charity);
-      document.getElementById('shareAdsText').textContent = fmtSum(ads);
-      document.getElementById('shareBankText').textContent = fmtSum(bank);
-      document.getElementById('sharePartnersText').textContent = fmtSum(partners);
+      document.getElementById('z-remainText').textContent = fmtSum(remain);
+      document.getElementById('z-shareCharityText').textContent = fmtSum(base * 0.05);
+      document.getElementById('z-shareAdsText').textContent = fmtSum(base * 0.05);
+      document.getElementById('z-shareBankText').textContent = fmtSum(base * 0.70);
+      document.getElementById('z-sharePartnersText').textContent = fmtSum(base * 0.20);
 
       return {
-        agreed: agreed,
-        deposit: deposit,
-        remain: remain,
-        menuBands: menuBands.list,
-        menuBandsTotal: menuBands.sum,
-        grocery: grocery,
-        cooks: cooks.list,
-        cooksTotal: cooks.sum,
-        waiter: waiter,
-        dishwash: dishwash,
-        delivery: delivery,
-        rental: rental,
-        expenseTotal: expenseTotal,
-        netProfit: netProfit,
-        charity: charity,
-        ads: ads,
-        bank: bank,
-        partners: partners
+        agreed: agreed, deposit: deposit, remain: remain,
+        menuBands: m.list, menuBandsTotal: m.sum,
+        grocery: grocery, cooks: c.list, cooksTotal: c.sum,
+        waiter: waiter, dishwash: dishwash, delivery: delivery, rental: rental,
+        expenseTotal: exp, netProfit: profit,
+        charity: base * 0.05, ads: base * 0.05, bank: base * 0.70, partners: base * 0.20
       };
     }
 
-    function showTab(tab) {
-      var panels = document.querySelectorAll('.panel');
-      for (var i = 0; i < panels.length; i++) panels[i].className = 'panel';
-      var target = document.getElementById('panel-' + tab);
-      if (target) target.className = 'panel active';
-
-      var tabNames = ['form', 'orders', 'stats', 'archive'];
-      for (var j = 0; j < tabNames.length; j++) {
-        var b = document.getElementById('tab-' + tabNames[j]);
-        if (b) b.className = tabNames[j] === tab ? 'tab-btn active' : 'tab-btn';
-      }
-
-      if (tab === 'orders') renderOrdersList();
-      if (tab === 'archive') renderArchiveList();
-      if (tab === 'stats') renderMonthlyReport();
-      window.scrollTo(0, 0);
+    function zClearForm() {
+      document.getElementById('z-recordId').value = '';
+      document.getElementById('z-formTitle').textContent = 'Zakaz Banket — 1) Tadbir, Menu va Mijoz';
+      document.getElementById('z-clientName').value = '';
+      document.getElementById('z-clientPhone').value = '';
+      document.getElementById('z-guestsInput').value = '';
+      document.getElementById('z-agreedInput').value = '';
+      document.getElementById('z-depositInput').value = '';
+      document.getElementById('z-groceryInput').value = '';
+      document.getElementById('z-waiterInput').value = '';
+      document.getElementById('z-dishwashInput').value = '';
+      document.getElementById('z-deliveryInput').value = '';
+      document.getElementById('z-rentalInput').value = '';
+      document.getElementById('z-noteInput').value = '';
+      document.getElementById('z-menuItemsContainer').innerHTML = '';
+      document.getElementById('z-cooksContainer').innerHTML = '';
+      zAddMenuBand('', 0, 0);
+      zAddCook('', 0);
+      zRecalc();
     }
 
-    function clearForm() {
-      document.getElementById('recordId').value = '';
-      document.getElementById('formTitle').textContent = '1) Tadbir, Menu va Mijoz';
-      document.getElementById('clientName').value = '';
-      document.getElementById('clientPhone').value = '';
-      document.getElementById('guestsInput').value = '';
-      document.getElementById('agreedInput').value = '';
-      document.getElementById('depositInput').value = '';
-      document.getElementById('groceryInput').value = '';
-      document.getElementById('waiterInput').value = '';
-      document.getElementById('dishwashInput').value = '';
-      document.getElementById('deliveryInput').value = '';
-      document.getElementById('rentalInput').value = '';
-      document.getElementById('noteInput').value = '';
-      document.getElementById('menuItemsContainer').innerHTML = '';
-      document.getElementById('cooksContainer').innerHTML = '';
-      addMenuBand('', 0, 0);
-      addCook('', 0);
-      recalcForm();
-    }
-
-    function saveRecord() {
-      var c = recalcForm();
-      var idVal = document.getElementById('recordId').value;
-      var evDate = document.getElementById('eventDate').value || '2026-12-10';
-      var clName = String(document.getElementById('clientName').value || '').trim() || 'Nomsiz mijoz';
-
+    function zSaveRecord() {
+      var c = zRecalc();
+      var idVal = document.getElementById('z-recordId').value;
       var rec = {
         id: idVal || String(new Date().getTime()),
-        eventType: document.getElementById('eventType').value,
-        menuType: document.getElementById('menuType').value,
-        eventDate: evDate,
-        eventTime: document.getElementById('eventTime').value || '',
-        clientName: clName,
-        clientPhone: String(document.getElementById('clientPhone').value || '').trim(),
-        guests: toNum(document.getElementById('guestsInput').value),
-        status: document.getElementById('statusInput').value,
-        note: String(document.getElementById('noteInput').value || '').trim(),
+        eventType: document.getElementById('z-eventType').value,
+        menuType: document.getElementById('z-menuType').value,
+        eventDate: document.getElementById('z-eventDate').value || '2026-12-10',
+        eventTime: document.getElementById('z-eventTime').value || '',
+        clientName: String(document.getElementById('z-clientName').value || '').trim() || 'Nomsiz mijoz',
+        clientPhone: String(document.getElementById('z-clientPhone').value || '').trim(),
+        guests: toNum(document.getElementById('z-guestsInput').value),
+        status: document.getElementById('z-statusInput').value,
+        note: String(document.getElementById('z-noteInput').value || '').trim(),
         archived: false,
-        agreed: c.agreed,
-        deposit: c.deposit,
-        remain: c.remain,
-        menuBands: c.menuBands,
-        menuBandsTotal: c.menuBandsTotal,
-        grocery: c.grocery,
-        cooks: c.cooks,
-        cooksTotal: c.cooksTotal,
-        waiter: c.waiter,
-        dishwash: c.dishwash,
-        delivery: c.delivery,
-        rental: c.rental,
-        expenseTotal: c.expenseTotal,
-        netProfit: c.netProfit,
-        charity: c.charity,
-        ads: c.ads,
-        bank: c.bank,
-        partners: c.partners
+        agreed: c.agreed, deposit: c.deposit, remain: c.remain,
+        menuBands: c.menuBands, menuBandsTotal: c.menuBandsTotal,
+        grocery: c.grocery, cooks: c.cooks, cooksTotal: c.cooksTotal,
+        waiter: c.waiter, dishwash: c.dishwash, delivery: c.delivery, rental: c.rental,
+        expenseTotal: c.expenseTotal, netProfit: c.netProfit,
+        charity: c.charity, ads: c.ads, bank: c.bank, partners: c.partners
       };
-
-      var orders = readOrders().slice(0);
+      var orders = readDb('zakaz').slice(0);
       if (idVal) {
         for (var i = 0; i < orders.length; i++) {
           if (orders[i].id === idVal) {
@@ -855,90 +1110,61 @@
       } else {
         orders.unshift(rec);
       }
-
-      writeOrders(orders);
-      clearForm();
+      writeDb('zakaz', orders);
+      zClearForm();
       showTab('orders');
     }
 
-    function editRecord(id) {
-      var orders = readOrders();
+    function zEditRecord(id) {
+      var orders = readDb('zakaz');
       var o = null;
       for (var i = 0; i < orders.length; i++) {
         if (orders[i].id === id) { o = orders[i]; break; }
       }
       if (!o) return;
 
-      document.getElementById('recordId').value = o.id;
-      document.getElementById('formTitle').textContent = 'Tahrirlash: ' + o.clientName;
-      document.getElementById('eventType').value = o.eventType || 'Banket';
-      document.getElementById('menuType').value = o.menuType || 'Bronza';
-      document.getElementById('eventDate').value = o.eventDate || '';
-      document.getElementById('eventTime').value = o.eventTime || '12:00';
-      document.getElementById('clientName').value = o.clientName || '';
-      document.getElementById('clientPhone').value = o.clientPhone || '';
-      document.getElementById('guestsInput').value = o.guests ? fmtInt(o.guests) : '';
-      document.getElementById('statusInput').value = o.status || 'Zakaz olindi';
-      document.getElementById('agreedInput').value = o.agreed ? fmtInt(o.agreed) : '';
-      document.getElementById('depositInput').value = o.deposit ? fmtInt(o.deposit) : '';
-      document.getElementById('groceryInput').value = o.grocery ? fmtInt(o.grocery) : '';
-      document.getElementById('waiterInput').value = o.waiter ? fmtInt(o.waiter) : '';
-      document.getElementById('dishwashInput').value = o.dishwash ? fmtInt(o.dishwash) : '';
-      document.getElementById('deliveryInput').value = o.delivery ? fmtInt(o.delivery) : '';
-      document.getElementById('rentalInput').value = o.rental ? fmtInt(o.rental) : '';
-      document.getElementById('noteInput').value = o.note || '';
+      document.getElementById('z-recordId').value = o.id;
+      document.getElementById('z-formTitle').textContent = 'Tahrirlash: ' + o.clientName;
+      document.getElementById('z-eventType').value = o.eventType || 'Banket';
+      document.getElementById('z-menuType').value = o.menuType || 'Bronza';
+      document.getElementById('z-eventDate').value = o.eventDate || '';
+      document.getElementById('z-eventTime').value = o.eventTime || '12:00';
+      document.getElementById('z-clientName').value = o.clientName || '';
+      document.getElementById('z-clientPhone').value = o.clientPhone || '';
+      document.getElementById('z-guestsInput').value = o.guests ? fmtInt(o.guests) : '';
+      document.getElementById('z-statusInput').value = o.status || 'Zakaz olindi';
+      document.getElementById('z-agreedInput').value = o.agreed ? fmtInt(o.agreed) : '';
+      document.getElementById('z-depositInput').value = o.deposit ? fmtInt(o.deposit) : '';
+      document.getElementById('z-groceryInput').value = o.grocery ? fmtInt(o.grocery) : '';
+      document.getElementById('z-waiterInput').value = o.waiter ? fmtInt(o.waiter) : '';
+      document.getElementById('z-dishwashInput').value = o.dishwash ? fmtInt(o.dishwash) : '';
+      document.getElementById('z-deliveryInput').value = o.delivery ? fmtInt(o.delivery) : '';
+      document.getElementById('z-rentalInput').value = o.rental ? fmtInt(o.rental) : '';
+      document.getElementById('z-noteInput').value = o.note || '';
 
-      document.getElementById('menuItemsContainer').innerHTML = '';
+      document.getElementById('z-menuItemsContainer').innerHTML = '';
       if (o.menuBands && o.menuBands.length) {
         for (var m = 0; m < o.menuBands.length; m++) {
-          addMenuBand(o.menuBands[m].name, o.menuBands[m].qty, o.menuBands[m].amount);
+          zAddMenuBand(o.menuBands[m].name, o.menuBands[m].qty, o.menuBands[m].amount);
         }
       } else {
-        addMenuBand('', 0, 0);
+        zAddMenuBand('', 0, 0);
       }
 
-      document.getElementById('cooksContainer').innerHTML = '';
+      document.getElementById('z-cooksContainer').innerHTML = '';
       if (o.cooks && o.cooks.length) {
         for (var j = 0; j < o.cooks.length; j++) {
-          addCook(o.cooks[j].name, o.cooks[j].amount);
+          zAddCook(o.cooks[j].name, o.cooks[j].amount);
         }
       } else {
-        addCook('', 0);
+        zAddCook('', 0);
       }
 
-      recalcForm();
+      zRecalc();
       showTab('form');
     }
 
-    function toggleDrawer(id) {
-      var el = document.getElementById('drawer-' + id);
-      if (el) {
-        el.className = el.className.indexOf('open') > -1 ? 'detail-drawer' : 'detail-drawer open';
-      }
-    }
-
-    function toggleArchive(id) {
-      var list = readOrders().slice(0);
-      for (var i = 0; i < list.length; i++) {
-        if (list[i].id === id) list[i].archived = !list[i].archived;
-      }
-      writeOrders(list);
-      renderOrdersList();
-      renderArchiveList();
-    }
-
-    function removeRecord(id) {
-      var list = readOrders();
-      var next = [];
-      for (var i = 0; i < list.length; i++) {
-        if (list[i].id !== id) next.push(list[i]);
-      }
-      writeOrders(next);
-      renderOrdersList();
-      renderArchiveList();
-    }
-
-    function cardHtml(o, isArch) {
+    function zCardHtml(o, isArch) {
       var rem = (o.agreed || 0) - (o.deposit || 0);
       var menuStr = 'Kiritilmagan';
       if (o.menuBands && o.menuBands.length) {
@@ -948,7 +1174,6 @@
         }
         menuStr = mArr.join(', ');
       }
-
       var cooksStr = 'Kiritilmagan';
       if (o.cooks && o.cooks.length) {
         var arr = [];
@@ -975,83 +1200,60 @@
             '<div>Xarajat:<br/><b style="color:#c92a2a">' + fmtSum(o.expenseTotal) + '</b></div>' +
             '<div>Sof foyda:<br/><b style="color:#0f5132">' + fmtSum(o.netProfit) + '</b></div>' +
           '</div>' +
-          '<div id="drawer-' + esc(o.id) + '" class="detail-drawer">' +
+          '<div id="z-drawer-' + esc(o.id) + '" class="detail-drawer">' +
             '<b>Menu Tarkibi:</b> ' + menuStr + ' (Jami: ' + fmtSum(o.menuBandsTotal) + ')<br/>' +
-            '<b>Xarajatlar tafsiloti:</b><br/>' +
-            '• Bozorlik: <b>' + fmtSum(o.grocery) + '</b><br/>' +
-            '• Oshpazlar: <b>' + cooksStr + '</b> (Jami: ' + fmtSum(o.cooksTotal) + ')<br/>' +
-            '• Ofitsant: <b>' + fmtSum(o.waiter) + '</b> | Moyka: <b>' + fmtSum(o.dishwash) + '</b><br/>' +
-            '• Dostavka: <b>' + fmtSum(o.delivery) + '</b> | Prokat ijarasi va summa: <b>' + fmtSum(o.rental) + '</b><br/>' +
+            '<b>Xarajatlar:</b> Bozorlik <b>' + fmtSum(o.grocery) + '</b> • Oshpazlar <b>' + cooksStr + '</b> (Jami: ' + fmtSum(o.cooksTotal) + ') • Ofitsant <b>' + fmtSum(o.waiter) + '</b> • Moyka <b>' + fmtSum(o.dishwash) + '</b> • Dostavka <b>' + fmtSum(o.delivery) + '</b> • Prokat ijarasi va summa <b>' + fmtSum(o.rental) + '</b><br/>' +
             '<b>Ulushlar:</b> Ehson(5%) ' + fmtSum(o.charity) + ' • Reklama(5%) ' + fmtSum(o.ads) + ' • Bank(70%) ' + fmtSum(o.bank) + ' • MR 20% ' + fmtSum(o.partners) +
             (o.note ? '<br/><b>Tadbir Izoh:</b> ' + esc(o.note) : '') +
           '</div>' +
           '<div class="order-btns">' +
-            '<button type="button" style="background:#e2e8f0;color:#1e293b;" onclick="toggleDrawer(\'' + esc(o.id) + '\')">Tafsilot</button>' +
-            '<button type="button" style="background:#e6f4ec;color:#0f5132;" onclick="editRecord(\'' + esc(o.id) + '\')">Tahrir</button>' +
-            '<button type="button" style="background:#e0f2fe;color:#075985;" onclick="toggleArchive(\'' + esc(o.id) + '\')">' + (isArch ? 'Qaytarish' : 'Arxiv') + '</button>' +
-            '<button type="button" style="background:#fff5f5;color:#c92a2a;" onclick="removeRecord(\'' + esc(o.id) + '\')">O\'chirish</button>' +
+            '<button type="button" style="background:#e2e8f0;color:#1e293b;" onclick="toggleDrawer(\'z-drawer-' + esc(o.id) + '\')">Tafsilot</button>' +
+            '<button type="button" style="background:#e6f4ec;color:#0f5132;" onclick="zEditRecord(\'' + esc(o.id) + '\')">Tahrir</button>' +
+            '<button type="button" style="background:#e0f2fe;color:#075985;" onclick="toggleArchive(\'zakaz\',\'' + esc(o.id) + '\')">' + (isArch ? 'Qaytarish' : 'Arxiv') + '</button>' +
+            '<button type="button" style="background:#fff5f5;color:#c92a2a;" onclick="removeRecord(\'zakaz\',\'' + esc(o.id) + '\')">O\'chirish</button>' +
           '</div>' +
         '</article>'
       );
     }
 
-    function renderOrdersList() {
-      var selDate = document.getElementById('filterByDate').value;
-      var all = readOrders();
-      var items = [];
-      for (var i = 0; i < all.length; i++) {
-        if (!all[i].archived && (!selDate || all[i].eventDate === selDate)) {
-          items.push(all[i]);
-        }
-      }
-      var box = document.getElementById('ordersListBox');
-      if (!items.length) {
-        box.innerHTML = '<div class="empty-state">Hozircha faol zakaz banketlar yo\'q.</div>';
-        return;
-      }
-      var html = '';
-      for (var j = 0; j < items.length; j++) {
-        html += cardHtml(items[j], false);
-      }
-      box.innerHTML = html;
-    }
-
-    function renderArchiveList() {
-      var all = readOrders();
+    function zRenderOrders() {
+      var sel = document.getElementById('z-filterByDate').value;
+      var all = readDb('zakaz');
       var html = '';
       for (var i = 0; i < all.length; i++) {
-        if (all[i].archived) html += cardHtml(all[i], true);
+        if (!all[i].archived && (!sel || all[i].eventDate === sel)) html += zCardHtml(all[i], false);
       }
-      document.getElementById('archiveListBox').innerHTML =
-        html || '<div class="empty-state">Arxivda buyurtmalar yo\'q.</div>';
+      document.getElementById('z-ordersListBox').innerHTML = html || '<div class="empty-state">Zakaz banket buyurtmalari yo\'q.</div>';
     }
 
-    function renderMonthlyReport() {
-      var ym = document.getElementById('monthPicker').value;
-      var all = readOrders();
-      var rows = [];
+    function zRenderArchive() {
+      var all = readDb('zakaz');
+      var html = '';
       for (var i = 0; i < all.length; i++) {
-        if (!ym || String(all[i].eventDate || '').indexOf(ym) === 0) {
-          rows.push(all[i]);
+        if (all[i].archived) html += zCardHtml(all[i], true);
+      }
+      document.getElementById('z-archiveListBox').innerHTML = html || '<div class="empty-state">Arxivda zakaz banketlar yo\'q.</div>';
+    }
+
+    function zRenderStats() {
+      var ym = document.getElementById('z-monthPicker').value;
+      var all = readDb('zakaz');
+      var count = 0, guests = 0, income = 0, expense = 0, profit = 0, charity = 0, ads = 0, bank = 0, partners = 0;
+      for (var i = 0; i < all.length; i++) {
+        var o = all[i];
+        if (!ym || String(o.eventDate || '').indexOf(ym) === 0) {
+          count++;
+          guests += (o.guests || 0);
+          income += (o.agreed || 0);
+          expense += (o.expenseTotal || 0);
+          profit += (o.netProfit || 0);
+          charity += (o.charity || 0);
+          ads += (o.ads || 0);
+          bank += (o.bank || 0);
+          partners += (o.partners || 0);
         }
       }
-
-      var count = rows.length, guests = 0, income = 0, expense = 0, profit = 0;
-      var charity = 0, ads = 0, bank = 0, partners = 0;
-
-      for (var j = 0; j < rows.length; j++) {
-        var o = rows[j];
-        guests += (o.guests || 0);
-        income += (o.agreed || 0);
-        expense += (o.expenseTotal || 0);
-        profit += (o.netProfit || 0);
-        charity += (o.charity || 0);
-        ads += (o.ads || 0);
-        bank += (o.bank || 0);
-        partners += (o.partners || 0);
-      }
-
-      document.getElementById('monthlyReportBox').innerHTML =
+      document.getElementById('z-monthlyReportBox').innerHTML =
         '<div class="metric-row"><span>Zakazlar soni:</span><b>' + count + ' ta</b></div>' +
         '<div class="metric-row"><span>Jami mehmonlar:</span><b>' + fmtInt(guests) + ' ta</b></div>' +
         '<div class="metric-row"><span>Jami kelishilgan tushum:</span><b>' + fmtSum(income) + '</b></div>' +
@@ -1065,29 +1267,336 @@
         '</div>';
     }
 
-    function refreshBadges() {
-      var all = readOrders();
-      var n = 0;
-      for (var i = 0; i < all.length; i++) {
-        if (!all[i].archived) n++;
-      }
-      var el = document.getElementById('tab-orders');
-      if (el) el.innerHTML = 'Buyurtmalar (' + n + ')';
+    /* ---------------- PROKAT BANKET LOGIKASI ---------------- */
+    function pMoney(el) {
+      if (!el) return;
+      var d = onlyDigits(el.value);
+      var f = d ? fmtInt(parseInt(d, 10)) : '';
+      if (el.value !== f) el.value = f;
+      pRecalc();
     }
 
-    function downloadJsonBackup() {
-      var data = JSON.stringify(readOrders(), null, 2);
+    function pAddItem(name, qty, amount) {
+      var box = document.getElementById('p-itemsContainer');
+      var row = document.createElement('div');
+      row.className = 'inv-line';
+
+      var inp1 = document.createElement('input');
+      inp1.type = 'text';
+      inp1.placeholder = 'Anjom nomi';
+      inp1.value = name ? String(name) : '';
+
+      var inp2 = document.createElement('input');
+      inp2.type = 'text';
+      inp2.inputMode = 'numeric';
+      inp2.placeholder = 'Soni';
+      inp2.value = qty && qty > 0 ? fmtInt(qty) : '';
+      inp2.oninput = function() { pMoney(this); };
+
+      var inp3 = document.createElement('input');
+      inp3.type = 'text';
+      inp3.inputMode = 'numeric';
+      inp3.placeholder = 'Summa';
+      inp3.value = amount && amount > 0 ? fmtInt(amount) : '';
+      inp3.oninput = function() { pMoney(this); };
+
+      var del = document.createElement('button');
+      del.type = 'button';
+      del.className = 'btn-x';
+      del.textContent = 'X';
+      del.onclick = function() {
+        if (row.parentNode) row.parentNode.removeChild(row);
+        pRecalc();
+      };
+
+      row.appendChild(inp1);
+      row.appendChild(inp2);
+      row.appendChild(inp3);
+      row.appendChild(del);
+      box.appendChild(row);
+      pRecalc();
+    }
+
+    function pCollectItems() {
+      var rows = document.querySelectorAll('#p-itemsContainer .inv-line');
+      var list = [], sum = 0, qtySum = 0;
+      for (var i = 0; i < rows.length; i++) {
+        var ins = rows[i].getElementsByTagName('input');
+        var nm = ins[0] ? String(ins[0].value || '').trim() : '';
+        var q = ins[1] ? toNum(ins[1].value) : 0;
+        var am = ins[2] ? toNum(ins[2].value) : 0;
+        if (nm || q > 0 || am > 0) {
+          list.push({ name: nm || 'Anjom', qty: q, amount: am });
+          sum += am;
+          qtySum += q;
+        }
+      }
+      return { list: list, sum: sum, qtySum: qtySum };
+    }
+
+    function pRecalc() {
+      var agreed = toNum(document.getElementById('p-agreedInput').value);
+      var deposit = toNum(document.getElementById('p-depositInput').value);
+      var delivery = toNum(document.getElementById('p-deliveryInput').value);
+      var worker = toNum(document.getElementById('p-workerInput').value);
+      var clean = toNum(document.getElementById('p-cleanInput').value);
+      var other = toNum(document.getElementById('p-otherInput').value);
+
+      var items = pCollectItems();
+      document.getElementById('p-itemsTotalText').textContent = fmtSum(items.sum);
+
+      var exp = delivery + worker + clean + other;
+      var profit = agreed - exp;
+      var remain = agreed - deposit;
+      var base = profit > 0 ? profit : 0;
+
+      document.getElementById('p-expTotalText').textContent = fmtSum(exp);
+      var pEl = document.getElementById('p-profitTotalText');
+      pEl.textContent = fmtSum(profit);
+      pEl.className = profit >= 0 ? 'num-ok' : 'num-bad';
+
+      document.getElementById('p-remainText').textContent = fmtSum(remain);
+      document.getElementById('p-shareCharityText').textContent = fmtSum(base * 0.05);
+      document.getElementById('p-shareAdsText').textContent = fmtSum(base * 0.05);
+      document.getElementById('p-shareBankText').textContent = fmtSum(base * 0.70);
+      document.getElementById('p-sharePartnersText').textContent = fmtSum(base * 0.20);
+
+      return {
+        agreed: agreed, deposit: deposit, remain: remain,
+        items: items.list, itemsTotal: items.sum, itemsQty: items.qtySum,
+        delivery: delivery, worker: worker, clean: clean, other: other,
+        expenseTotal: exp, netProfit: profit,
+        charity: base * 0.05, ads: base * 0.05, bank: base * 0.70, partners: base * 0.20
+      };
+    }
+
+    function pClearForm() {
+      document.getElementById('p-recordId').value = '';
+      document.getElementById('p-formTitle').textContent = 'Prokat Banket — 1) Ijara va Mijoz';
+      document.getElementById('p-clientName').value = '';
+      document.getElementById('p-clientPhone').value = '';
+      document.getElementById('p-agreedInput').value = '';
+      document.getElementById('p-depositInput').value = '';
+      document.getElementById('p-deliveryInput').value = '';
+      document.getElementById('p-workerInput').value = '';
+      document.getElementById('p-cleanInput').value = '';
+      document.getElementById('p-otherInput').value = '';
+      document.getElementById('p-noteInput').value = '';
+      document.getElementById('p-itemsContainer').innerHTML = '';
+      pAddItem('', 0, 0);
+      pRecalc();
+    }
+
+    function pSaveRecord() {
+      var c = pRecalc();
+      var idVal = document.getElementById('p-recordId').value;
+      var rec = {
+        id: idVal || String(new Date().getTime()),
+        rentalType: document.getElementById('p-rentalType').value,
+        status: document.getElementById('p-statusInput').value,
+        eventDate: document.getElementById('p-eventDate').value || '2026-12-10',
+        returnDate: document.getElementById('p-returnDate').value || '',
+        clientName: String(document.getElementById('p-clientName').value || '').trim() || 'Nomsiz mijoz',
+        clientPhone: String(document.getElementById('p-clientPhone').value || '').trim(),
+        note: String(document.getElementById('p-noteInput').value || '').trim(),
+        archived: false,
+        agreed: c.agreed, deposit: c.deposit, remain: c.remain,
+        items: c.items, itemsTotal: c.itemsTotal, itemsQty: c.itemsQty,
+        delivery: c.delivery, worker: c.worker, clean: c.clean, other: c.other,
+        expenseTotal: c.expenseTotal, netProfit: c.netProfit,
+        charity: c.charity, ads: c.ads, bank: c.bank, partners: c.partners
+      };
+      var orders = readDb('prokat').slice(0);
+      if (idVal) {
+        for (var i = 0; i < orders.length; i++) {
+          if (orders[i].id === idVal) {
+            rec.archived = !!orders[i].archived;
+            orders[i] = rec;
+          }
+        }
+      } else {
+        orders.unshift(rec);
+      }
+      writeDb('prokat', orders);
+      pClearForm();
+      showTab('orders');
+    }
+
+    function pEditRecord(id) {
+      var orders = readDb('prokat');
+      var o = null;
+      for (var i = 0; i < orders.length; i++) {
+        if (orders[i].id === id) { o = orders[i]; break; }
+      }
+      if (!o) return;
+
+      document.getElementById('p-recordId').value = o.id;
+      document.getElementById('p-formTitle').textContent = 'Tahrirlash: ' + o.clientName;
+      document.getElementById('p-rentalType').value = o.rentalType || 'Banket anjomlari';
+      document.getElementById('p-statusInput').value = o.status || 'Ijara rasmiylashtirildi';
+      document.getElementById('p-eventDate').value = o.eventDate || '';
+      document.getElementById('p-returnDate').value = o.returnDate || '';
+      document.getElementById('p-clientName').value = o.clientName || '';
+      document.getElementById('p-clientPhone').value = o.clientPhone || '';
+      document.getElementById('p-agreedInput').value = o.agreed ? fmtInt(o.agreed) : '';
+      document.getElementById('p-depositInput').value = o.deposit ? fmtInt(o.deposit) : '';
+      document.getElementById('p-deliveryInput').value = o.delivery ? fmtInt(o.delivery) : '';
+      document.getElementById('p-workerInput').value = o.worker ? fmtInt(o.worker) : '';
+      document.getElementById('p-cleanInput').value = o.clean ? fmtInt(o.clean) : '';
+      document.getElementById('p-otherInput').value = o.other ? fmtInt(o.other) : '';
+      document.getElementById('p-noteInput').value = o.note || '';
+
+      document.getElementById('p-itemsContainer').innerHTML = '';
+      if (o.items && o.items.length) {
+        for (var m = 0; m < o.items.length; m++) {
+          pAddItem(o.items[m].name, o.items[m].qty, o.items[m].amount);
+        }
+      } else {
+        pAddItem('', 0, 0);
+      }
+
+      pRecalc();
+      showTab('form');
+    }
+
+    function pCardHtml(o, isArch) {
+      var rem = (o.agreed || 0) - (o.deposit || 0);
+      var itemStr = 'Kiritilmagan';
+      if (o.items && o.items.length) {
+        var arr = [];
+        for (var i = 0; i < o.items.length; i++) {
+          arr.push(esc(o.items[i].name) + (o.items[i].qty ? ' (' + o.items[i].qty + ' ta)' : '') + ': ' + fmtSum(o.items[i].amount));
+        }
+        itemStr = arr.join(', ');
+      }
+      var isDone = (o.status || '').indexOf('Qaytarildi') === 0;
+
+      return (
+        '<article class="order-item">' +
+          '<div class="order-head">' +
+            '<div>' +
+              '<div class="order-title">' + esc(o.clientName) + ' — ' + esc(o.rentalType) + '</div>' +
+              '<div class="order-sub">' +
+                'Sana: <b>' + esc(o.eventDate) + '</b> → Qaytarish: <b>' + esc(o.returnDate || '-') + '</b><br/>' +
+                'Tel: ' + esc(o.clientPhone || '-') + ' | Zaklad: <b>' + fmtSum(o.deposit) + '</b> | Qoldiq: <b>' + fmtSum(rem) + '</b>' +
+              '</div>' +
+            '</div>' +
+            '<span class="tag ' + (isDone ? 'done' : 'prokat-tag') + '">' + esc(o.status || 'Ijara') + '</span>' +
+          '</div>' +
+          '<div class="order-3col">' +
+            '<div>Kelishilgan:<br/><b>' + fmtSum(o.agreed) + '</b></div>' +
+            '<div>Xarajat:<br/><b style="color:#c92a2a">' + fmtSum(o.expenseTotal) + '</b></div>' +
+            '<div>Sof foyda:<br/><b style="color:#1e3a8a">' + fmtSum(o.netProfit) + '</b></div>' +
+          '</div>' +
+          '<div id="p-drawer-' + esc(o.id) + '" class="detail-drawer">' +
+            '<b>Anjomlar:</b> ' + itemStr + ' (Jami: ' + fmtSum(o.itemsTotal) + ')<br/>' +
+            '<b>Xarajatlar:</b> Dostavka <b>' + fmtSum(o.delivery) + '</b> • Yukchi <b>' + fmtSum(o.worker) + '</b> • Yuvish <b>' + fmtSum(o.clean) + '</b> • Boshqa <b>' + fmtSum(o.other) + '</b><br/>' +
+            '<b>Ulushlar:</b> Ehson(5%) ' + fmtSum(o.charity) + ' • Reklama(5%) ' + fmtSum(o.ads) + ' • Bank(70%) ' + fmtSum(o.bank) + ' • MR 20% ' + fmtSum(o.partners) +
+            (o.note ? '<br/><b>Prokat Izoh:</b> ' + esc(o.note) : '') +
+          '</div>' +
+          '<div class="order-btns">' +
+            '<button type="button" style="background:#e2e8f0;color:#1e293b;" onclick="toggleDrawer(\'p-drawer-' + esc(o.id) + '\')">Tafsilot</button>' +
+            '<button type="button" style="background:#dbeafe;color:#1e3a8a;" onclick="pEditRecord(\'' + esc(o.id) + '\')">Tahrir</button>' +
+            '<button type="button" style="background:#e0f2fe;color:#075985;" onclick="toggleArchive(\'prokat\',\'' + esc(o.id) + '\')">' + (isArch ? 'Qaytarish' : 'Arxiv') + '</button>' +
+            '<button type="button" style="background:#fff5f5;color:#c92a2a;" onclick="removeRecord(\'prokat\',\'' + esc(o.id) + '\')">O\'chirish</button>' +
+          '</div>' +
+        '</article>'
+      );
+    }
+
+    function pRenderOrders() {
+      var sel = document.getElementById('p-filterByDate').value;
+      var all = readDb('prokat');
+      var html = '';
+      for (var i = 0; i < all.length; i++) {
+        if (!all[i].archived && (!sel || all[i].eventDate === sel)) html += pCardHtml(all[i], false);
+      }
+      document.getElementById('p-ordersListBox').innerHTML = html || '<div class="empty-state">Prokat banket buyurtmalari yo\'q.</div>';
+    }
+
+    function pRenderArchive() {
+      var all = readDb('prokat');
+      var html = '';
+      for (var i = 0; i < all.length; i++) {
+        if (all[i].archived) html += pCardHtml(all[i], true);
+      }
+      document.getElementById('p-archiveListBox').innerHTML = html || '<div class="empty-state">Arxivda prokat buyurtmalari yo\'q.</div>';
+    }
+
+    function pRenderStats() {
+      var ym = document.getElementById('p-monthPicker').value;
+      var all = readDb('prokat');
+      var count = 0, qtyTotal = 0, income = 0, expense = 0, profit = 0, charity = 0, ads = 0, bank = 0, partners = 0;
+      for (var i = 0; i < all.length; i++) {
+        var o = all[i];
+        if (!ym || String(o.eventDate || '').indexOf(ym) === 0) {
+          count++;
+          qtyTotal += (o.itemsQty || 0);
+          income += (o.agreed || 0);
+          expense += (o.expenseTotal || 0);
+          profit += (o.netProfit || 0);
+          charity += (o.charity || 0);
+          ads += (o.ads || 0);
+          bank += (o.bank || 0);
+          partners += (o.partners || 0);
+        }
+      }
+      document.getElementById('p-monthlyReportBox').innerHTML =
+        '<div class="metric-row"><span>Prokatlar soni:</span><b>' + count + ' ta</b></div>' +
+        '<div class="metric-row"><span>Jami anjomlar soni:</span><b>' + fmtInt(qtyTotal) + ' ta</b></div>' +
+        '<div class="metric-row"><span>Jami kelishilgan tushum:</span><b>' + fmtSum(income) + '</b></div>' +
+        '<div class="metric-row"><span>Jami xarajatlar:</span><b class="num-exp">' + fmtSum(expense) + '</b></div>' +
+        '<div class="metric-row"><span>Jami sof foyda:</span><b class="' + (profit >= 0 ? 'num-ok' : 'num-bad') + '">' + fmtSum(profit) + '</b></div>' +
+        '<div class="shares-grid">' +
+          '<div class="share-item"><div class="share-name">Ehson (5%)</div><div class="share-val">' + fmtSum(charity) + '</div></div>' +
+          '<div class="share-item"><div class="share-name">Reklama (5%)</div><div class="share-val">' + fmtSum(ads) + '</div></div>' +
+          '<div class="share-item"><div class="share-name">Bank (70%)</div><div class="share-val">' + fmtSum(bank) + '</div></div>' +
+          '<div class="share-item"><div class="share-name">MR 20%</div><div class="share-val">' + fmtSum(partners) + '</div></div>' +
+        '</div>';
+    }
+
+    /* ---------------- UMUMIY AMALLAR ---------------- */
+    function toggleDrawer(id) {
+      var el = document.getElementById(id);
+      if (el) {
+        el.className = el.className.indexOf('open') > -1 ? 'detail-drawer' : 'detail-drawer open';
+      }
+    }
+
+    function toggleArchive(kind, id) {
+      var list = readDb(kind).slice(0);
+      for (var i = 0; i < list.length; i++) {
+        if (list[i].id === id) list[i].archived = !list[i].archived;
+      }
+      writeDb(kind, list);
+      if (kind === 'prokat') { pRenderOrders(); pRenderArchive(); }
+      else { zRenderOrders(); zRenderArchive(); }
+    }
+
+    function removeRecord(kind, id) {
+      var list = readDb(kind);
+      var next = [];
+      for (var i = 0; i < list.length; i++) {
+        if (list[i].id !== id) next.push(list[i]);
+      }
+      writeDb(kind, next);
+      if (kind === 'prokat') { pRenderOrders(); pRenderArchive(); }
+      else { zRenderOrders(); zRenderArchive(); }
+    }
+
+    function downloadBackup(kind) {
+      var data = JSON.stringify(readDb(kind), null, 2);
       var blob = new Blob([data], { type: 'application/json' });
       var url = URL.createObjectURL(blob);
       var a = document.createElement('a');
       a.href = url;
-      a.download = 'zakaz_banket_backup.json';
+      a.download = (kind === 'prokat' ? 'prokat_banket' : 'zakaz_banket') + '_backup.json';
       document.body.appendChild(a);
       a.click();
       document.body.removeChild(a);
     }
 
-    function restoreJsonBackup(ev) {
+    function restoreBackup(ev, kind) {
       var f = ev.target.files && ev.target.files[0];
       if (!f) return;
       var r = new FileReader();
@@ -1095,10 +1604,9 @@
         try {
           var p = JSON.parse(r.result);
           if (p && p.length !== undefined) {
-            writeOrders(p);
-            renderOrdersList();
-            renderArchiveList();
-            renderMonthlyReport();
+            writeDb(kind, p);
+            if (kind === 'prokat') { pRenderOrders(); pRenderArchive(); pRenderStats(); }
+            else { zRenderOrders(); zRenderArchive(); zRenderStats(); }
           }
         } catch (e) {}
       };
@@ -1106,26 +1614,12 @@
       ev.target.value = '';
     }
 
-    bindMoneyField('guestsInput');
-    bindMoneyField('agreedInput');
-    bindMoneyField('depositInput');
-    bindMoneyField('groceryInput');
-    bindMoneyField('waiterInput');
-    bindMoneyField('dishwashInput');
-    bindMoneyField('deliveryInput');
-    bindMoneyField('rentalInput');
-
-    document.getElementById('addMenuBtn').addEventListener('click', function() {
-      addMenuBand('', 0, 0);
-    });
-    document.getElementById('addCookBtn').addEventListener('click', function() {
-      addCook('', 0);
-    });
-
-    addMenuBand('', 0, 0);
-    addCook('', 0);
-    refreshBadges();
-    recalcForm();
+    zAddMenuBand('', 0, 0);
+    zAddCook('', 0);
+    pAddItem('', 0, 0);
+    zRecalc();
+    pRecalc();
+    refreshOrdersBadge();
   </script>
 </body>
 </html>
