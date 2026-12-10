@@ -140,8 +140,8 @@
       font-family: inherit;
       outline: none;
     }
-    textarea.menu-full-area {
-      min-height: 115px;
+    textarea.full-write {
+      min-height: 85px;
       background: #fff;
       line-height: 1.5;
       resize: vertical;
@@ -154,6 +154,38 @@
     body.mode-prokat select:focus,
     body.mode-prokat textarea:focus {
       border-color: var(--prokat-2);
+    }
+
+    .table-box {
+      background: var(--surface-soft);
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 10px;
+      margin-bottom: 10px;
+    }
+    .table-box-title {
+      font-size: 12px;
+      font-weight: 900;
+      color: var(--prokat);
+      margin-bottom: 8px;
+    }
+    .stol-row {
+      display: grid;
+      grid-template-columns: 1.15fr 0.9fr 1fr;
+      gap: 8px;
+      align-items: center;
+      margin-bottom: 8px;
+    }
+    .stol-row:last-child { margin-bottom: 0; }
+    .stol-label {
+      font-size: 13px;
+      font-weight: 800;
+      color: var(--ink);
+    }
+    .stol-row input {
+      background: #fff;
+      padding: 8px 9px;
+      font-size: 13px;
     }
 
     .sub-box {
@@ -180,14 +212,7 @@
       margin-bottom: 6px;
       align-items: center;
     }
-    .inv-line {
-      display: grid;
-      grid-template-columns: 1.35fr 0.7fr 0.9fr 36px;
-      gap: 6px;
-      margin-bottom: 6px;
-      align-items: center;
-    }
-    .cook-line input, .inv-line input {
+    .cook-line input {
       background: #fff;
       padding: 8px;
       font-size: 13px;
@@ -223,7 +248,6 @@
       color: var(--brand);
       margin-top: 4px;
     }
-    body.mode-prokat .sub-sum { color: var(--prokat); }
 
     .metric-row {
       display: flex;
@@ -235,6 +259,7 @@
       font-weight: 700;
       gap: 8px;
     }
+    body.mode-prokat .metric-row { border-bottom-color: #cbd5e1; }
     .metric-row:last-child { border-bottom: none; }
     .num-exp { color: var(--danger); font-weight: 900; }
     .num-ok { color: var(--brand); font-weight: 900; font-size: 16px; }
@@ -247,6 +272,12 @@
       gap: 8px;
       margin: 10px 0 4px;
     }
+    .shares-grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin: 8px 0 4px;
+    }
     .share-item {
       background: #fff;
       border: 1px solid #c8e1d2;
@@ -255,7 +286,7 @@
     }
     body.mode-prokat .share-item { border-color: #bfdbfe; }
     .share-name { font-size: 11px; font-weight: 800; color: var(--muted); }
-    .share-val { font-size: 15px; font-weight: 900; color: var(--brand); margin-top: 3px; }
+    .share-val { font-size: 14px; font-weight: 900; color: var(--brand); margin-top: 3px; }
     body.mode-prokat .share-val { color: var(--prokat); }
 
     .btn-save {
@@ -314,6 +345,7 @@
     }
     .tag.prokat-tag { background: var(--prokat-soft); color: var(--prokat); }
     .tag.done { background: var(--info-soft); color: var(--info); }
+    .tag.cancel { background: var(--danger-soft); color: var(--danger); }
     .order-sub { font-size: 12px; color: var(--muted); line-height: 1.55; margin-bottom: 8px; }
     .order-3col {
       display: grid;
@@ -354,6 +386,14 @@
       cursor: pointer;
     }
     .empty-state { text-align: center; color: var(--muted); padding: 28px 12px; font-size: 14px; font-weight: 600; }
+    .status-note {
+      font-size: 12px;
+      color: var(--brand);
+      font-weight: 800;
+      margin-top: 8px;
+      min-height: 16px;
+    }
+    body.mode-prokat .status-note { color: var(--prokat); }
   </style>
 </head>
 <body>
@@ -425,7 +465,7 @@
               <input type="text" id="z-clientName" placeholder="Mijoz ismi" />
             </div>
             <div class="field">
-              <label>Telefon nomeri</label>
+              <label>Mijoz nomeri</label>
               <input type="tel" id="z-clientPhone" placeholder="+998 90 ..." />
             </div>
           </div>
@@ -439,8 +479,8 @@
               <label>Buyurtma holati</label>
               <select id="z-statusInput">
                 <option value="Zakaz olindi">Zakaz olindi</option>
-                <option value="Jarayonda">Jarayonda</option>
-                <option value="Bajarildi">Bajarildi</option>
+                <option value="Zakaz tugatildi">Zakaz tugatildi</option>
+                <option value="Zakaz bekor qilindi">Zakaz bekor qilindi</option>
               </select>
             </div>
           </div>
@@ -451,14 +491,14 @@
               <input type="text" inputmode="numeric" id="z-agreedInput" placeholder="0" oninput="zMoney(this)" />
             </div>
             <div class="field">
-              <label>Zaklad (olingan pul)</label>
+              <label>Zaklad olingan summa</label>
               <input type="text" inputmode="numeric" id="z-depositInput" placeholder="0" oninput="zMoney(this)" />
             </div>
           </div>
 
           <div class="field">
-            <label>Menu Tarkibi (to'liq yozma)</label>
-            <textarea id="z-menuText" class="menu-full-area" rows="4" placeholder="Menu tarkibini to'liq yozing..."></textarea>
+            <label>Menu tarkibi</label>
+            <textarea id="z-menuText" class="full-write" rows="4" placeholder="Menu tarkibini to'liq yozing..."></textarea>
           </div>
         </div>
 
@@ -468,13 +508,13 @@
           </div>
 
           <div class="field">
-            <label>Bozorlik xarajati</label>
+            <label>Bozorlik xarajatlari</label>
             <input type="text" inputmode="numeric" id="z-groceryInput" placeholder="0" oninput="zMoney(this)" />
           </div>
 
           <div class="sub-box">
             <div class="sub-top">
-              <label class="sub-label">Oshpaz xizmati (ism va summa)</label>
+              <label class="sub-label">Oshpaz xizmati ismi va summasi</label>
               <button type="button" class="btn-mini" onclick="zAddCook('', 0)">+ Oshpaz</button>
             </div>
             <div id="z-cooksContainer"></div>
@@ -498,20 +538,20 @@
               <input type="text" inputmode="numeric" id="z-deliveryInput" placeholder="0" oninput="zMoney(this)" />
             </div>
             <div class="field">
-              <label>Prokat ijarasi va summa</label>
+              <label>Prokat ijarasi va summasi</label>
               <input type="text" inputmode="numeric" id="z-rentalInput" placeholder="0" oninput="zMoney(this)" />
             </div>
           </div>
 
           <div class="field">
-            <label>Tadbir Izoh</label>
+            <label>Tadbir izoh</label>
             <textarea id="z-noteInput" rows="2" placeholder="Tadbir izoh..."></textarea>
           </div>
         </div>
 
         <div class="card summary-card">
           <div class="card-head">
-            <h2 class="card-title">Zakaz Banket — 3) Hisob-Kitob va Ulushlar</h2>
+            <h2 class="card-title">Zakaz Banket — Foyda Ulushlari</h2>
           </div>
 
           <div class="metric-row">
@@ -523,7 +563,7 @@
             <span class="num-ok" id="z-profitTotalText">0 so'm</span>
           </div>
           <div class="metric-row">
-            <span>Qoldiq to'lov (mijozdan):</span>
+            <span>Qoldiq to'lov:</span>
             <span id="z-remainText">0 so'm</span>
           </div>
 
@@ -571,11 +611,13 @@
         </div>
         <div class="card">
           <div class="card-head">
-            <h2 class="card-title">Zakaz Banket Zaxira (.json)</h2>
+            <h2 class="card-title">Ma'lumotlarni saqlash va qayta tiklash</h2>
           </div>
+          <button type="button" class="btn-ghost" onclick="restoreLastSnapshot('zakaz')">Oxirgi avtomatik nusxadan qayta tiklash</button>
           <button type="button" class="btn-ghost" onclick="downloadBackup('zakaz')">Zakaz Banket zaxira yuklab olish (.json)</button>
-          <button type="button" class="btn-ghost" onclick="document.getElementById('z-restoreInput').click()">Zaxira fayldan tiklash (.json)</button>
+          <button type="button" class="btn-ghost" onclick="document.getElementById('z-restoreInput').click()">Zaxira fayldan qayta tiklash (.json)</button>
           <input type="file" id="z-restoreInput" accept=".json" style="display:none;" onchange="restoreBackup(event, 'zakaz')" />
+          <div id="z-restoreMsg" class="status-note"></div>
         </div>
       </section>
 
@@ -589,116 +631,124 @@
       <section id="p-panel-form" class="panel active">
         <div class="card">
           <div class="card-head">
-            <h2 class="card-title" id="p-formTitle">Prokat Banket — 1) Ijara va Mijoz</h2>
+            <h2 class="card-title" id="p-formTitle">Prokat Banket — Malumotlar</h2>
             <button type="button" class="btn-mini prokat-add" style="background:#64748b;" onclick="pClearForm()">Tozalash</button>
           </div>
 
           <input type="hidden" id="p-recordId" value="" />
 
-          <div class="row-2">
-            <div class="field">
-              <label>Ijara turi</label>
-              <select id="p-rentalType">
-                <option value="Banket anjomlari">Banket anjomlari</option>
-                <option value="Stol va stullar">Stol va stullar</option>
-                <option value="Idish-tovoq">Idish-tovoq</option>
-                <option value="To'liq komplekt">To'liq komplekt</option>
-                <option value="Maxsus kelishuv">Maxsus kelishuv</option>
-              </select>
-            </div>
-            <div class="field">
-              <label>Ijara muddati / holati</label>
-              <select id="p-statusInput">
-                <option value="Ijara rasmiylashtirildi">Ijara rasmiylashtirildi</option>
-                <option value="Mijozda (ijarada)">Mijozda (ijarada)</option>
-                <option value="Qaytarildi / Yakunlandi">Qaytarildi / Yakunlandi</option>
-              </select>
-            </div>
+          <div class="field">
+            <label>1) Prokat turi</label>
+            <select id="p-prokatType">
+              <option value="Osh">Osh</option>
+              <option value="Navkar">Navkar</option>
+              <option value="Banket">Banket</option>
+              <option value="Furshet">Furshet</option>
+              <option value="Boshqa tadbir">Boshqa tadbir</option>
+            </select>
           </div>
 
           <div class="row-2">
             <div class="field">
-              <label>Berilgan sana</label>
+              <label>2) Sana (berilgan)</label>
               <input type="date" id="p-eventDate" value="2026-12-10" />
             </div>
+            <div class="field">
+              <label>2) Vaqti (berilgan)</label>
+              <input type="time" id="p-eventTime" value="12:00" />
+            </div>
+          </div>
+
+          <div class="row-2">
             <div class="field">
               <label>Qaytarish sanasi</label>
               <input type="date" id="p-returnDate" value="2026-12-11" />
             </div>
+            <div class="field">
+              <label>Qaytarish vaqti</label>
+              <input type="time" id="p-returnTime" value="12:00" />
+            </div>
           </div>
 
           <div class="row-2">
             <div class="field">
-              <label>Mijoz / Prokatchi ismi</label>
+              <label>3) Ismi</label>
               <input type="text" id="p-clientName" placeholder="Mijoz ismi" />
             </div>
             <div class="field">
-              <label>Telefon nomeri</label>
+              <label>3) Telefon raqami</label>
               <input type="tel" id="p-clientPhone" placeholder="+998 90 ..." />
             </div>
           </div>
 
-          <div class="row-2">
-            <div class="field">
-              <label>Kelishilgan ijara summasi</label>
-              <input type="text" inputmode="numeric" id="p-agreedInput" placeholder="0" oninput="pMoney(this)" />
-            </div>
-            <div class="field">
-              <label>Zaklad / Avans</label>
-              <input type="text" inputmode="numeric" id="p-depositInput" placeholder="0" oninput="pMoney(this)" />
-            </div>
+          <div class="field">
+            <label>4) Stul soni va turi va narxi (Yozma)</label>
+            <textarea id="p-chairText" class="full-write" rows="3" placeholder="Masalan: 100 ta oq stul - har biri 15 000 so'm..."></textarea>
           </div>
 
-          <div class="sub-box">
-            <div class="sub-top">
-              <label class="sub-label">Prokat Anjomlari (nomi, soni, summasi)</label>
-              <button type="button" class="btn-mini prokat-add" onclick="pAddItem('', 0, 0)">+ Anjom</button>
-            </div>
-            <div id="p-itemsContainer"></div>
-            <div class="sub-sum">Anjomlar jami: <span id="p-itemsTotalText">0 so'm</span></div>
-          </div>
-        </div>
-
-        <div class="card">
-          <div class="card-head">
-            <h2 class="card-title">Prokat Banket — 2) Xarajatlar va Izoh</h2>
+          <div class="field">
+            <label>5) Pasuda turi va soni va narxi (Yozma)</label>
+            <textarea id="p-dishText" class="full-write" rows="3" placeholder="Masalan: 120 ta tarelkalar, bokallar, vilkalar..."></textarea>
           </div>
 
-          <div class="row-2">
-            <div class="field">
-              <label>Dostavka / Yuk mashina</label>
-              <input type="text" inputmode="numeric" id="p-deliveryInput" placeholder="0" oninput="pMoney(this)" />
+          <div class="table-box">
+            <div class="table-box-title">6) Stol turi va soni va narxi</div>
+            <div class="stol-row">
+              <div class="stol-label">Oddiy - O</div>
+              <input type="text" inputmode="numeric" id="p-stolOddiyCount" placeholder="Soni" oninput="pMoney(this)" />
+              <input type="text" inputmode="numeric" id="p-stolOddiyPrice" placeholder="Narxi" oninput="pMoney(this)" />
             </div>
-            <div class="field">
-              <label>Yukchi / Ishchi xizmati</label>
-              <input type="text" inputmode="numeric" id="p-workerInput" placeholder="0" oninput="pMoney(this)" />
+            <div class="stol-row">
+              <div class="stol-label">Oddiy - []</div>
+              <input type="text" inputmode="numeric" id="p-stolOddiyRectCount" placeholder="Soni" oninput="pMoney(this)" />
+              <input type="text" inputmode="numeric" id="p-stolOddiyRectPrice" placeholder="Narxi" oninput="pMoney(this)" />
             </div>
-          </div>
-
-          <div class="row-2">
-            <div class="field">
-              <label>Yuvish / Tozalash xarajati</label>
-              <input type="text" inputmode="numeric" id="p-cleanInput" placeholder="0" oninput="pMoney(this)" />
+            <div class="stol-row">
+              <div class="stol-label">Oyna - O</div>
+              <input type="text" inputmode="numeric" id="p-stolOynaCount" placeholder="Soni" oninput="pMoney(this)" />
+              <input type="text" inputmode="numeric" id="p-stolOynaPrice" placeholder="Narxi" oninput="pMoney(this)" />
             </div>
-            <div class="field">
-              <label>Boshqa prokat xarajati</label>
-              <input type="text" inputmode="numeric" id="p-otherInput" placeholder="0" oninput="pMoney(this)" />
+            <div class="stol-row">
+              <div class="stol-label">Oyna - []</div>
+              <input type="text" inputmode="numeric" id="p-stolOynaRectCount" placeholder="Soni" oninput="pMoney(this)" />
+              <input type="text" inputmode="numeric" id="p-stolOynaRectPrice" placeholder="Narxi" oninput="pMoney(this)" />
             </div>
           </div>
 
           <div class="field">
-            <label>Prokat Izoh</label>
+            <label>7) Dostavka</label>
+            <input type="text" inputmode="numeric" id="p-deliveryInput" placeholder="0" oninput="pMoney(this)" />
+          </div>
+
+          <div class="field">
+            <label>8) Menu (Yozma)</label>
+            <textarea id="p-menuText" class="full-write" rows="3" placeholder="Menu yozma..."></textarea>
+          </div>
+
+          <div class="row-2">
+            <div class="field">
+              <label>9) Kelishilgan summa</label>
+              <input type="text" inputmode="numeric" id="p-agreedInput" placeholder="0" oninput="pMoney(this)" />
+            </div>
+            <div class="field">
+              <label>Zaklad olingan summa</label>
+              <input type="text" inputmode="numeric" id="p-depositInput" placeholder="0" oninput="pMoney(this)" />
+            </div>
+          </div>
+
+          <div class="field">
+            <label>10) Prokat izoh</label>
             <textarea id="p-noteInput" rows="2" placeholder="Prokat izoh..."></textarea>
           </div>
         </div>
 
         <div class="card summary-card">
           <div class="card-head">
-            <h2 class="card-title">Prokat Banket — 3) Hisob-Kitob va Ulushlar</h2>
+            <h2 class="card-title">Prokat Xisob-Kitob Ulushlari</h2>
           </div>
 
           <div class="metric-row">
-            <span>Jami prokat xarajatlari:</span>
+            <span>Dostavka xarajati:</span>
             <span class="num-exp" id="p-expTotalText">0 so'm</span>
           </div>
           <div class="metric-row">
@@ -706,26 +756,32 @@
             <span class="num-ok" id="p-profitTotalText">0 so'm</span>
           </div>
           <div class="metric-row">
-            <span>Qoldiq to'lov (mijozdan):</span>
+            <span>Qoldiq to'lov:</span>
             <span id="p-remainText">0 so'm</span>
           </div>
 
-          <div class="shares-grid">
-            <div class="share-item">
-              <div class="share-name">Ehson (5%)</div>
-              <div class="share-val" id="p-shareCharityText">0 so'm</div>
-            </div>
+          <div class="shares-grid-3">
             <div class="share-item">
               <div class="share-name">Reklama (5%)</div>
               <div class="share-val" id="p-shareAdsText">0 so'm</div>
             </div>
             <div class="share-item">
-              <div class="share-name">Bank (70%)</div>
-              <div class="share-val" id="p-shareBankText">0 so'm</div>
+              <div class="share-name">Shukur (18%)</div>
+              <div class="share-val" id="p-shareShukurText">0 so'm</div>
             </div>
             <div class="share-item">
-              <div class="share-name">MR 20%</div>
-              <div class="share-val" id="p-sharePartnersText">0 so'm</div>
+              <div class="share-name">Akbar (15%)</div>
+              <div class="share-val" id="p-shareAkbarText">0 so'm</div>
+            </div>
+          </div>
+          <div class="shares-grid">
+            <div class="share-item">
+              <div class="share-name">Exson (2%)</div>
+              <div class="share-val" id="p-shareExsonText">0 so'm</div>
+            </div>
+            <div class="share-item">
+              <div class="share-name">Bank (60%)</div>
+              <div class="share-val" id="p-shareBankText">0 so'm</div>
             </div>
           </div>
 
@@ -754,11 +810,13 @@
         </div>
         <div class="card">
           <div class="card-head">
-            <h2 class="card-title">Prokat Banket Zaxira (.json)</h2>
+            <h2 class="card-title">Ma'lumotlarni saqlash va qayta tiklash</h2>
           </div>
+          <button type="button" class="btn-ghost" onclick="restoreLastSnapshot('prokat')">Oxirgi avtomatik nusxadan qayta tiklash</button>
           <button type="button" class="btn-ghost" onclick="downloadBackup('prokat')">Prokat Banket zaxira yuklab olish (.json)</button>
-          <button type="button" class="btn-ghost" onclick="document.getElementById('p-restoreInput').click()">Zaxira fayldan tiklash (.json)</button>
+          <button type="button" class="btn-ghost" onclick="document.getElementById('p-restoreInput').click()">Zaxira fayldan qayta tiklash (.json)</button>
           <input type="file" id="p-restoreInput" accept=".json" style="display:none;" onchange="restoreBackup(event, 'prokat')" />
+          <div id="p-restoreMsg" class="status-note"></div>
         </div>
       </section>
 
@@ -769,10 +827,14 @@
   </main>
 
   <script>
-    var Z_DB_KEY = 'zakaz_banket_page_v1';
-    var P_DB_KEY = 'prokat_banket_page_v1';
+    var Z_DB_KEY = 'zakaz_banket_fixed_v1';
+    var P_DB_KEY = 'prokat_banket_fixed_v1';
+    var Z_SNAP_KEY = 'zakaz_banket_snap_v1';
+    var P_SNAP_KEY = 'prokat_banket_snap_v1';
     var zMem = [];
     var pMem = [];
+    var zSnap = [];
+    var pSnap = [];
     var activePage = 'zakaz';
     var activeTab = 'form';
     var DIGITS = '0123456789';
@@ -836,15 +898,55 @@
       return fallback || [];
     }
 
-    function writeDb(kind, list) {
+    function writeDb(kind, list, keepOldSnap) {
+      var safeList = list || [];
+      var prevList = readDb(kind);
+      var snapKey = kind === 'prokat' ? P_SNAP_KEY : Z_SNAP_KEY;
+
+      if (!keepOldSnap && prevList && prevList.length > 0) {
+        if (kind === 'prokat') pSnap = prevList.slice(0);
+        else zSnap = prevList.slice(0);
+        try {
+          if (window.localStorage) {
+            window.localStorage.setItem(snapKey, JSON.stringify(prevList));
+          }
+        } catch (e) {}
+      }
+
       var key = kind === 'prokat' ? P_DB_KEY : Z_DB_KEY;
-      if (kind === 'prokat') pMem = list || []; else zMem = list || [];
+      if (kind === 'prokat') pMem = safeList; else zMem = safeList;
       try {
         if (window.localStorage) {
-          window.localStorage.setItem(key, JSON.stringify(list || []));
+          window.localStorage.setItem(key, JSON.stringify(safeList));
         }
       } catch (e) {}
       refreshOrdersBadge();
+    }
+
+    function restoreLastSnapshot(kind) {
+      var snapKey = kind === 'prokat' ? P_SNAP_KEY : Z_SNAP_KEY;
+      var msgEl = document.getElementById((kind === 'prokat' ? 'p-' : 'z-') + 'restoreMsg');
+      var restored = null;
+      try {
+        if (window.localStorage) {
+          var raw = window.localStorage.getItem(snapKey);
+          if (raw) {
+            var p = JSON.parse(raw);
+            if (p && p.length !== undefined) restored = p;
+          }
+        }
+      } catch (e) {}
+      if (!restored) {
+        restored = kind === 'prokat' ? pSnap : zSnap;
+      }
+      if (!restored || !restored.length) {
+        if (msgEl) msgEl.textContent = 'Tiklash uchun zaxira nusxa topilmadi.';
+        return;
+      }
+      writeDb(kind, restored, true);
+      if (kind === 'prokat') { pRenderOrders(); pRenderArchive(); pRenderStats(); }
+      else { zRenderOrders(); zRenderArchive(); zRenderStats(); }
+      if (msgEl) msgEl.textContent = 'Ma\'lumotlar qayta tiklandi (' + restored.length + ' ta yozuv).';
     }
 
     function refreshOrdersBadge() {
@@ -994,6 +1096,7 @@
     function zClearForm() {
       document.getElementById('z-recordId').value = '';
       document.getElementById('z-formTitle').textContent = 'Zakaz Banket — 1) Tadbir, Menu va Mijoz';
+      document.getElementById('z-statusInput').value = 'Zakaz olindi';
       document.getElementById('z-clientName').value = '';
       document.getElementById('z-clientPhone').value = '';
       document.getElementById('z-guestsInput').value = '';
@@ -1044,7 +1147,7 @@
       } else {
         orders.unshift(rec);
       }
-      writeDb('zakaz', orders);
+      writeDb('zakaz', orders, false);
       zClearForm();
       showTab('orders');
     }
@@ -1058,485 +1161,3 @@
       if (!o) return;
 
       document.getElementById('z-recordId').value = o.id;
-      document.getElementById('z-formTitle').textContent = 'Tahrirlash: ' + o.clientName;
-      document.getElementById('z-eventType').value = o.eventType || 'Banket';
-      document.getElementById('z-menuType').value = o.menuType || 'Bronza';
-      document.getElementById('z-eventDate').value = o.eventDate || '';
-      document.getElementById('z-eventTime').value = o.eventTime || '12:00';
-      document.getElementById('z-clientName').value = o.clientName || '';
-      document.getElementById('z-clientPhone').value = o.clientPhone || '';
-      document.getElementById('z-guestsInput').value = o.guests ? fmtInt(o.guests) : '';
-      document.getElementById('z-statusInput').value = o.status || 'Zakaz olindi';
-      document.getElementById('z-agreedInput').value = o.agreed ? fmtInt(o.agreed) : '';
-      document.getElementById('z-depositInput').value = o.deposit ? fmtInt(o.deposit) : '';
-      document.getElementById('z-menuText').value = o.menuText || '';
-      document.getElementById('z-groceryInput').value = o.grocery ? fmtInt(o.grocery) : '';
-      document.getElementById('z-waiterInput').value = o.waiter ? fmtInt(o.waiter) : '';
-      document.getElementById('z-dishwashInput').value = o.dishwash ? fmtInt(o.dishwash) : '';
-      document.getElementById('z-deliveryInput').value = o.delivery ? fmtInt(o.delivery) : '';
-      document.getElementById('z-rentalInput').value = o.rental ? fmtInt(o.rental) : '';
-      document.getElementById('z-noteInput').value = o.note || '';
-
-      document.getElementById('z-cooksContainer').innerHTML = '';
-      if (o.cooks && o.cooks.length) {
-        for (var j = 0; j < o.cooks.length; j++) {
-          zAddCook(o.cooks[j].name, o.cooks[j].amount);
-        }
-      } else {
-        zAddCook('', 0);
-      }
-
-      zRecalc();
-      showTab('form');
-    }
-
-    function zCardHtml(o, isArch) {
-      var rem = (o.agreed || 0) - (o.deposit || 0);
-      var cooksStr = 'Kiritilmagan';
-      if (o.cooks && o.cooks.length) {
-        var arr = [];
-        for (var i = 0; i < o.cooks.length; i++) {
-          arr.push(esc(o.cooks[i].name) + ': ' + fmtSum(o.cooks[i].amount));
-        }
-        cooksStr = arr.join(', ');
-      }
-
-      return (
-        '<article class="order-item">' +
-          '<div class="order-head">' +
-            '<div>' +
-              '<div class="order-title">' + esc(o.clientName) + ' — ' + esc(o.eventType) + ' (' + esc(o.menuType) + ')</div>' +
-              '<div class="order-sub">' +
-                'Sana: <b>' + esc(o.eventDate) + '</b> (' + esc(o.eventTime || '-') + ') | Mehmon: <b>' + fmtInt(o.guests) + ' ta</b><br/>' +
-                'Tel: ' + esc(o.clientPhone || '-') + ' | Zaklad: <b>' + fmtSum(o.deposit) + '</b> | Qoldiq: <b>' + fmtSum(rem) + '</b>' +
-              '</div>' +
-            '</div>' +
-            '<span class="tag' + (o.status === 'Bajarildi' ? ' done' : '') + '">' + esc(o.status || 'Zakaz olindi') + '</span>' +
-          '</div>' +
-          '<div class="order-3col">' +
-            '<div>Kelishilgan:<br/><b>' + fmtSum(o.agreed) + '</b></div>' +
-            '<div>Xarajat:<br/><b style="color:#c92a2a">' + fmtSum(o.expenseTotal) + '</b></div>' +
-            '<div>Sof foyda:<br/><b style="color:#0f5132">' + fmtSum(o.netProfit) + '</b></div>' +
-          '</div>' +
-          '<div id="z-drawer-' + esc(o.id) + '" class="detail-drawer">' +
-            '<b>Menu Tarkibi:</b>\n' + esc(o.menuText || 'Kiritilmagan') + '\n\n' +
-            '<b>Xarajatlar:</b> Bozorlik <b>' + fmtSum(o.grocery) + '</b> • Oshpazlar <b>' + cooksStr + '</b> (Jami: ' + fmtSum(o.cooksTotal) + ') • Ofitsant <b>' + fmtSum(o.waiter) + '</b> • Moyka <b>' + fmtSum(o.dishwash) + '</b> • Dostavka <b>' + fmtSum(o.delivery) + '</b> • Prokat ijarasi va summa <b>' + fmtSum(o.rental) + '</b>\n' +
-            '<b>Ulushlar:</b> Ehson(5%) ' + fmtSum(o.charity) + ' • Reklama(5%) ' + fmtSum(o.ads) + ' • Bank(70%) ' + fmtSum(o.bank) + ' • MR 20% ' + fmtSum(o.partners) +
-            (o.note ? '\n<b>Tadbir Izoh:</b> ' + esc(o.note) : '') +
-          '</div>' +
-          '<div class="order-btns">' +
-            '<button type="button" style="background:#e2e8f0;color:#1e293b;" onclick="toggleDrawer(\'z-drawer-' + esc(o.id) + '\')">Tafsilot</button>' +
-            '<button type="button" style="background:#e6f4ec;color:#0f5132;" onclick="zEditRecord(\'' + esc(o.id) + '\')">Tahrir</button>' +
-            '<button type="button" style="background:#e0f2fe;color:#075985;" onclick="toggleArchive(\'zakaz\',\'' + esc(o.id) + '\')">' + (isArch ? 'Qaytarish' : 'Arxiv') + '</button>' +
-            '<button type="button" style="background:#fff5f5;color:#c92a2a;" onclick="removeRecord(\'zakaz\',\'' + esc(o.id) + '\')">O\'chirish</button>' +
-          '</div>' +
-        '</article>'
-      );
-    }
-
-    function zRenderOrders() {
-      var sel = document.getElementById('z-filterByDate').value;
-      var all = readDb('zakaz');
-      var html = '';
-      for (var i = 0; i < all.length; i++) {
-        if (!all[i].archived && (!sel || all[i].eventDate === sel)) html += zCardHtml(all[i], false);
-      }
-      document.getElementById('z-ordersListBox').innerHTML = html || '<div class="empty-state">Zakaz banket buyurtmalari yo\'q.</div>';
-    }
-
-    function zRenderArchive() {
-      var all = readDb('zakaz');
-      var html = '';
-      for (var i = 0; i < all.length; i++) {
-        if (all[i].archived) html += zCardHtml(all[i], true);
-      }
-      document.getElementById('z-archiveListBox').innerHTML = html || '<div class="empty-state">Arxivda zakaz banketlar yo\'q.</div>';
-    }
-
-    function zRenderStats() {
-      var ym = document.getElementById('z-monthPicker').value;
-      var all = readDb('zakaz');
-      var count = 0, guests = 0, income = 0, expense = 0, profit = 0, charity = 0, ads = 0, bank = 0, partners = 0;
-      for (var i = 0; i < all.length; i++) {
-        var o = all[i];
-        if (!ym || String(o.eventDate || '').indexOf(ym) === 0) {
-          count++;
-          guests += (o.guests || 0);
-          income += (o.agreed || 0);
-          expense += (o.expenseTotal || 0);
-          profit += (o.netProfit || 0);
-          charity += (o.charity || 0);
-          ads += (o.ads || 0);
-          bank += (o.bank || 0);
-          partners += (o.partners || 0);
-        }
-      }
-      document.getElementById('z-monthlyReportBox').innerHTML =
-        '<div class="metric-row"><span>Zakazlar soni:</span><b>' + count + ' ta</b></div>' +
-        '<div class="metric-row"><span>Jami mehmonlar:</span><b>' + fmtInt(guests) + ' ta</b></div>' +
-        '<div class="metric-row"><span>Jami kelishilgan tushum:</span><b>' + fmtSum(income) + '</b></div>' +
-        '<div class="metric-row"><span>Jami xarajatlar:</span><b class="num-exp">' + fmtSum(expense) + '</b></div>' +
-        '<div class="metric-row"><span>Jami sof foyda:</span><b class="' + (profit >= 0 ? 'num-ok' : 'num-bad') + '">' + fmtSum(profit) + '</b></div>' +
-        '<div class="shares-grid">' +
-          '<div class="share-item"><div class="share-name">Ehson (5%)</div><div class="share-val">' + fmtSum(charity) + '</div></div>' +
-          '<div class="share-item"><div class="share-name">Reklama (5%)</div><div class="share-val">' + fmtSum(ads) + '</div></div>' +
-          '<div class="share-item"><div class="share-name">Bank (70%)</div><div class="share-val">' + fmtSum(bank) + '</div></div>' +
-          '<div class="share-item"><div class="share-name">MR 20%</div><div class="share-val">' + fmtSum(partners) + '</div></div>' +
-        '</div>';
-    }
-
-    /* ---------------- PROKAT BANKET LOGIKASI ---------------- */
-    function pMoney(el) {
-      if (!el) return;
-      var d = onlyDigits(el.value);
-      var f = d ? fmtInt(parseInt(d, 10)) : '';
-      if (el.value !== f) el.value = f;
-      pRecalc();
-    }
-
-    function pAddItem(name, qty, amount) {
-      var box = document.getElementById('p-itemsContainer');
-      var row = document.createElement('div');
-      row.className = 'inv-line';
-
-      var inp1 = document.createElement('input');
-      inp1.type = 'text';
-      inp1.placeholder = 'Anjom nomi';
-      inp1.value = name ? String(name) : '';
-
-      var inp2 = document.createElement('input');
-      inp2.type = 'text';
-      inp2.inputMode = 'numeric';
-      inp2.placeholder = 'Soni';
-      inp2.value = qty && qty > 0 ? fmtInt(qty) : '';
-      inp2.oninput = function() { pMoney(this); };
-
-      var inp3 = document.createElement('input');
-      inp3.type = 'text';
-      inp3.inputMode = 'numeric';
-      inp3.placeholder = 'Summa';
-      inp3.value = amount && amount > 0 ? fmtInt(amount) : '';
-      inp3.oninput = function() { pMoney(this); };
-
-      var del = document.createElement('button');
-      del.type = 'button';
-      del.className = 'btn-x';
-      del.textContent = 'X';
-      del.onclick = function() {
-        if (row.parentNode) row.parentNode.removeChild(row);
-        pRecalc();
-      };
-
-      row.appendChild(inp1);
-      row.appendChild(inp2);
-      row.appendChild(inp3);
-      row.appendChild(del);
-      box.appendChild(row);
-      pRecalc();
-    }
-
-    function pCollectItems() {
-      var rows = document.querySelectorAll('#p-itemsContainer .inv-line');
-      var list = [], sum = 0, qtySum = 0;
-      for (var i = 0; i < rows.length; i++) {
-        var ins = rows[i].getElementsByTagName('input');
-        var nm = ins[0] ? String(ins[0].value || '').trim() : '';
-        var q = ins[1] ? toNum(ins[1].value) : 0;
-        var am = ins[2] ? toNum(ins[2].value) : 0;
-        if (nm || q > 0 || am > 0) {
-          list.push({ name: nm || 'Anjom', qty: q, amount: am });
-          sum += am;
-          qtySum += q;
-        }
-      }
-      return { list: list, sum: sum, qtySum: qtySum };
-    }
-
-    function pRecalc() {
-      var agreed = toNum(document.getElementById('p-agreedInput').value);
-      var deposit = toNum(document.getElementById('p-depositInput').value);
-      var delivery = toNum(document.getElementById('p-deliveryInput').value);
-      var worker = toNum(document.getElementById('p-workerInput').value);
-      var clean = toNum(document.getElementById('p-cleanInput').value);
-      var other = toNum(document.getElementById('p-otherInput').value);
-
-      var items = pCollectItems();
-      document.getElementById('p-itemsTotalText').textContent = fmtSum(items.sum);
-
-      var exp = delivery + worker + clean + other;
-      var profit = agreed - exp;
-      var remain = agreed - deposit;
-      var base = profit > 0 ? profit : 0;
-
-      document.getElementById('p-expTotalText').textContent = fmtSum(exp);
-      var pEl = document.getElementById('p-profitTotalText');
-      pEl.textContent = fmtSum(profit);
-      pEl.className = profit >= 0 ? 'num-ok' : 'num-bad';
-
-      document.getElementById('p-remainText').textContent = fmtSum(remain);
-      document.getElementById('p-shareCharityText').textContent = fmtSum(base * 0.05);
-      document.getElementById('p-shareAdsText').textContent = fmtSum(base * 0.05);
-      document.getElementById('p-shareBankText').textContent = fmtSum(base * 0.70);
-      document.getElementById('p-sharePartnersText').textContent = fmtSum(base * 0.20);
-
-      return {
-        agreed: agreed, deposit: deposit, remain: remain,
-        items: items.list, itemsTotal: items.sum, itemsQty: items.qtySum,
-        delivery: delivery, worker: worker, clean: clean, other: other,
-        expenseTotal: exp, netProfit: profit,
-        charity: base * 0.05, ads: base * 0.05, bank: base * 0.70, partners: base * 0.20
-      };
-    }
-
-    function pClearForm() {
-      document.getElementById('p-recordId').value = '';
-      document.getElementById('p-formTitle').textContent = 'Prokat Banket — 1) Ijara va Mijoz';
-      document.getElementById('p-clientName').value = '';
-      document.getElementById('p-clientPhone').value = '';
-      document.getElementById('p-agreedInput').value = '';
-      document.getElementById('p-depositInput').value = '';
-      document.getElementById('p-deliveryInput').value = '';
-      document.getElementById('p-workerInput').value = '';
-      document.getElementById('p-cleanInput').value = '';
-      document.getElementById('p-otherInput').value = '';
-      document.getElementById('p-noteInput').value = '';
-      document.getElementById('p-itemsContainer').innerHTML = '';
-      pAddItem('', 0, 0);
-      pRecalc();
-    }
-
-    function pSaveRecord() {
-      var c = pRecalc();
-      var idVal = document.getElementById('p-recordId').value;
-      var rec = {
-        id: idVal || String(new Date().getTime()),
-        rentalType: document.getElementById('p-rentalType').value,
-        status: document.getElementById('p-statusInput').value,
-        eventDate: document.getElementById('p-eventDate').value || '2026-12-10',
-        returnDate: document.getElementById('p-returnDate').value || '',
-        clientName: String(document.getElementById('p-clientName').value || '').trim() || 'Nomsiz mijoz',
-        clientPhone: String(document.getElementById('p-clientPhone').value || '').trim(),
-        note: String(document.getElementById('p-noteInput').value || '').trim(),
-        archived: false,
-        agreed: c.agreed, deposit: c.deposit, remain: c.remain,
-        items: c.items, itemsTotal: c.itemsTotal, itemsQty: c.itemsQty,
-        delivery: c.delivery, worker: c.worker, clean: c.clean, other: c.other,
-        expenseTotal: c.expenseTotal, netProfit: c.netProfit,
-        charity: c.charity, ads: c.ads, bank: c.bank, partners: c.partners
-      };
-      var orders = readDb('prokat').slice(0);
-      if (idVal) {
-        for (var i = 0; i < orders.length; i++) {
-          if (orders[i].id === idVal) {
-            rec.archived = !!orders[i].archived;
-            orders[i] = rec;
-          }
-        }
-      } else {
-        orders.unshift(rec);
-      }
-      writeDb('prokat', orders);
-      pClearForm();
-      showTab('orders');
-    }
-
-    function pEditRecord(id) {
-      var orders = readDb('prokat');
-      var o = null;
-      for (var i = 0; i < orders.length; i++) {
-        if (orders[i].id === id) { o = orders[i]; break; }
-      }
-      if (!o) return;
-
-      document.getElementById('p-recordId').value = o.id;
-      document.getElementById('p-formTitle').textContent = 'Tahrirlash: ' + o.clientName;
-      document.getElementById('p-rentalType').value = o.rentalType || 'Banket anjomlari';
-      document.getElementById('p-statusInput').value = o.status || 'Ijara rasmiylashtirildi';
-      document.getElementById('p-eventDate').value = o.eventDate || '';
-      document.getElementById('p-returnDate').value = o.returnDate || '';
-      document.getElementById('p-clientName').value = o.clientName || '';
-      document.getElementById('p-clientPhone').value = o.clientPhone || '';
-      document.getElementById('p-agreedInput').value = o.agreed ? fmtInt(o.agreed) : '';
-      document.getElementById('p-depositInput').value = o.deposit ? fmtInt(o.deposit) : '';
-      document.getElementById('p-deliveryInput').value = o.delivery ? fmtInt(o.delivery) : '';
-      document.getElementById('p-workerInput').value = o.worker ? fmtInt(o.worker) : '';
-      document.getElementById('p-cleanInput').value = o.clean ? fmtInt(o.clean) : '';
-      document.getElementById('p-otherInput').value = o.other ? fmtInt(o.other) : '';
-      document.getElementById('p-noteInput').value = o.note || '';
-
-      document.getElementById('p-itemsContainer').innerHTML = '';
-      if (o.items && o.items.length) {
-        for (var m = 0; m < o.items.length; m++) {
-          pAddItem(o.items[m].name, o.items[m].qty, o.items[m].amount);
-        }
-      } else {
-        pAddItem('', 0, 0);
-      }
-
-      pRecalc();
-      showTab('form');
-    }
-
-    function pCardHtml(o, isArch) {
-      var rem = (o.agreed || 0) - (o.deposit || 0);
-      var itemStr = 'Kiritilmagan';
-      if (o.items && o.items.length) {
-        var arr = [];
-        for (var i = 0; i < o.items.length; i++) {
-          arr.push(esc(o.items[i].name) + (o.items[i].qty ? ' (' + o.items[i].qty + ' ta)' : '') + ': ' + fmtSum(o.items[i].amount));
-        }
-        itemStr = arr.join(', ');
-      }
-      var isDone = (o.status || '').indexOf('Qaytarildi') === 0;
-
-      return (
-        '<article class="order-item">' +
-          '<div class="order-head">' +
-            '<div>' +
-              '<div class="order-title">' + esc(o.clientName) + ' — ' + esc(o.rentalType) + '</div>' +
-              '<div class="order-sub">' +
-                'Sana: <b>' + esc(o.eventDate) + '</b> → Qaytarish: <b>' + esc(o.returnDate || '-') + '</b><br/>' +
-                'Tel: ' + esc(o.clientPhone || '-') + ' | Zaklad: <b>' + fmtSum(o.deposit) + '</b> | Qoldiq: <b>' + fmtSum(rem) + '</b>' +
-              '</div>' +
-            '</div>' +
-            '<span class="tag ' + (isDone ? 'done' : 'prokat-tag') + '">' + esc(o.status || 'Ijara') + '</span>' +
-          '</div>' +
-          '<div class="order-3col">' +
-            '<div>Kelishilgan:<br/><b>' + fmtSum(o.agreed) + '</b></div>' +
-            '<div>Xarajat:<br/><b style="color:#c92a2a">' + fmtSum(o.expenseTotal) + '</b></div>' +
-            '<div>Sof foyda:<br/><b style="color:#1e3a8a">' + fmtSum(o.netProfit) + '</b></div>' +
-          '</div>' +
-          '<div id="p-drawer-' + esc(o.id) + '" class="detail-drawer">' +
-            '<b>Anjomlar:</b> ' + itemStr + ' (Jami: ' + fmtSum(o.itemsTotal) + ')\n' +
-            '<b>Xarajatlar:</b> Dostavka <b>' + fmtSum(o.delivery) + '</b> • Yukchi <b>' + fmtSum(o.worker) + '</b> • Yuvish <b>' + fmtSum(o.clean) + '</b> • Boshqa <b>' + fmtSum(o.other) + '</b>\n' +
-            '<b>Ulushlar:</b> Ehson(5%) ' + fmtSum(o.charity) + ' • Reklama(5%) ' + fmtSum(o.ads) + ' • Bank(70%) ' + fmtSum(o.bank) + ' • MR 20% ' + fmtSum(o.partners) +
-            (o.note ? '\n<b>Prokat Izoh:</b> ' + esc(o.note) : '') +
-          '</div>' +
-          '<div class="order-btns">' +
-            '<button type="button" style="background:#e2e8f0;color:#1e293b;" onclick="toggleDrawer(\'p-drawer-' + esc(o.id) + '\')">Tafsilot</button>' +
-            '<button type="button" style="background:#dbeafe;color:#1e3a8a;" onclick="pEditRecord(\'' + esc(o.id) + '\')">Tahrir</button>' +
-            '<button type="button" style="background:#e0f2fe;color:#075985;" onclick="toggleArchive(\'prokat\',\'' + esc(o.id) + '\')">' + (isArch ? 'Qaytarish' : 'Arxiv') + '</button>' +
-            '<button type="button" style="background:#fff5f5;color:#c92a2a;" onclick="removeRecord(\'prokat\',\'' + esc(o.id) + '\')">O\'chirish</button>' +
-          '</div>' +
-        '</article>'
-      );
-    }
-
-    function pRenderOrders() {
-      var sel = document.getElementById('p-filterByDate').value;
-      var all = readDb('prokat');
-      var html = '';
-      for (var i = 0; i < all.length; i++) {
-        if (!all[i].archived && (!sel || all[i].eventDate === sel)) html += pCardHtml(all[i], false);
-      }
-      document.getElementById('p-ordersListBox').innerHTML = html || '<div class="empty-state">Prokat banket buyurtmalari yo\'q.</div>';
-    }
-
-    function pRenderArchive() {
-      var all = readDb('prokat');
-      var html = '';
-      for (var i = 0; i < all.length; i++) {
-        if (all[i].archived) html += pCardHtml(all[i], true);
-      }
-      document.getElementById('p-archiveListBox').innerHTML = html || '<div class="empty-state">Arxivda prokat buyurtmalari yo\'q.</div>';
-    }
-
-    function pRenderStats() {
-      var ym = document.getElementById('p-monthPicker').value;
-      var all = readDb('prokat');
-      var count = 0, qtyTotal = 0, income = 0, expense = 0, profit = 0, charity = 0, ads = 0, bank = 0, partners = 0;
-      for (var i = 0; i < all.length; i++) {
-        var o = all[i];
-        if (!ym || String(o.eventDate || '').indexOf(ym) === 0) {
-          count++;
-          qtyTotal += (o.itemsQty || 0);
-          income += (o.agreed || 0);
-          expense += (o.expenseTotal || 0);
-          profit += (o.netProfit || 0);
-          charity += (o.charity || 0);
-          ads += (o.ads || 0);
-          bank += (o.bank || 0);
-          partners += (o.partners || 0);
-        }
-      }
-      document.getElementById('p-monthlyReportBox').innerHTML =
-        '<div class="metric-row"><span>Prokatlar soni:</span><b>' + count + ' ta</b></div>' +
-        '<div class="metric-row"><span>Jami anjomlar soni:</span><b>' + fmtInt(qtyTotal) + ' ta</b></div>' +
-        '<div class="metric-row"><span>Jami kelishilgan tushum:</span><b>' + fmtSum(income) + '</b></div>' +
-        '<div class="metric-row"><span>Jami xarajatlar:</span><b class="num-exp">' + fmtSum(expense) + '</b></div>' +
-        '<div class="metric-row"><span>Jami sof foyda:</span><b class="' + (profit >= 0 ? 'num-ok' : 'num-bad') + '">' + fmtSum(profit) + '</b></div>' +
-        '<div class="shares-grid">' +
-          '<div class="share-item"><div class="share-name">Ehson (5%)</div><div class="share-val">' + fmtSum(charity) + '</div></div>' +
-          '<div class="share-item"><div class="share-name">Reklama (5%)</div><div class="share-val">' + fmtSum(ads) + '</div></div>' +
-          '<div class="share-item"><div class="share-name">Bank (70%)</div><div class="share-val">' + fmtSum(bank) + '</div></div>' +
-          '<div class="share-item"><div class="share-name">MR 20%</div><div class="share-val">' + fmtSum(partners) + '</div></div>' +
-        '</div>';
-    }
-
-    /* ---------------- UMUMIY AMALLAR ---------------- */
-    function toggleDrawer(id) {
-      var el = document.getElementById(id);
-      if (el) {
-        el.className = el.className.indexOf('open') > -1 ? 'detail-drawer' : 'detail-drawer open';
-      }
-    }
-
-    function toggleArchive(kind, id) {
-      var list = readDb(kind).slice(0);
-      for (var i = 0; i < list.length; i++) {
-        if (list[i].id === id) list[i].archived = !list[i].archived;
-      }
-      writeDb(kind, list);
-      if (kind === 'prokat') { pRenderOrders(); pRenderArchive(); }
-      else { zRenderOrders(); zRenderArchive(); }
-    }
-
-    function removeRecord(kind, id) {
-      var list = readDb(kind);
-      var next = [];
-      for (var i = 0; i < list.length; i++) {
-        if (list[i].id !== id) next.push(list[i]);
-      }
-      writeDb(kind, next);
-      if (kind === 'prokat') { pRenderOrders(); pRenderArchive(); }
-      else { zRenderOrders(); zRenderArchive(); }
-    }
-
-    function downloadBackup(kind) {
-      var data = JSON.stringify(readDb(kind), null, 2);
-      var blob = new Blob([data], { type: 'application/json' });
-      var url = URL.createObjectURL(blob);
-      var a = document.createElement('a');
-      a.href = url;
-      a.download = (kind === 'prokat' ? 'prokat_banket' : 'zakaz_banket') + '_backup.json';
-      document.body.appendChild(a);
-      a.click();
-      document.body.removeChild(a);
-    }
-
-    function restoreBackup(ev, kind) {
-      var f = ev.target.files && ev.target.files[0];
-      if (!f) return;
-      var r = new FileReader();
-      r.onload = function() {
-        try {
-          var p = JSON.parse(r.result);
-          if (p && p.length !== undefined) {
-            writeDb(kind, p);
-            if (kind === 'prokat') { pRenderOrders(); pRenderArchive(); pRenderStats(); }
-            else { zRenderOrders(); zRenderArchive(); zRenderStats(); }
-          }
-        } catch (e) {}
-      };
-      r.readAsText(f);
-      ev.target.value = '';
-    }
-
-    zAddCook('', 0);
-    pAddItem('', 0, 0);
-    zRecalc();
-    pRecalc();
-    refreshOrdersBadge();
-  </script>
-</body>
-</html>
