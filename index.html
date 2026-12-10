@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>Zakaz Banket — Menyu va Hisob-Kitob</title>
+  <title>Zakaz Banket — Menu va Hisob-Kitob</title>
   <style>
     :root {
       --bg: #eef3f0;
@@ -297,7 +297,7 @@
     <div class="header-inner">
       <div class="header-top">
         <div class="app-title">Zakaz Banket</div>
-        <div class="app-sub">Menyu &amp; Hisob</div>
+        <div class="app-sub">Menu &amp; Hisob</div>
       </div>
       <nav class="tabs">
         <button type="button" id="tab-form" class="tab-btn active" onclick="showTab('form')">Zakaz</button>
@@ -312,7 +312,7 @@
     <section id="panel-form" class="panel active">
       <div class="card">
         <div class="card-head">
-          <h2 class="card-title" id="formTitle">1) Tadbir, Menyu va Mijoz</h2>
+          <h2 class="card-title" id="formTitle">1) Tadbir, Menu va Mijoz</h2>
           <button type="button" class="btn-mini" style="background:#64748b;" onclick="clearForm()">Tozalash</button>
         </div>
 
@@ -331,13 +331,12 @@
             </select>
           </div>
           <div class="field">
-            <label>Menyu turi</label>
+            <label>Menu turi</label>
             <select id="menuType">
               <option value="Bronza">Bronza</option>
-              <option value="Kumush">Kumush</option>
-              <option value="Oltin">Oltin</option>
-              <option value="VIP">VIP</option>
-              <option value="Kelishuv">Kelishuv</option>
+              <option value="Sliver">Sliver</option>
+              <option value="Gold">Gold</option>
+              <option value="Maxsus kelishuv">Maxsus kelishuv</option>
             </select>
           </div>
         </div>
@@ -392,11 +391,11 @@
 
         <div class="sub-box">
           <div class="sub-top">
-            <label style="margin:0;font-size:12px;font-weight:800;color:#0f5132;">Menyu tarkibi (taom / salat / ichimlik — yozma)</label>
-            <button type="button" id="addMenuBtn" class="btn-mini">+ Menyu bandi</button>
+            <label style="margin:0;font-size:12px;font-weight:800;color:#0f5132;">Menu Tarkibi (yozma)</label>
+            <button type="button" id="addMenuBtn" class="btn-mini">+ Menu bandi</button>
           </div>
           <div id="menuItemsContainer"></div>
-          <div class="sub-sum">Menyu bandlari jami: <span id="menuItemsTotalText">0 so'm</span></div>
+          <div class="sub-sum">Menu Tarkibi jami: <span id="menuItemsTotalText">0 so'm</span></div>
         </div>
       </div>
 
@@ -436,14 +435,14 @@
             <input type="text" inputmode="numeric" id="deliveryInput" placeholder="0" oninput="moneyChange(this)" />
           </div>
           <div class="field">
-            <label>Prokat / Anjom</label>
+            <label>Prokat ijarasi va summa</label>
             <input type="text" inputmode="numeric" id="rentalInput" placeholder="0" oninput="moneyChange(this)" />
           </div>
         </div>
 
         <div class="field">
-          <label>Menyu / Tadbir batafsil izohi</label>
-          <textarea id="noteInput" rows="2" placeholder="Menyu kelishuvi, stol tartibi yoki qo'shimcha izoh..."></textarea>
+          <label>Tadbir Izoh</label>
+          <textarea id="noteInput" rows="2" placeholder="Tadbir izoh..."></textarea>
         </div>
       </div>
 
@@ -479,7 +478,7 @@
             <div class="share-val" id="shareBankText">0 so'm</div>
           </div>
           <div class="share-item">
-            <div class="share-name">Miraziz aka va Rasul (20%)</div>
+            <div class="share-name">MR 20%</div>
             <div class="share-val" id="sharePartnersText">0 so'm</div>
           </div>
         </div>
@@ -609,7 +608,7 @@
 
       var nameInp = document.createElement('input');
       nameInp.type = 'text';
-      nameInp.placeholder = 'Taom / Menyu nomi';
+      nameInp.placeholder = 'Menu Tarkibi (yozma)';
       nameInp.value = title ? String(title) : '';
 
       var qtyInp = document.createElement('input');
@@ -653,7 +652,7 @@
         var q = ins[1] ? toNum(ins[1].value) : 0;
         var am = ins[2] ? toNum(ins[2].value) : 0;
         if (nm || q > 0 || am > 0) {
-          list.push({ name: nm || 'Menyu bandi', qty: q, amount: am });
+          list.push({ name: nm || 'Menu bandi', qty: q, amount: am });
           sum += am;
         }
       }
@@ -790,7 +789,7 @@
 
     function clearForm() {
       document.getElementById('recordId').value = '';
-      document.getElementById('formTitle').innerHTML = '1) Tadbir, Menyu va Mijoz';
+      document.getElementById('formTitle').innerHTML = '1) Tadbir, Menu va Mijoz';
       document.getElementById('clientName').value = '';
       document.getElementById('clientPhone').value = '';
       document.getElementById('guestsInput').value = '';
@@ -958,163 +957,4 @@
       return (
         '<article class="order-item">' +
           '<div class="order-head">' +
-            '<div>' +
-              '<div class="order-title">' + esc(o.clientName) + ' — ' + esc(o.eventType) + ' (' + esc(o.menuType) + ')</div>' +
-              '<div class="order-sub">' +
-                'Sana: <b>' + esc(o.eventDate) + '</b> (' + esc(o.eventTime || '-') + ') | Mehmon: <b>' + fmtInt(o.guests) + ' ta</b><br/>' +
-                'Tel: ' + esc(o.clientPhone || '-') + ' | Zaklad: <b>' + fmtSum(o.deposit) + '</b> | Qoldiq: <b>' + fmtSum(rem) + '</b>' +
-              '</div>' +
-            '</div>' +
-            '<span class="tag' + (o.status === 'Bajarildi' ? ' done' : '') + '">' + esc(o.status || 'Zakaz olindi') + '</span>' +
-          '</div>' +
-          '<div class="order-3col">' +
-            '<div>Kelishilgan:<br/><b>' + fmtSum(o.agreed) + '</b></div>' +
-            '<div>Xarajat:<br/><b style="color:#c92a2a">' + fmtSum(o.expenseTotal) + '</b></div>' +
-            '<div>Sof foyda:<br/><b style="color:#0f5132">' + fmtSum(o.netProfit) + '</b></div>' +
-          '</div>' +
-          '<div id="drawer-' + esc(o.id) + '" class="detail-drawer">' +
-            '<b>Menyu tarkibi:</b> ' + menuStr + ' (Jami: ' + fmtSum(o.menuBandsTotal) + ')<br/>' +
-            '<b>Xarajatlar tafsiloti:</b><br/>' +
-            '• Bozorlik: <b>' + fmtSum(o.grocery) + '</b><br/>' +
-            '• Oshpazlar: <b>' + cooksStr + '</b> (Jami: ' + fmtSum(o.cooksTotal) + ')<br/>' +
-            '• Ofitsant: <b>' + fmtSum(o.waiter) + '</b> | Moyka: <b>' + fmtSum(o.dishwash) + '</b><br/>' +
-            '• Dostavka: <b>' + fmtSum(o.delivery) + '</b> | Prokat/Anjom: <b>' + fmtSum(o.rental) + '</b><br/>' +
-            '<b>Ulushlar:</b> Ehson(5%) ' + fmtSum(o.charity) + ' • Reklama(5%) ' + fmtSum(o.ads) + ' • Bank(70%) ' + fmtSum(o.bank) + ' • Miraziz aka va Rasul(20%) ' + fmtSum(o.partners) +
-            (o.note ? '<br/><b>Izoh:</b> ' + esc(o.note) : '') +
-          '</div>' +
-          '<div class="order-btns">' +
-            '<button type="button" style="background:#e2e8f0;color:#1e293b;" onclick="toggleDrawer(\'' + esc(o.id) + '\')">Tafsilot</button>' +
-            '<button type="button" style="background:#e6f4ec;color:#0f5132;" onclick="editRecord(\'' + esc(o.id) + '\')">Tahrir</button>' +
-            '<button type="button" style="background:#e0f2fe;color:#075985;" onclick="toggleArchive(\'' + esc(o.id) + '\')">' + (isArch ? 'Qaytarish' : 'Arxiv') + '</button>' +
-            '<button type="button" style="background:#fff5f5;color:#c92a2a;" onclick="removeRecord(\'' + esc(o.id) + '\')">O\'chirish</button>' +
-          '</div>' +
-        '</article>'
-      );
-    }
-
-    function renderOrdersList() {
-      var selDate = document.getElementById('filterByDate').value;
-      var all = readOrders();
-      var items = [];
-      for (var i = 0; i < all.length; i++) {
-        if (!all[i].archived && (!selDate || all[i].eventDate === selDate)) {
-          items.push(all[i]);
-        }
-      }
-      var box = document.getElementById('ordersListBox');
-      if (!items.length) {
-        box.innerHTML = '<div class="empty-state">Hozircha faol zakaz banketlar yo\'q.</div>';
-        return;
-      }
-      var html = '';
-      for (var j = 0; j < items.length; j++) {
-        html += cardHtml(items[j], false);
-      }
-      box.innerHTML = html;
-    }
-
-    function renderArchiveList() {
-      var all = readOrders();
-      var html = '';
-      for (var i = 0; i < all.length; i++) {
-        if (all[i].archived) html += cardHtml(all[i], true);
-      }
-      document.getElementById('archiveListBox').innerHTML =
-        html || '<div class="empty-state">Arxivda buyurtmalar yo\'q.</div>';
-    }
-
-    function renderMonthlyReport() {
-      var ym = document.getElementById('monthPicker').value;
-      var all = readOrders();
-      var rows = [];
-      for (var i = 0; i < all.length; i++) {
-        if (!ym || String(all[i].eventDate || '').indexOf(ym) === 0) {
-          rows.push(all[i]);
-        }
-      }
-
-      var count = rows.length, guests = 0, income = 0, expense = 0, profit = 0;
-      var charity = 0, ads = 0, bank = 0, partners = 0;
-
-      for (var j = 0; j < rows.length; j++) {
-        var o = rows[j];
-        guests += (o.guests || 0);
-        income += (o.agreed || 0);
-        expense += (o.expenseTotal || 0);
-        profit += (o.netProfit || 0);
-        charity += (o.charity || 0);
-        ads += (o.ads || 0);
-        bank += (o.bank || 0);
-        partners += (o.partners || 0);
-      }
-
-      document.getElementById('monthlyReportBox').innerHTML =
-        '<div class="metric-row"><span>Zakazlar soni:</span><b>' + count + ' ta</b></div>' +
-        '<div class="metric-row"><span>Jami mehmonlar:</span><b>' + fmtInt(guests) + ' ta</b></div>' +
-        '<div class="metric-row"><span>Jami kelishilgan tushum:</span><b>' + fmtSum(income) + '</b></div>' +
-        '<div class="metric-row"><span>Jami xarajatlar:</span><b class="num-exp">' + fmtSum(expense) + '</b></div>' +
-        '<div class="metric-row"><span>Jami sof foyda:</span><b class="' + (profit >= 0 ? 'num-ok' : 'num-bad') + '">' + fmtSum(profit) + '</b></div>' +
-        '<div class="shares-grid">' +
-          '<div class="share-item"><div class="share-name">Ehson (5%)</div><div class="share-val">' + fmtSum(charity) + '</div></div>' +
-          '<div class="share-item"><div class="share-name">Reklama (5%)</div><div class="share-val">' + fmtSum(ads) + '</div></div>' +
-          '<div class="share-item"><div class="share-name">Bank (70%)</div><div class="share-val">' + fmtSum(bank) + '</div></div>' +
-          '<div class="share-item"><div class="share-name">Miraziz aka va Rasul (20%)</div><div class="share-val">' + fmtSum(partners) + '</div></div>' +
-        '</div>';
-    }
-
-    function refreshBadges() {
-      var all = readOrders();
-      var n = 0;
-      for (var i = 0; i < all.length; i++) {
-        if (!all[i].archived) n++;
-      }
-      var el = document.getElementById('tab-orders');
-      if (el) el.innerHTML = 'Buyurtmalar (' + n + ')';
-    }
-
-    function downloadJsonBackup() {
-      var data = JSON.stringify(readOrders(), null, 2);
-      var blob = new Blob([data], { type: 'application/json' });
-      var url = URL.createObjectURL(blob);
-      var a = document.createElement('a');
-      a.href = url;
-      a.download = 'zakaz_banket_backup.json';
-      document.body.appendChild(a);
-      a.click();
-      document.body.removeChild(a);
-    }
-
-    function restoreJsonBackup(ev) {
-      var f = ev.target.files && ev.target.files[0];
-      if (!f) return;
-      var r = new FileReader();
-      r.onload = function() {
-        try {
-          var p = JSON.parse(r.result);
-          if (p && p.length !== undefined) {
-            writeOrders(p);
-            renderOrdersList();
-            renderArchiveList();
-            renderMonthlyReport();
-          }
-        } catch (e) {}
-      };
-      r.readAsText(f);
-      ev.target.value = '';
-    }
-
-    var btnMenu = document.getElementById('addMenuBtn');
-    if (btnMenu) {
-      btnMenu.onclick = function() { addMenuBand('', 0, 0); };
-    }
-
-    var btnCook = document.getElementById('addCookBtn');
-    if (btnCook) {
-      btnCook.onclick = function() { addCook('', 0); };
-    }
-
-    refreshBadges();
-    recalcForm();
-  </script>
-</body>
-</html>
+            '
