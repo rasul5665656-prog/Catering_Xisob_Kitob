@@ -222,16 +222,24 @@
       display: flex;
       justify-content: space-between;
       align-items: center;
-      padding: 8px 0;
+      padding: 9px 0;
       border-bottom: 1px dashed #c4dfd0;
       font-size: 13px;
       font-weight: 700;
+      gap: 10px;
     }
     .stat-line:last-child { border-bottom: none; }
     .grand-num {
       font-size: 18px;
       font-weight: 900;
       color: var(--brand);
+      white-space: nowrap;
+    }
+    .broken-num {
+      font-size: 16px;
+      font-weight: 900;
+      color: var(--danger);
+      white-space: nowrap;
     }
     .shares-grid {
       display: grid;
@@ -243,11 +251,26 @@
       background: #fff;
       border: 1px solid #c6e0d1;
       border-radius: 12px;
-      padding: 10px;
+      padding: 10px 11px;
     }
     .share-box.span-2 { grid-column: 1 / -1; }
-    .share-label { font-size: 11px; font-weight: 800; color: var(--muted); }
-    .share-amount { font-size: 15px; font-weight: 900; color: var(--brand); margin-top: 2px; }
+    .share-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 6px;
+    }
+    .share-label { font-size: 12px; font-weight: 800; color: var(--muted); }
+    .share-pct {
+      font-size: 11px;
+      font-weight: 900;
+      background: var(--brand-soft);
+      color: var(--brand);
+      padding: 2px 7px;
+      border-radius: 999px;
+    }
+    .share-amount { font-size: 16px; font-weight: 900; color: var(--brand); margin-top: 4px; }
+    .share-sub { font-size: 11px; color: var(--muted); margin-top: 2px; font-weight: 600; }
     .btn-primary {
       width: 100%;
       border: none;
@@ -328,14 +351,21 @@
       background: #fffbeb;
       border: 1px solid #fcd34d;
       border-radius: 13px;
-      padding: 11px;
-      margin-top: 10px;
+      padding: 12px;
+      margin-top: 12px;
     }
     .fixa-title {
-      font-size: 12px;
+      font-size: 13px;
       font-weight: 900;
       color: var(--warn);
       margin-bottom: 6px;
+    }
+    .tahlil-hero {
+      background: var(--surface-soft);
+      border: 1px solid var(--line);
+      border-radius: 13px;
+      padding: 10px 12px;
+      margin-bottom: 10px;
     }
     .empty {
       text-align: center;
@@ -478,31 +508,12 @@
         </div>
       </div>
 
-      <div class="card broken-card">
-        <div class="card-head">
-          <h2 class="card-title">Singan pasudalar — Nomi, soni, narxi (Yozma)</h2>
-          <button type="button" class="btn-plus" style="background:#b42318;" id="addBrokenBtn">+ Singan</button>
-        </div>
-        <div id="brokenList"></div>
-        <div class="group-footer" style="color:#b42318;">
-          <span>Singan pasudalar jami:</span>
-          <span id="brokenTotal">$0</span>
-        </div>
-      </div>
-
+      <!-- UMUMIY SUMMA VA FOIZLAR (FAQAT PROKAT ANJOMLARI UCHUN) -->
       <div class="card summary">
         <div class="card-head">
           <h2 class="card-title">Umumiy summa va foiz taqsimoti (100%)</h2>
         </div>
 
-        <div class="stat-line">
-          <span>Anjomlar summasi:</span>
-          <span id="sumItemsOnly">$0</span>
-        </div>
-        <div class="stat-line">
-          <span>Singan pasudalar summasi:</span>
-          <span id="sumBrokenOnly">$0</span>
-        </div>
         <div class="stat-line">
           <span>Umumiy summa:</span>
           <span class="grand-num" id="sumGrand">$0</span>
@@ -510,29 +521,57 @@
 
         <div class="shares-grid">
           <div class="share-box">
-            <div class="share-label">Ehson (3%)</div>
+            <div class="share-top">
+              <span class="share-label">Ehson</span>
+              <span class="share-pct">3%</span>
+            </div>
             <div class="share-amount" id="outEhson">$0</div>
           </div>
           <div class="share-box">
-            <div class="share-label">Reklama (4%)</div>
+            <div class="share-top">
+              <span class="share-label">Reklama</span>
+              <span class="share-pct">4%</span>
+            </div>
             <div class="share-amount" id="outReklama">$0</div>
           </div>
           <div class="share-box">
-            <div class="share-label">Shukur (18%)</div>
+            <div class="share-top">
+              <span class="share-label">Shukur</span>
+              <span class="share-pct">18%</span>
+            </div>
             <div class="share-amount" id="outShukur">$0</div>
           </div>
           <div class="share-box">
-            <div class="share-label">Akbar (15%)</div>
+            <div class="share-top">
+              <span class="share-label">Akbar</span>
+              <span class="share-pct">15%</span>
+            </div>
             <div class="share-amount" id="outAkbar">$0</div>
           </div>
           <div class="share-box span-2">
-            <div class="share-label">Bank (60%)</div>
+            <div class="share-top">
+              <span class="share-label">Bank</span>
+              <span class="share-pct">60%</span>
+            </div>
             <div class="share-amount" id="outBank">$0</div>
           </div>
         </div>
-
-        <button type="button" class="btn-primary" onclick="saveOrder()">Zakazni saqlash</button>
       </div>
+
+      <!-- SINGAN PASUDALAR (ALOHIDA HISOB) -->
+      <div class="card broken-card">
+        <div class="card-head">
+          <h2 class="card-title">Singan pasudalar (Alohida) — Nomi, soni, narxi</h2>
+          <button type="button" class="btn-plus" style="background:#b42318;" id="addBrokenBtn">+ Singan</button>
+        </div>
+        <div id="brokenList"></div>
+        <div class="stat-line" style="border-bottom:none;padding-top:10px;">
+          <span style="color:#b42318;font-weight:900;">Singan pasudalar summasi (Alohida):</span>
+          <span class="broken-num" id="brokenTotal">$0</span>
+        </div>
+      </div>
+
+      <button type="button" class="btn-primary" onclick="saveOrder()">Zakazni saqlash</button>
     </section>
 
     <!-- RO'YXAT -->
@@ -553,10 +592,10 @@
     <section id="panel-stats" class="panel">
       <div class="card">
         <div class="card-head">
-          <h2 class="card-title">Prokat Banket — Umumiy va Oylik Tahlil</h2>
+          <h2 class="card-title">Prokat Banket — Tahlil va Ulushlar</h2>
         </div>
         <div class="field">
-          <label>Oy (bo'sh qoldirilsa barcha zakazlar ko'rinadi)</label>
+          <label>Oy tanlash (bo'sh qoldirilsa barcha oylar ko'rinadi)</label>
           <input type="month" id="statsMonth" onchange="renderStatsPanel()" />
         </div>
         <div id="statsContainer"></div>
@@ -608,7 +647,23 @@
 
     function fmtMoney(num) {
       var rounded = Math.round((num || 0) * 100) / 100;
-      return '$' + rounded.toFixed(2).replace(/\.00$/, '');
+      var fixed = rounded.toFixed(2);
+      if (fixed.slice(-3) === '.00') fixed = fixed.slice(0, -3);
+      var parts = fixed.split('.');
+      var intPart = parts[0];
+      var sign = '';
+      if (intPart.charAt(0) === '-') {
+        sign = '-';
+        intPart = intPart.slice(1);
+      }
+      var grouped = '';
+      var cnt = 0;
+      for (var i = intPart.length - 1; i >= 0; i--) {
+        grouped = intPart.charAt(i) + grouped;
+        cnt++;
+        if (cnt % 3 === 0 && i > 0) grouped = ',' + grouped;
+      }
+      return sign + '$' + grouped + (parts[1] ? '.' + parts[1] : '');
     }
 
     function escHtml(str) {
@@ -751,11 +806,11 @@
       document.getElementById('tableTotal').innerHTML = fmtMoney(tables.sum);
       document.getElementById('furshetDishTotal').innerHTML = fmtMoney(fDishes.sum);
       document.getElementById('furshetTableTotal').innerHTML = fmtMoney(fTables.sum);
-      document.getElementById('brokenTotal').innerHTML = fmtMoney(broken.sum);
 
-      var itemsOnly = chairs.sum + dishes.sum + tables.sum + fDishes.sum + fTables.sum;
       var brokenOnly = broken.sum;
-      var grandTotal = itemsOnly + brokenOnly;
+      document.getElementById('brokenTotal').innerHTML = fmtMoney(brokenOnly);
+
+      var grandTotal = chairs.sum + dishes.sum + tables.sum + fDishes.sum + fTables.sum;
 
       var ehson = grandTotal * 0.03;
       var reklama = grandTotal * 0.04;
@@ -763,10 +818,7 @@
       var akbar = grandTotal * 0.15;
       var bank = grandTotal * 0.60;
 
-      document.getElementById('sumItemsOnly').innerHTML = fmtMoney(itemsOnly);
-      document.getElementById('sumBrokenOnly').innerHTML = fmtMoney(brokenOnly);
       document.getElementById('sumGrand').innerHTML = fmtMoney(grandTotal);
-
       document.getElementById('outEhson').innerHTML = fmtMoney(ehson);
       document.getElementById('outReklama').innerHTML = fmtMoney(reklama);
       document.getElementById('outShukur').innerHTML = fmtMoney(shukur);
@@ -780,7 +832,6 @@
         furshetDishes: fDishes.list,
         furshetTables: fTables.list,
         broken: broken.list,
-        itemsOnly: itemsOnly,
         brokenOnly: brokenOnly,
         grandTotal: grandTotal,
         ehson: ehson,
@@ -858,7 +909,6 @@
         furshetDishes: calc.furshetDishes,
         furshetTables: calc.furshetTables,
         broken: calc.broken,
-        itemsOnly: calc.itemsOnly,
         brokenOnly: calc.brokenOnly,
         grandTotal: calc.grandTotal,
         ehson: calc.ehson,
@@ -993,6 +1043,9 @@
     }
 
     function buildOrderCard(o, isArchived) {
+      var cleanGrand = o.grandTotal || 0;
+      var cleanBroken = o.brokenOnly || 0;
+
       return (
         '<article class="order-card">' +
           '<div class="order-top">' +
@@ -1000,7 +1053,8 @@
               '<div class="order-client">Prokat Banket — ' + escHtml(o.clientName) + '</div>' +
               '<div class="order-meta">' +
                 'Sana: <b>' + escHtml(o.date) + '</b> | Vaqt: <b>' + escHtml(o.time || '-') + '</b> | Tel: <b>' + escHtml(o.clientPhone || '-') + '</b><br/>' +
-                'Umumiy summa: <span class="grand-num">' + fmtMoney(o.grandTotal) + '</span>' +
+                'Umumiy summa: <span class="grand-num">' + fmtMoney(cleanGrand) + '</span> | ' +
+                '<span style="color:#b42318;font-weight:800;">Singan (alohida): ' + fmtMoney(cleanBroken) + '</span>' +
               '</div>' +
             '</div>' +
             '<span class="' + getPillClass(o.status) + '">' + escHtml(o.status || 'Zakaz olindi') + '</span>' +
@@ -1011,8 +1065,8 @@
             '<b>5) Stol:</b> ' + formatGroupText(o.tables, true) + '<br/>' +
             '<b>6) Furshet pasuda:</b> ' + formatGroupText(o.furshetDishes, false) + '<br/>' +
             '<b>7) Furshet stol:</b> ' + formatGroupText(o.furshetTables, false) + '<br/>' +
-            '<b style="color:#b42318;">Singan pasudalar:</b> ' + formatGroupText(o.broken, false) + '<br/>' +
-            '<b>Ulushlar:</b> Ehson(3%) ' + fmtMoney(o.ehson) + ' • Reklama(4%) ' + fmtMoney(o.reklama) + ' • Shukur(18%) ' + fmtMoney(o.shukur) + ' • Akbar(15%) ' + fmtMoney(o.akbar) + ' • Bank(60%) ' + fmtMoney(o.bank) +
+            '<b style="color:#b42318;">Singan pasudalar (alohida):</b> ' + formatGroupText(o.broken, false) + ' (Jami: ' + fmtMoney(cleanBroken) + ')<br/>' +
+            '<b>Ulushlar (Umumiy summadan):</b> Ehson(3%) ' + fmtMoney(o.ehson) + ' • Reklama(4%) ' + fmtMoney(o.reklama) + ' • Shukur(18%) ' + fmtMoney(o.shukur) + ' • Akbar(15%) ' + fmtMoney(o.akbar) + ' • Bank(60%) ' + fmtMoney(o.bank) +
             (o.note ? '<br/><b>Izoh:</b> ' + escHtml(o.note) : '') +
           '</div>' +
           '<div class="action-bar">' +
@@ -1073,24 +1127,49 @@
 
       var shukurFixa = 500;
       var akbarFixa = 500;
-      var bankAfterFixa = bank - shukurFixa - akbarFixa;
+      var totalFixa = shukurFixa + akbarFixa;
+      var bankAfterFixa = bank - totalFixa;
 
       document.getElementById('statsContainer').innerHTML =
-        '<div class="stat-line"><span>Hisobga olingan zakazlar:</span><b>' + count + ' ta</b></div>' +
-        '<div class="stat-line"><span>Umumiy tushum:</span><span class="grand-num">' + fmtMoney(totalSum) + '</span></div>' +
-        '<div class="stat-line"><span>Singan pasudalar summasi:</span><b style="color:#b42318;">' + fmtMoney(brokenSum) + '</b></div>' +
+        '<div class="tahlil-hero">' +
+          '<div class="stat-line"><span>Hisobga olingan zakazlar:</span><b>' + count + ' ta</b></div>' +
+          '<div class="stat-line"><span>Umumiy prokat tushumi (100%):</span><span class="grand-num">' + fmtMoney(totalSum) + '</span></div>' +
+          '<div class="stat-line"><span>Singan pasudalar summasi (Alohida):</span><span class="broken-num">' + fmtMoney(brokenSum) + '</span></div>' +
+        '</div>' +
+        '<div style="font-size:13px;font-weight:900;color:#0f5132;margin-bottom:4px;">Ulushlar taqsimoti (Jami 100%)</div>' +
         '<div class="shares-grid">' +
-          '<div class="share-box"><div class="share-label">Ehson (3%)</div><div class="share-amount">' + fmtMoney(ehson) + '</div></div>' +
-          '<div class="share-box"><div class="share-label">Reklama (4%)</div><div class="share-amount">' + fmtMoney(reklama) + '</div></div>' +
-          '<div class="share-box"><div class="share-label">Shukur ulushi (18%)</div><div class="share-amount">' + fmtMoney(shukur) + '</div></div>' +
-          '<div class="share-box"><div class="share-label">Akbar ulushi (15%)</div><div class="share-amount">' + fmtMoney(akbar) + '</div></div>' +
-          '<div class="share-box span-2"><div class="share-label">Bank tushumi (60%)</div><div class="share-amount">' + fmtMoney(bank) + '</div></div>' +
+          '<div class="share-box">' +
+            '<div class="share-top"><span class="share-label">Ehson</span><span class="share-pct">3%</span></div>' +
+            '<div class="share-amount">' + fmtMoney(ehson) + '</div>' +
+            '<div class="share-sub">Umumiy tushumdan 3%</div>' +
+          '</div>' +
+          '<div class="share-box">' +
+            '<div class="share-top"><span class="share-label">Reklama</span><span class="share-pct">4%</span></div>' +
+            '<div class="share-amount">' + fmtMoney(reklama) + '</div>' +
+            '<div class="share-sub">Umumiy tushumdan 4%</div>' +
+          '</div>' +
+          '<div class="share-box">' +
+            '<div class="share-top"><span class="share-label">Shukur ulushi</span><span class="share-pct">18%</span></div>' +
+            '<div class="share-amount">' + fmtMoney(shukur) + '</div>' +
+            '<div class="share-sub">Foiz ulushi (18%)</div>' +
+          '</div>' +
+          '<div class="share-box">' +
+            '<div class="share-top"><span class="share-label">Akbar ulushi</span><span class="share-pct">15%</span></div>' +
+            '<div class="share-amount">' + fmtMoney(akbar) + '</div>' +
+            '<div class="share-sub">Foiz ulushi (15%)</div>' +
+          '</div>' +
+          '<div class="share-box span-2">' +
+            '<div class="share-top"><span class="share-label">Bank tushumi</span><span class="share-pct">60%</span></div>' +
+            '<div class="share-amount">' + fmtMoney(bank) + '</div>' +
+            '<div class="share-sub">Fiksa berishdan oldingi Bank summasi (60%)</div>' +
+          '</div>' +
         '</div>' +
         '<div class="fixa-box">' +
-          '<div class="fixa-title">Oylik fiksa (1-variant: Bank tushumidan alohida)</div>' +
+          '<div class="fixa-title">Oylik fiksa hisobi (Bank tushumidan alohida: $500 + $500)</div>' +
           '<div class="stat-line"><span>Shukur oylik fiksa:</span><b>$500</b></div>' +
           '<div class="stat-line"><span>Akbar oylik fiksa:</span><b>$500</b></div>' +
-          '<div class="stat-line"><span>500$ + 500$ fiksa berilgandan keyin Bank qoldig\'i:</span><b style="color:' + (bankAfterFixa >= 0 ? '#0f5132' : '#b42318') + ';">' + fmtMoney(bankAfterFixa) + '</b></div>' +
+          '<div class="stat-line"><span>Jami oylik fiksa:</span><b>' + fmtMoney(totalFixa) + '</b></div>' +
+          '<div class="stat-line"><span>Fiksa ayrilgandan keyin Bank qoldig\'i:</span><b style="font-size:16px;color:' + (bankAfterFixa >= 0 ? '#0f5132' : '#b42318') + ';">' + fmtMoney(bankAfterFixa) + '</b></div>' +
         '</div>';
     }
 
