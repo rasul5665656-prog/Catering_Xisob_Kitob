@@ -141,7 +141,7 @@
       outline: none;
     }
     textarea.full-write {
-      min-height: 85px;
+      min-height: 76px;
       background: #fff;
       line-height: 1.5;
       resize: vertical;
@@ -154,6 +154,43 @@
     body.mode-prokat select:focus,
     body.mode-prokat textarea:focus {
       border-color: var(--prokat-2);
+    }
+
+    .usd-box {
+      background: var(--surface-soft);
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 10px;
+      margin-bottom: 10px;
+    }
+    .usd-box textarea {
+      margin-bottom: 8px;
+    }
+    .usd-foot {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .usd-inputs {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      width: 100%;
+      margin-bottom: 6px;
+    }
+    .usd-inputs input {
+      background: #fff;
+      padding: 8px 10px;
+      font-size: 13px;
+    }
+    .usd-calc-line {
+      font-size: 12px;
+      font-weight: 800;
+      color: var(--prokat);
+      text-align: right;
+      width: 100%;
     }
 
     .table-box {
@@ -203,7 +240,6 @@
       margin-bottom: 8px;
     }
     .sub-label { margin: 0; font-size: 12px; font-weight: 800; color: var(--brand); }
-    body.mode-prokat .sub-label { color: var(--prokat); }
 
     .cook-line {
       display: grid;
@@ -661,17 +697,6 @@
 
           <div class="row-2">
             <div class="field">
-              <label>Qaytarish sanasi</label>
-              <input type="date" id="p-returnDate" value="2026-12-11" />
-            </div>
-            <div class="field">
-              <label>Qaytarish vaqti</label>
-              <input type="time" id="p-returnTime" value="12:00" />
-            </div>
-          </div>
-
-          <div class="row-2">
-            <div class="field">
               <label>3) Ismi</label>
               <input type="text" id="p-clientName" placeholder="Mijoz ismi" />
             </div>
@@ -682,13 +707,27 @@
           </div>
 
           <div class="field">
-            <label>4) Stul soni va turi va narxi (Yozma)</label>
-            <textarea id="p-chairText" class="full-write" rows="3" placeholder="Masalan: 100 ta oq stul - har biri 15 000 so'm..."></textarea>
+            <label>4) Stul soni va turi va narxi (Yozma + $)</label>
+            <div class="usd-box">
+              <textarea id="p-chairText" class="full-write" rows="2" placeholder="Masalan: 100 ta oq stul..." oninput="pRecalc()"></textarea>
+              <div class="usd-inputs">
+                <input type="text" inputmode="numeric" id="p-chairQty" placeholder="Stul soni (ixtiyoriy)" oninput="pMoney(this)" />
+                <input type="text" inputmode="decimal" id="p-chairUsd" placeholder="Narxi $ (masalan: 2.5)" oninput="pUsd(this)" />
+              </div>
+              <div class="usd-calc-line" id="p-chairTotalText">Stul jami: $0</div>
+            </div>
           </div>
 
           <div class="field">
-            <label>5) Pasuda turi va soni va narxi (Yozma)</label>
-            <textarea id="p-dishText" class="full-write" rows="3" placeholder="Masalan: 120 ta tarelkalar, bokallar, vilkalar..."></textarea>
+            <label>5) Pasuda turi va soni va narxi (Yozma + $)</label>
+            <div class="usd-box">
+              <textarea id="p-dishText" class="full-write" rows="2" placeholder="Masalan: Tilla 24 ta..." oninput="pRecalc()"></textarea>
+              <div class="usd-inputs">
+                <input type="text" inputmode="numeric" id="p-dishQty" placeholder="Pasuda soni (masalan: 24)" oninput="pMoney(this)" />
+                <input type="text" inputmode="decimal" id="p-dishUsd" placeholder="Narxi $ (masalan: 1.5)" oninput="pUsd(this)" />
+              </div>
+              <div class="usd-calc-line" id="p-dishTotalText">Pasuda jami: $0</div>
+            </div>
           </div>
 
           <div class="table-box">
@@ -713,6 +752,7 @@
               <input type="text" inputmode="numeric" id="p-stolOynaRectCount" placeholder="Soni" oninput="pMoney(this)" />
               <input type="text" inputmode="numeric" id="p-stolOynaRectPrice" placeholder="Narxi" oninput="pMoney(this)" />
             </div>
+            <div class="usd-calc-line" style="margin-top:8px;" id="p-stolTotalText">Stollar jami: 0 so'm</div>
           </div>
 
           <div class="field">
@@ -747,6 +787,10 @@
             <h2 class="card-title">Prokat Xisob-Kitob Ulushlari</h2>
           </div>
 
+          <div class="metric-row">
+            <span>Stul &amp; Pasuda ($):</span>
+            <span id="p-usdSummaryText" style="font-weight:900;color:#1e3a8a;">$0</span>
+          </div>
           <div class="metric-row">
             <span>Dostavka xarajati:</span>
             <span class="num-exp" id="p-expTotalText">0 so'm</span>
@@ -827,10 +871,10 @@
   </main>
 
   <script>
-    var Z_DB_KEY = 'zakaz_banket_2026_12_10_v1';
-    var P_DB_KEY = 'prokat_banket_2026_12_10_v1';
-    var Z_SNAP_KEY = 'zakaz_banket_snap_2026_12_10_v1';
-    var P_SNAP_KEY = 'prokat_banket_snap_2026_12_10_v1';
+    var Z_DB_KEY = 'zakaz_banket_2026_12_10_v2';
+    var P_DB_KEY = 'prokat_banket_2026_12_10_v2';
+    var Z_SNAP_KEY = 'zakaz_banket_snap_2026_12_10_v2';
+    var P_SNAP_KEY = 'prokat_banket_snap_2026_12_10_v2';
     var zMem = [];
     var pMem = [];
     var zSnap = [];
@@ -851,6 +895,30 @@
     function toNum(v) {
       var d = onlyDigits(v);
       return d ? parseInt(d, 10) : 0;
+    }
+
+    function toUsdNum(v) {
+      var s = String(v || '').replace(',', '.').replace(/[^0-9.]/g, '');
+      var parts = s.split('.');
+      if (parts.length > 2) s = parts[0] + '.' + parts.slice(1).join('');
+      var n = parseFloat(s);
+      return isNaN(n) ? 0 : n;
+    }
+
+    function extractQtyFromText(txt) {
+      var m = String(txt || '').match(/(\d[\d\s]*)/);
+      return m ? toNum(m[1]) : 0;
+    }
+
+    function extractUsdFromText(txt) {
+      var m = String(txt || '').match(/\$\s*(\d+(?:[.,]\d+)?)/);
+      return m ? toUsdNum(m[1]) : 0;
+    }
+
+    function fmtUsd(n) {
+      var val = Number(n || 0);
+      var rounded = Math.round(val * 100) / 100;
+      return '$' + rounded.toLocaleString('en-US', { minimumFractionDigits: rounded % 1 === 0 ? 0 : 2, maximumFractionDigits: 2 });
     }
 
     function fmtInt(n) {
@@ -1303,7 +1371,34 @@
       pRecalc();
     }
 
+    function pUsd(el) {
+      if (!el) return;
+      var s = String(el.value || '').replace(',', '.').replace(/[^0-9.]/g, '');
+      var parts = s.split('.');
+      if (parts.length > 2) s = parts[0] + '.' + parts.slice(1).join('');
+      if (el.value !== s) el.value = s;
+      pRecalc();
+    }
+
     function pRecalc() {
+      var chairText = String(document.getElementById('p-chairText').value || '').trim();
+      var chairQtyInp = toNum(document.getElementById('p-chairQty').value);
+      var chairQty = chairQtyInp > 0 ? chairQtyInp : extractQtyFromText(chairText);
+      var chairUsdInp = toUsdNum(document.getElementById('p-chairUsd').value);
+      var chairUsd = chairUsdInp > 0 ? chairUsdInp : extractUsdFromText(chairText);
+      var chairTotalUsd = (chairQty > 0 ? chairQty : 1) * chairUsd;
+      if (chairQty === 0 && chairUsd === 0) chairTotalUsd = 0;
+
+      var dishText = String(document.getElementById('p-dishText').value || '').trim();
+      var dishQtyInp = toNum(document.getElementById('p-dishQty').value);
+      var dishQty = dishQtyInp > 0 ? dishQtyInp : extractQtyFromText(dishText);
+      var dishUsdInp = toUsdNum(document.getElementById('p-dishUsd').value);
+      var dishUsd = dishUsdInp > 0 ? dishUsdInp : extractUsdFromText(dishText);
+      var dishTotalUsd = (dishQty > 0 ? dishQty : 1) * dishUsd;
+      if (dishQty === 0 && dishUsd === 0) dishTotalUsd = 0;
+
+      var totalUsd = chairTotalUsd + dishTotalUsd;
+
       var stolOddiyCount = toNum(document.getElementById('p-stolOddiyCount').value);
       var stolOddiyPrice = toNum(document.getElementById('p-stolOddiyPrice').value);
       var stolOddiyRectCount = toNum(document.getElementById('p-stolOddiyRectCount').value);
@@ -1333,6 +1428,13 @@
       var exson = base * 0.02;
       var bank = base * 0.60;
 
+      document.getElementById('p-chairTotalText').textContent =
+        'Stul jami: ' + fmtUsd(chairTotalUsd) + (chairQty > 0 ? ' (' + fmtInt(chairQty) + ' ta)' : '');
+      document.getElementById('p-dishTotalText').textContent =
+        'Pasuda jami: ' + fmtUsd(dishTotalUsd) + (dishQty > 0 ? ' (' + fmtInt(dishQty) + ' ta)' : '');
+      document.getElementById('p-stolTotalText').textContent = 'Stollar jami: ' + fmtSum(stolSum);
+      document.getElementById('p-usdSummaryText').textContent = fmtUsd(totalUsd);
+
       document.getElementById('p-expTotalText').textContent = fmtSum(delivery);
       var pEl = document.getElementById('p-profitTotalText');
       pEl.textContent = fmtSum(profit);
@@ -1346,6 +1448,15 @@
       document.getElementById('p-shareBankText').textContent = fmtSum(bank);
 
       return {
+        chairText: chairText,
+        chairQty: chairQty,
+        chairUsd: chairUsd,
+        chairTotalUsd: chairTotalUsd,
+        dishText: dishText,
+        dishQty: dishQty,
+        dishUsd: dishUsd,
+        dishTotalUsd: dishTotalUsd,
+        totalUsd: totalUsd,
         stolOddiyCount: stolOddiyCount, stolOddiyPrice: stolOddiyPrice,
         stolOddiyRectCount: stolOddiyRectCount, stolOddiyRectPrice: stolOddiyRectPrice,
         stolOynaCount: stolOynaCount, stolOynaPrice: stolOynaPrice,
@@ -1372,7 +1483,11 @@
       document.getElementById('p-clientName').value = '';
       document.getElementById('p-clientPhone').value = '';
       document.getElementById('p-chairText').value = '';
+      document.getElementById('p-chairQty').value = '';
+      document.getElementById('p-chairUsd').value = '';
       document.getElementById('p-dishText').value = '';
+      document.getElementById('p-dishQty').value = '';
+      document.getElementById('p-dishUsd').value = '';
       document.getElementById('p-stolOddiyCount').value = '';
       document.getElementById('p-stolOddiyPrice').value = '';
       document.getElementById('p-stolOddiyRectCount').value = '';
@@ -1397,12 +1512,17 @@
         prokatType: document.getElementById('p-prokatType').value,
         eventDate: document.getElementById('p-eventDate').value || '2026-12-10',
         eventTime: document.getElementById('p-eventTime').value || '',
-        returnDate: document.getElementById('p-returnDate').value || '',
-        returnTime: document.getElementById('p-returnTime').value || '',
         clientName: String(document.getElementById('p-clientName').value || '').trim() || 'Nomsiz mijoz',
         clientPhone: String(document.getElementById('p-clientPhone').value || '').trim(),
-        chairText: String(document.getElementById('p-chairText').value || '').trim(),
-        dishText: String(document.getElementById('p-dishText').value || '').trim(),
+        chairText: c.chairText,
+        chairQty: c.chairQty,
+        chairUsd: c.chairUsd,
+        chairTotalUsd: c.chairTotalUsd,
+        dishText: c.dishText,
+        dishQty: c.dishQty,
+        dishUsd: c.dishUsd,
+        dishTotalUsd: c.dishTotalUsd,
+        totalUsd: c.totalUsd,
         stolOddiyCount: c.stolOddiyCount, stolOddiyPrice: c.stolOddiyPrice,
         stolOddiyRectCount: c.stolOddiyRectCount, stolOddiyRectPrice: c.stolOddiyRectPrice,
         stolOynaCount: c.stolOynaCount, stolOynaPrice: c.stolOynaPrice,
@@ -1452,12 +1572,14 @@
       document.getElementById('p-prokatType').value = o.prokatType || 'Osh';
       document.getElementById('p-eventDate').value = o.eventDate || '';
       document.getElementById('p-eventTime').value = o.eventTime || '12:00';
-      document.getElementById('p-returnDate').value = o.returnDate || '';
-      document.getElementById('p-returnTime').value = o.returnTime || '12:00';
       document.getElementById('p-clientName').value = o.clientName || '';
       document.getElementById('p-clientPhone').value = o.clientPhone || '';
       document.getElementById('p-chairText').value = o.chairText || '';
+      document.getElementById('p-chairQty').value = o.chairQty ? fmtInt(o.chairQty) : '';
+      document.getElementById('p-chairUsd').value = o.chairUsd ? String(o.chairUsd) : '';
       document.getElementById('p-dishText').value = o.dishText || '';
+      document.getElementById('p-dishQty').value = o.dishQty ? fmtInt(o.dishQty) : '';
+      document.getElementById('p-dishUsd').value = o.dishUsd ? String(o.dishUsd) : '';
       document.getElementById('p-stolOddiyCount').value = o.stolOddiyCount ? fmtInt(o.stolOddiyCount) : '';
       document.getElementById('p-stolOddiyPrice').value = o.stolOddiyPrice ? fmtInt(o.stolOddiyPrice) : '';
       document.getElementById('p-stolOddiyRectCount').value = o.stolOddiyRectCount ? fmtInt(o.stolOddiyRectCount) : '';
@@ -1494,7 +1616,7 @@
             '<div>' +
               '<div class="order-title">' + esc(o.clientName) + ' — ' + esc(o.prokatType || 'Prokat') + '</div>' +
               '<div class="order-sub">' +
-                'Sana: <b>' + esc(o.eventDate) + '</b> (' + esc(o.eventTime || '-') + ') → Qaytarish: <b>' + esc(o.returnDate || '-') + '</b> (' + esc(o.returnTime || '-') + ')<br/>' +
+                'Sana: <b>' + esc(o.eventDate) + '</b> (' + esc(o.eventTime || '-') + ') | Stul &amp; Pasuda: <b>' + fmtUsd(o.totalUsd || 0) + '</b><br/>' +
                 'Tel: ' + esc(o.clientPhone || '-') + ' | Zaklad: <b>' + fmtSum(o.deposit) + '</b> | Qoldiq: <b>' + fmtSum(rem) + '</b>' +
               '</div>' +
             '</div>' +
@@ -1506,9 +1628,9 @@
             '<div>Sof foyda:<br/><b style="color:#1e3a8a">' + fmtSum(o.netProfit) + '</b></div>' +
           '</div>' +
           '<div id="p-drawer-' + esc(o.id) + '" class="detail-drawer">' +
-            '<b>Stul:</b> ' + esc(o.chairText || 'Kiritilmagan') + '\n' +
-            '<b>Pasuda:</b> ' + esc(o.dishText || 'Kiritilmagan') + '\n' +
-            '<b>Stol:</b> ' + esc(stolSummaryText(o)) + '\n' +
+            '<b>Stul:</b> ' + esc(o.chairText || 'Kiritilmagan') + ' (' + fmtInt(o.chairQty || 0) + ' ta, ' + fmtUsd(o.chairUsd || 0) + '/ta → <b>' + fmtUsd(o.chairTotalUsd || 0) + '</b>)\n' +
+            '<b>Pasuda:</b> ' + esc(o.dishText || 'Kiritilmagan') + ' (' + fmtInt(o.dishQty || 0) + ' ta, ' + fmtUsd(o.dishUsd || 0) + '/ta → <b>' + fmtUsd(o.dishTotalUsd || 0) + '</b>)\n' +
+            '<b>Stol:</b> ' + esc(stolSummaryText(o)) + ' (Jami: ' + fmtSum(o.stolSum || 0) + ')\n' +
             '<b>Menu:</b> ' + esc(o.menuText || 'Kiritilmagan') + '\n' +
             '<b>Ulushlar:</b> Reklama(5%) ' + fmtSum(o.reklama) + ' • Shukur(18%) ' + fmtSum(o.shukur) + ' • Akbar(15%) ' + fmtSum(o.akbar) + ' • Exson(2%) ' + fmtSum(o.exson) + ' • Bank(60%) ' + fmtSum(o.bank) +
             (o.note ? '\n<b>Prokat izoh:</b> ' + esc(o.note) : '') +
@@ -1545,11 +1667,12 @@
     function pRenderStats() {
       var ym = document.getElementById('p-monthPicker').value;
       var all = readDb('prokat');
-      var count = 0, income = 0, expense = 0, profit = 0, reklama = 0, shukur = 0, akbar = 0, exson = 0, bank = 0;
+      var count = 0, usdSum = 0, income = 0, expense = 0, profit = 0, reklama = 0, shukur = 0, akbar = 0, exson = 0, bank = 0;
       for (var i = 0; i < all.length; i++) {
         var o = all[i];
         if (!ym || String(o.eventDate || '').indexOf(ym) === 0) {
           count++;
+          usdSum += Number(o.totalUsd || 0);
           income += (o.agreed || 0);
           expense += (o.delivery || 0);
           profit += (o.netProfit || 0);
@@ -1562,6 +1685,7 @@
       }
       document.getElementById('p-monthlyReportBox').innerHTML =
         '<div class="metric-row"><span>Prokatlar soni:</span><b>' + count + ' ta</b></div>' +
+        '<div class="metric-row"><span>Stul &amp; Pasuda ($):</span><b>' + fmtUsd(usdSum) + '</b></div>' +
         '<div class="metric-row"><span>Jami kelishilgan tushum:</span><b>' + fmtSum(income) + '</b></div>' +
         '<div class="metric-row"><span>Jami dostavka:</span><b class="num-exp">' + fmtSum(expense) + '</b></div>' +
         '<div class="metric-row"><span>Jami sof foyda:</span><b class="' + (profit >= 0 ? 'num-ok' : 'num-bad') + '">' + fmtSum(profit) + '</b></div>' +
