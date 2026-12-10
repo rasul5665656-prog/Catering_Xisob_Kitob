@@ -366,7 +366,7 @@
         <div class="row-2">
           <div class="field">
             <label>Mehmonlar soni</label>
-            <input type="text" inputmode="numeric" id="guestsInput" placeholder="0" oninput="moneyChange(this)" />
+            <input type="text" inputmode="numeric" id="guestsInput" placeholder="0" oninput="numOnlyChange(this)" />
           </div>
           <div class="field">
             <label>Buyurtma holati</label>
@@ -381,11 +381,11 @@
         <div class="row-2">
           <div class="field">
             <label>Kelishilgan summa</label>
-            <input type="text" inputmode="numeric" id="agreedInput" placeholder="0" oninput="moneyChange(this)" />
+            <input type="text" inputmode="numeric" id="agreedInput" placeholder="0" oninput="numOnlyChange(this)" />
           </div>
           <div class="field">
             <label>Zaklad (olingan pul)</label>
-            <input type="text" inputmode="numeric" id="depositInput" placeholder="0" oninput="moneyChange(this)" />
+            <input type="text" inputmode="numeric" id="depositInput" placeholder="0" oninput="numOnlyChange(this)" />
           </div>
         </div>
 
@@ -406,7 +406,7 @@
 
         <div class="field">
           <label>Bozorlik xarajati</label>
-          <input type="text" inputmode="numeric" id="groceryInput" placeholder="0" oninput="moneyChange(this)" />
+          <input type="text" inputmode="numeric" id="groceryInput" placeholder="0" oninput="numOnlyChange(this)" />
         </div>
 
         <div class="sub-box">
@@ -421,22 +421,22 @@
         <div class="row-2">
           <div class="field">
             <label>Ofitsant xizmati</label>
-            <input type="text" inputmode="numeric" id="waiterInput" placeholder="0" oninput="moneyChange(this)" />
+            <input type="text" inputmode="numeric" id="waiterInput" placeholder="0" oninput="numOnlyChange(this)" />
           </div>
           <div class="field">
             <label>Moyka xizmati</label>
-            <input type="text" inputmode="numeric" id="dishwashInput" placeholder="0" oninput="moneyChange(this)" />
+            <input type="text" inputmode="numeric" id="dishwashInput" placeholder="0" oninput="numOnlyChange(this)" />
           </div>
         </div>
 
         <div class="row-2">
           <div class="field">
             <label>Dostavka xizmati</label>
-            <input type="text" inputmode="numeric" id="deliveryInput" placeholder="0" oninput="moneyChange(this)" />
+            <input type="text" inputmode="numeric" id="deliveryInput" placeholder="0" oninput="numOnlyChange(this)" />
           </div>
           <div class="field">
             <label>Prokat ijarasi va summa</label>
-            <input type="text" inputmode="numeric" id="rentalInput" placeholder="0" oninput="moneyChange(this)" />
+            <input type="text" inputmode="numeric" id="rentalInput" placeholder="0" oninput="numOnlyChange(this)" />
           </div>
         </div>
 
@@ -566,10 +566,13 @@
         .split('"').join('&quot;');
     }
 
-    function moneyChange(el) {
+    function numOnlyChange(el) {
       if (!el) return;
       var d = onlyDigits(el.value);
-      el.value = d ? fmtInt(parseInt(d, 10)) : '';
+      var formatted = d ? fmtInt(parseInt(d, 10)) : '';
+      if (el.value !== formatted) {
+        el.value = formatted;
+      }
       recalcForm();
     }
 
@@ -616,14 +619,14 @@
       qtyInp.setAttribute('inputmode', 'numeric');
       qtyInp.placeholder = 'Soni';
       qtyInp.value = qty && qty > 0 ? fmtInt(qty) : '';
-      qtyInp.oninput = function() { moneyChange(this); };
+      qtyInp.oninput = function() { numOnlyChange(this); };
 
       var sumInp = document.createElement('input');
       sumInp.type = 'text';
       sumInp.setAttribute('inputmode', 'numeric');
       sumInp.placeholder = 'Summa';
       sumInp.value = amount && amount > 0 ? fmtInt(amount) : '';
-      sumInp.oninput = function() { moneyChange(this); };
+      sumInp.oninput = function() { numOnlyChange(this); };
 
       var delBtn = document.createElement('button');
       delBtn.type = 'button';
@@ -676,7 +679,7 @@
       sumInp.setAttribute('inputmode', 'numeric');
       sumInp.placeholder = 'Summa';
       sumInp.value = amount && amount > 0 ? fmtInt(amount) : '';
-      sumInp.oninput = function() { moneyChange(this); };
+      sumInp.oninput = function() { numOnlyChange(this); };
 
       var delBtn = document.createElement('button');
       delBtn.type = 'button';
@@ -803,6 +806,8 @@
       document.getElementById('noteInput').value = '';
       document.getElementById('menuItemsContainer').innerHTML = '';
       document.getElementById('cooksContainer').innerHTML = '';
+      addMenuBand('', 0, 0);
+      addCook('', 0);
       recalcForm();
     }
 
@@ -893,68 +898,6 @@
         for (var m = 0; m < o.menuBands.length; m++) {
           addMenuBand(o.menuBands[m].name, o.menuBands[m].qty, o.menuBands[m].amount);
         }
+      } else {
+        addMenuBand('', 0, 0);
       }
-
-      document.getElementById('cooksContainer').innerHTML = '';
-      if (o.cooks && o.cooks.length) {
-        for (var j = 0; j < o.cooks.length; j++) {
-          addCook(o.cooks[j].name, o.cooks[j].amount);
-        }
-      }
-
-      recalcForm();
-      showTab('form');
-    }
-
-    function toggleDrawer(id) {
-      var el = document.getElementById('drawer-' + id);
-      if (el) {
-        el.className = el.className.indexOf('open') > -1 ? 'detail-drawer' : 'detail-drawer open';
-      }
-    }
-
-    function toggleArchive(id) {
-      var list = readOrders().slice(0);
-      for (var i = 0; i < list.length; i++) {
-        if (list[i].id === id) list[i].archived = !list[i].archived;
-      }
-      writeOrders(list);
-      renderOrdersList();
-      renderArchiveList();
-    }
-
-    function removeRecord(id) {
-      var list = readOrders();
-      var next = [];
-      for (var i = 0; i < list.length; i++) {
-        if (list[i].id !== id) next.push(list[i]);
-      }
-      writeOrders(next);
-      renderOrdersList();
-      renderArchiveList();
-    }
-
-    function cardHtml(o, isArch) {
-      var rem = (o.agreed || 0) - (o.deposit || 0);
-      var menuStr = 'Kiritilmagan';
-      if (o.menuBands && o.menuBands.length) {
-        var mArr = [];
-        for (var m = 0; m < o.menuBands.length; m++) {
-          mArr.push(esc(o.menuBands[m].name) + (o.menuBands[m].qty ? ' (' + o.menuBands[m].qty + ')' : '') + ': ' + fmtSum(o.menuBands[m].amount));
-        }
-        menuStr = mArr.join(', ');
-      }
-
-      var cooksStr = 'Kiritilmagan';
-      if (o.cooks && o.cooks.length) {
-        var arr = [];
-        for (var i = 0; i < o.cooks.length; i++) {
-          arr.push(esc(o.cooks[i].name) + ': ' + fmtSum(o.cooks[i].amount));
-        }
-        cooksStr = arr.join(', ');
-      }
-
-      return (
-        '<article class="order-item">' +
-          '<div class="order-head">' +
-            '
