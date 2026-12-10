@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>Zakaz Banket &amp; Prokat Banket ($)</title>
+  <title>Zakaz Banket (so'm) &amp; Prokat Banket ($)</title>
   <style>
     :root {
       --bg: #eef3f0;
@@ -242,7 +242,6 @@
       margin-bottom: 8px;
     }
     .sub-label { margin: 0; font-size: 12px; font-weight: 800; color: var(--brand); }
-    .sub-label.broken-label { color: var(--danger); }
 
     .cook-line {
       display: grid;
@@ -458,7 +457,7 @@
   <header class="header">
     <div class="header-inner">
       <div class="page-switcher">
-        <button type="button" id="pageBtn-zakaz" class="page-btn active" onclick="switchPage('zakaz')">Zakaz Banket ($)</button>
+        <button type="button" id="pageBtn-zakaz" class="page-btn active" onclick="switchPage('zakaz')">Zakaz Banket (so'm)</button>
         <button type="button" id="pageBtn-prokat" class="page-btn" onclick="switchPage('prokat')">Prokat Banket ($)</button>
       </div>
       <nav class="tabs">
@@ -471,12 +470,12 @@
   </header>
 
   <main class="wrap">
-    <!-- ==================== 1-SAHIFA: ZAKAZ BANKET ==================== -->
+    <!-- ==================== 1-SAHIFA: ZAKAZ BANKET (SO'M) ==================== -->
     <div id="page-zakaz" class="page-view active">
       <section id="z-panel-form" class="panel active">
         <div class="card">
           <div class="card-head">
-            <h2 class="card-title" id="z-formTitle">Zakaz Banket — 1) Tadbir, Menu va Mijoz</h2>
+            <h2 class="card-title" id="z-formTitle">Zakaz Banket — 1) Tadbir, Menu va Mijoz (so'm)</h2>
             <button type="button" class="btn-mini" style="background:#64748b;" onclick="zClearForm()">Tozalash</button>
           </div>
 
@@ -544,12 +543,12 @@
 
           <div class="row-2">
             <div class="field">
-              <label>Kelishilgan summa ($)</label>
-              <input type="text" inputmode="decimal" id="z-agreedInput" placeholder="$0" oninput="zUsd(this)" />
+              <label>Kelishilgan summa (so'm)</label>
+              <input type="text" inputmode="numeric" id="z-agreedInput" placeholder="0 so'm" oninput="zMoney(this)" />
             </div>
             <div class="field">
-              <label>Zaklad olingan summa ($)</label>
-              <input type="text" inputmode="decimal" id="z-depositInput" placeholder="$0" oninput="zUsd(this)" />
+              <label>Zaklad olingan summa (so'm)</label>
+              <input type="text" inputmode="numeric" id="z-depositInput" placeholder="0 so'm" oninput="zMoney(this)" />
             </div>
           </div>
 
@@ -561,42 +560,42 @@
 
         <div class="card">
           <div class="card-head">
-            <h2 class="card-title">Zakaz Banket — 2) Xarajatlar ($)</h2>
+            <h2 class="card-title">Zakaz Banket — 2) Xarajatlar (so'm)</h2>
           </div>
 
           <div class="field">
-            <label>Bozorlik xarajatlari ($)</label>
-            <input type="text" inputmode="decimal" id="z-groceryInput" placeholder="$0" oninput="zUsd(this)" />
+            <label>Bozorlik xarajatlari (so'm)</label>
+            <input type="text" inputmode="numeric" id="z-groceryInput" placeholder="0 so'm" oninput="zMoney(this)" />
           </div>
 
           <div class="sub-box">
             <div class="sub-top">
-              <label class="sub-label">Oshpaz xizmati ismi va summasi ($)</label>
+              <label class="sub-label">Oshpaz xizmati ismi va summasi (so'm)</label>
               <button type="button" class="btn-mini" onclick="zAddCook('', 0)">+ Oshpaz</button>
             </div>
             <div id="z-cooksContainer"></div>
-            <div class="sub-sum">Oshpazlar jami: <span id="z-cooksTotalText">$0</span></div>
+            <div class="sub-sum">Oshpazlar jami: <span id="z-cooksTotalText">0 so'm</span></div>
           </div>
 
           <div class="row-2">
             <div class="field">
-              <label>Ofitsant xizmati ($)</label>
-              <input type="text" inputmode="decimal" id="z-waiterInput" placeholder="$0" oninput="zUsd(this)" />
+              <label>Ofitsant xizmati (so'm)</label>
+              <input type="text" inputmode="numeric" id="z-waiterInput" placeholder="0 so'm" oninput="zMoney(this)" />
             </div>
             <div class="field">
-              <label>Moyka xizmati ($)</label>
-              <input type="text" inputmode="decimal" id="z-dishwashInput" placeholder="$0" oninput="zUsd(this)" />
+              <label>Moyka xizmati (so'm)</label>
+              <input type="text" inputmode="numeric" id="z-dishwashInput" placeholder="0 so'm" oninput="zMoney(this)" />
             </div>
           </div>
 
           <div class="row-2">
             <div class="field">
-              <label>Dostavka xizmati ($)</label>
-              <input type="text" inputmode="decimal" id="z-deliveryInput" placeholder="$0" oninput="zUsd(this)" />
+              <label>Dostavka xizmati (so'm)</label>
+              <input type="text" inputmode="numeric" id="z-deliveryInput" placeholder="0 so'm" oninput="zMoney(this)" />
             </div>
             <div class="field">
-              <label>Prokat ijarasi va summasi ($)</label>
-              <input type="text" inputmode="decimal" id="z-rentalInput" placeholder="$0" oninput="zUsd(this)" />
+              <label>Prokat ijarasi va summasi (so'm)</label>
+              <input type="text" inputmode="numeric" id="z-rentalInput" placeholder="0 so'm" oninput="zMoney(this)" />
             </div>
           </div>
 
@@ -608,38 +607,38 @@
 
         <div class="card summary-card">
           <div class="card-head">
-            <h2 class="card-title">Zakaz Banket — Foyda Ulushlari ($)</h2>
+            <h2 class="card-title">Zakaz Banket — Foyda Ulushlari (so'm)</h2>
           </div>
 
           <div class="metric-row">
             <span>Jami xarajatlar:</span>
-            <span class="num-exp" id="z-expTotalText">$0</span>
+            <span class="num-exp" id="z-expTotalText">0 so'm</span>
           </div>
           <div class="metric-row">
             <span>Sof foyda:</span>
-            <span class="num-ok" id="z-profitTotalText">$0</span>
+            <span class="num-ok" id="z-profitTotalText">0 so'm</span>
           </div>
           <div class="metric-row">
             <span>Qoldiq to'lov:</span>
-            <span id="z-remainText">$0</span>
+            <span id="z-remainText">0 so'm</span>
           </div>
 
           <div class="shares-grid">
             <div class="share-item">
               <div class="share-name">Ehson (5%)</div>
-              <div class="share-val" id="z-shareCharityText">$0</div>
+              <div class="share-val" id="z-shareCharityText">0 so'm</div>
             </div>
             <div class="share-item">
               <div class="share-name">Reklama (5%)</div>
-              <div class="share-val" id="z-shareAdsText">$0</div>
+              <div class="share-val" id="z-shareAdsText">0 so'm</div>
             </div>
             <div class="share-item">
               <div class="share-name">Bank (70%)</div>
-              <div class="share-val" id="z-shareBankText">$0</div>
+              <div class="share-val" id="z-shareBankText">0 so'm</div>
             </div>
             <div class="share-item">
               <div class="share-name">MR 20%</div>
-              <div class="share-val" id="z-sharePartnersText">$0</div>
+              <div class="share-val" id="z-sharePartnersText">0 so'm</div>
             </div>
           </div>
 
@@ -658,7 +657,7 @@
       <section id="z-panel-stats" class="panel">
         <div class="card">
           <div class="card-head">
-            <h2 class="card-title">Zakaz Banket — 1 Oylik Tahlil ($)</h2>
+            <h2 class="card-title">Zakaz Banket — 1 Oylik Tahlil (so'm)</h2>
           </div>
           <div class="field">
             <label>Oyni tanlang (bo'sh bo'lsa barchasi)</label>
@@ -683,7 +682,7 @@
       </section>
     </div>
 
-    <!-- ==================== 2-SAHIFA: PROKAT BANKET ==================== -->
+    <!-- ==================== 2-SAHIFA: PROKAT BANKET ($) ==================== -->
     <div id="page-prokat" class="page-view">
       <section id="p-panel-form" class="panel active">
         <div class="card">
@@ -732,7 +731,7 @@
             <div class="usd-box">
               <textarea id="p-chairText" class="full-write" rows="2" placeholder="Masalan: 100 ta oq stul..." oninput="pRecalc()"></textarea>
               <div class="usd-inputs">
-                <input type="text" inputmode="numeric" id="p-chairQty" placeholder="Stul soni (ixtiyoriy)" oninput="pQty(this)" />
+                <input type="text" inputmode="numeric" id="p-chairQty" placeholder="Stul soni" oninput="pQty(this)" />
                 <input type="text" inputmode="decimal" id="p-chairUsd" placeholder="Narxi $ (masalan: 2.5)" oninput="pUsd(this)" />
               </div>
               <div class="usd-calc-line" id="p-chairTotalText">Stul jami: $0</div>
@@ -904,9 +903,9 @@
   </main>
 
   <script>
-    var Z_DB_KEY = 'zakaz_banket_usd_2026_12_10_v1';
+    var Z_DB_KEY = 'zakaz_banket_uzs_2026_12_10_v1';
     var P_DB_KEY = 'prokat_banket_usd_2026_12_10_v1';
-    var Z_SNAP_KEY = 'zakaz_banket_usd_snap_2026_12_10_v1';
+    var Z_SNAP_KEY = 'zakaz_banket_uzs_snap_2026_12_10_v1';
     var P_SNAP_KEY = 'prokat_banket_usd_snap_2026_12_10_v1';
     var zMem = [];
     var pMem = [];
@@ -935,7 +934,7 @@
       var parts = s.split('.');
       if (parts.length > 2) s = parts[0] + '.' + parts.slice(1).join('');
       var n = parseFloat(s);
-      return isNaN(n) ? 0 : n;
+      return isNaN(n) ? 0 : Math.round(n * 100) / 100;
     }
 
     function extractQtyFromText(txt) {
@@ -961,6 +960,10 @@
         if (cnt % 3 === 0 && i > 0) out = ' ' + out;
       }
       return (neg ? '-' : '') + out;
+    }
+
+    function fmtUzs(n) {
+      return fmtInt(n) + " so'm";
     }
 
     function fmtUsd(n) {
@@ -1102,7 +1105,7 @@
       window.scrollTo(0, 0);
     }
 
-    /* ---------------- ZAKAZ BANKET LOGIKASI ($) ---------------- */
+    /* ---------------- ZAKAZ BANKET LOGIKASI (SO'M) ---------------- */
     function zQty(el) {
       if (!el) return;
       var d = onlyDigits(el.value);
@@ -1111,12 +1114,11 @@
       zRecalc();
     }
 
-    function zUsd(el) {
+    function zMoney(el) {
       if (!el) return;
-      var s = String(el.value || '').replace(',', '.').replace(/[^0-9.]/g, '');
-      var parts = s.split('.');
-      if (parts.length > 2) s = parts[0] + '.' + parts.slice(1).join('');
-      if (el.value !== s) el.value = s;
+      var d = onlyDigits(el.value);
+      var f = d ? fmtInt(parseInt(d, 10)) : '';
+      if (el.value !== f) el.value = f;
       zRecalc();
     }
 
@@ -1132,10 +1134,10 @@
 
       var inp2 = document.createElement('input');
       inp2.type = 'text';
-      inp2.inputMode = 'decimal';
-      inp2.placeholder = 'Summa $';
-      inp2.value = amount && Number(amount) > 0 ? String(amount) : '';
-      inp2.oninput = function() { zUsd(this); };
+      inp2.inputMode = 'numeric';
+      inp2.placeholder = "Summa so'm";
+      inp2.value = amount && toInt(amount) > 0 ? fmtInt(toInt(amount)) : '';
+      inp2.oninput = function() { zMoney(this); };
 
       var del = document.createElement('button');
       del.type = 'button';
@@ -1159,7 +1161,7 @@
       for (var i = 0; i < rows.length; i++) {
         var ins = rows[i].getElementsByTagName('input');
         var nm = ins[0] ? String(ins[0].value || '').trim() : '';
-        var am = ins[1] ? toUsd(ins[1].value) : 0;
+        var am = ins[1] ? toInt(ins[1].value) : 0;
         if (nm || am > 0) {
           list.push({ name: nm || 'Oshpaz', amount: am });
           sum += am;
@@ -1169,45 +1171,48 @@
     }
 
     function zRecalc() {
-      var agreed = toUsd(document.getElementById('z-agreedInput').value);
-      var deposit = toUsd(document.getElementById('z-depositInput').value);
-      var grocery = toUsd(document.getElementById('z-groceryInput').value);
-      var waiter = toUsd(document.getElementById('z-waiterInput').value);
-      var dishwash = toUsd(document.getElementById('z-dishwashInput').value);
-      var delivery = toUsd(document.getElementById('z-deliveryInput').value);
-      var rental = toUsd(document.getElementById('z-rentalInput').value);
+      var agreed = toInt(document.getElementById('z-agreedInput').value);
+      var deposit = toInt(document.getElementById('z-depositInput').value);
+      var grocery = toInt(document.getElementById('z-groceryInput').value);
+      var waiter = toInt(document.getElementById('z-waiterInput').value);
+      var dishwash = toInt(document.getElementById('z-dishwashInput').value);
+      var delivery = toInt(document.getElementById('z-deliveryInput').value);
+      var rental = toInt(document.getElementById('z-rentalInput').value);
 
       var c = zCollectCooks();
-      document.getElementById('z-cooksTotalText').textContent = fmtUsd(c.sum);
+      document.getElementById('z-cooksTotalText').textContent = fmtUzs(c.sum);
 
       var exp = grocery + c.sum + waiter + dishwash + delivery + rental;
       var profit = agreed - exp;
       var remain = agreed - deposit;
       var base = profit > 0 ? profit : 0;
 
-      document.getElementById('z-expTotalText').textContent = fmtUsd(exp);
+      document.getElementById('z-expTotalText').textContent = fmtUzs(exp);
       var pEl = document.getElementById('z-profitTotalText');
-      pEl.textContent = fmtUsd(profit);
+      pEl.textContent = fmtUzs(profit);
       pEl.className = profit >= 0 ? 'num-ok' : 'num-bad';
 
-      document.getElementById('z-remainText').textContent = fmtUsd(remain);
-      document.getElementById('z-shareCharityText').textContent = fmtUsd(base * 0.05);
-      document.getElementById('z-shareAdsText').textContent = fmtUsd(base * 0.05);
-      document.getElementById('z-shareBankText').textContent = fmtUsd(base * 0.70);
-      document.getElementById('z-sharePartnersText').textContent = fmtUsd(base * 0.20);
+      document.getElementById('z-remainText').textContent = fmtUzs(remain);
+      document.getElementById('z-shareCharityText').textContent = fmtUzs(Math.round(base * 0.05));
+      document.getElementById('z-shareAdsText').textContent = fmtUzs(Math.round(base * 0.05));
+      document.getElementById('z-shareBankText').textContent = fmtUzs(Math.round(base * 0.70));
+      document.getElementById('z-sharePartnersText').textContent = fmtUzs(Math.round(base * 0.20));
 
       return {
         agreed: agreed, deposit: deposit, remain: remain,
         grocery: grocery, cooks: c.list, cooksTotal: c.sum,
         waiter: waiter, dishwash: dishwash, delivery: delivery, rental: rental,
         expenseTotal: exp, netProfit: profit,
-        charity: base * 0.05, ads: base * 0.05, bank: base * 0.70, partners: base * 0.20
+        charity: Math.round(base * 0.05),
+        ads: Math.round(base * 0.05),
+        bank: Math.round(base * 0.70),
+        partners: Math.round(base * 0.20)
       };
     }
 
     function zClearForm() {
       document.getElementById('z-recordId').value = '';
-      document.getElementById('z-formTitle').textContent = 'Zakaz Banket — 1) Tadbir, Menu va Mijoz';
+      document.getElementById('z-formTitle').textContent = "Zakaz Banket — 1) Tadbir, Menu va Mijoz (so'm)";
       document.getElementById('z-statusInput').value = 'Zakaz olindi';
       document.getElementById('z-clientName').value = '';
       document.getElementById('z-clientPhone').value = '';
@@ -1284,14 +1289,14 @@
       var st = o.status || 'Zakaz olindi';
       if (st !== 'Zakaz olindi' && st !== 'Zakaz tugatildi' && st !== 'Zakaz bekor qilindi') st = 'Zakaz olindi';
       document.getElementById('z-statusInput').value = st;
-      document.getElementById('z-agreedInput').value = o.agreed ? String(o.agreed) : '';
-      document.getElementById('z-depositInput').value = o.deposit ? String(o.deposit) : '';
+      document.getElementById('z-agreedInput').value = o.agreed ? fmtInt(o.agreed) : '';
+      document.getElementById('z-depositInput').value = o.deposit ? fmtInt(o.deposit) : '';
       document.getElementById('z-menuText').value = o.menuText || '';
-      document.getElementById('z-groceryInput').value = o.grocery ? String(o.grocery) : '';
-      document.getElementById('z-waiterInput').value = o.waiter ? String(o.waiter) : '';
-      document.getElementById('z-dishwashInput').value = o.dishwash ? String(o.dishwash) : '';
-      document.getElementById('z-deliveryInput').value = o.delivery ? String(o.delivery) : '';
-      document.getElementById('z-rentalInput').value = o.rental ? String(o.rental) : '';
+      document.getElementById('z-groceryInput').value = o.grocery ? fmtInt(o.grocery) : '';
+      document.getElementById('z-waiterInput').value = o.waiter ? fmtInt(o.waiter) : '';
+      document.getElementById('z-dishwashInput').value = o.dishwash ? fmtInt(o.dishwash) : '';
+      document.getElementById('z-deliveryInput').value = o.delivery ? fmtInt(o.delivery) : '';
+      document.getElementById('z-rentalInput').value = o.rental ? fmtInt(o.rental) : '';
       document.getElementById('z-noteInput').value = o.note || '';
 
       document.getElementById('z-cooksContainer').innerHTML = '';
@@ -1308,12 +1313,12 @@
     }
 
     function zCardHtml(o, isArch) {
-      var rem = Number(o.agreed || 0) - Number(o.deposit || 0);
+      var rem = toInt(o.agreed) - toInt(o.deposit);
       var cooksStr = 'Kiritilmagan';
       if (o.cooks && o.cooks.length) {
         var arr = [];
         for (var i = 0; i < o.cooks.length; i++) {
-          arr.push(esc(o.cooks[i].name) + ': ' + fmtUsd(o.cooks[i].amount));
+          arr.push(esc(o.cooks[i].name) + ': ' + fmtUzs(o.cooks[i].amount));
         }
         cooksStr = arr.join(', ');
       }
@@ -1329,20 +1334,20 @@
               '<div class="order-title">' + esc(o.clientName) + ' — ' + esc(o.eventType) + ' (' + esc(o.menuType) + ')</div>' +
               '<div class="order-sub">' +
                 'Sana: <b>' + esc(o.eventDate) + '</b> (' + esc(o.eventTime || '-') + ') | Mehmon: <b>' + fmtInt(o.guests) + ' ta</b><br/>' +
-                'Tel: ' + esc(o.clientPhone || '-') + ' | Zaklad: <b>' + fmtUsd(o.deposit) + '</b> | Qoldiq: <b>' + fmtUsd(rem) + '</b>' +
+                'Tel: ' + esc(o.clientPhone || '-') + ' | Zaklad: <b>' + fmtUzs(o.deposit) + '</b> | Qoldiq: <b>' + fmtUzs(rem) + '</b>' +
               '</div>' +
             '</div>' +
             '<span class="' + tagCls + '">' + esc(st) + '</span>' +
           '</div>' +
           '<div class="order-3col">' +
-            '<div>Kelishilgan:<br/><b>' + fmtUsd(o.agreed) + '</b></div>' +
-            '<div>Xarajat:<br/><b style="color:#c92a2a">' + fmtUsd(o.expenseTotal) + '</b></div>' +
-            '<div>Sof foyda:<br/><b style="color:#0f5132">' + fmtUsd(o.netProfit) + '</b></div>' +
+            '<div>Kelishilgan:<br/><b>' + fmtUzs(o.agreed) + '</b></div>' +
+            '<div>Xarajat:<br/><b style="color:#c92a2a">' + fmtUzs(o.expenseTotal) + '</b></div>' +
+            '<div>Sof foyda:<br/><b style="color:#0f5132">' + fmtUzs(o.netProfit) + '</b></div>' +
           '</div>' +
           '<div id="z-drawer-' + esc(o.id) + '" class="detail-drawer">' +
             '<b>Menu tarkibi:</b>\n' + esc(o.menuText || 'Kiritilmagan') + '\n\n' +
-            '<b>Xarajatlar:</b> Bozorlik <b>' + fmtUsd(o.grocery) + '</b> • Oshpazlar <b>' + cooksStr + '</b> (Jami: ' + fmtUsd(o.cooksTotal) + ') • Ofitsant <b>' + fmtUsd(o.waiter) + '</b> • Moyka <b>' + fmtUsd(o.dishwash) + '</b> • Dostavka <b>' + fmtUsd(o.delivery) + '</b> • Prokat ijarasi va summasi <b>' + fmtUsd(o.rental) + '</b>\n' +
-            '<b>Ulushlar:</b> Ehson(5%) ' + fmtUsd(o.charity) + ' • Reklama(5%) ' + fmtUsd(o.ads) + ' • Bank(70%) ' + fmtUsd(o.bank) + ' • MR 20% ' + fmtUsd(o.partners) +
+            '<b>Xarajatlar:</b> Bozorlik <b>' + fmtUzs(o.grocery) + '</b> • Oshpazlar <b>' + cooksStr + '</b> (Jami: ' + fmtUzs(o.cooksTotal) + ') • Ofitsant <b>' + fmtUzs(o.waiter) + '</b> • Moyka <b>' + fmtUzs(o.dishwash) + '</b> • Dostavka <b>' + fmtUzs(o.delivery) + '</b> • Prokat ijarasi va summasi <b>' + fmtUzs(o.rental) + '</b>\n' +
+            '<b>Ulushlar:</b> Ehson(5%) ' + fmtUzs(o.charity) + ' • Reklama(5%) ' + fmtUzs(o.ads) + ' • Bank(70%) ' + fmtUzs(o.bank) + ' • MR 20% ' + fmtUzs(o.partners) +
             (o.note ? '\n<b>Tadbir izoh:</b> ' + esc(o.note) : '') +
           '</div>' +
           '<div class="order-btns">' +
@@ -1383,26 +1388,26 @@
         if (!ym || String(o.eventDate || '').indexOf(ym) === 0) {
           count++;
           guests += toInt(o.guests);
-          income += Number(o.agreed || 0);
-          expense += Number(o.expenseTotal || 0);
+          income += toInt(o.agreed);
+          expense += toInt(o.expenseTotal);
           profit += Number(o.netProfit || 0);
-          charity += Number(o.charity || 0);
-          ads += Number(o.ads || 0);
-          bank += Number(o.bank || 0);
-          partners += Number(o.partners || 0);
+          charity += toInt(o.charity);
+          ads += toInt(o.ads);
+          bank += toInt(o.bank);
+          partners += toInt(o.partners);
         }
       }
       document.getElementById('z-monthlyReportBox').innerHTML =
         '<div class="metric-row"><span>Zakazlar soni:</span><b>' + count + ' ta</b></div>' +
         '<div class="metric-row"><span>Jami mehmonlar:</span><b>' + fmtInt(guests) + ' ta</b></div>' +
-        '<div class="metric-row"><span>Jami kelishilgan tushum:</span><b>' + fmtUsd(income) + '</b></div>' +
-        '<div class="metric-row"><span>Jami xarajatlar:</span><b class="num-exp">' + fmtUsd(expense) + '</b></div>' +
-        '<div class="metric-row"><span>Jami sof foyda:</span><b class="' + (profit >= 0 ? 'num-ok' : 'num-bad') + '">' + fmtUsd(profit) + '</b></div>' +
+        '<div class="metric-row"><span>Jami kelishilgan tushum:</span><b>' + fmtUzs(income) + '</b></div>' +
+        '<div class="metric-row"><span>Jami xarajatlar:</span><b class="num-exp">' + fmtUzs(expense) + '</b></div>' +
+        '<div class="metric-row"><span>Jami sof foyda:</span><b class="' + (profit >= 0 ? 'num-ok' : 'num-bad') + '">' + fmtUzs(profit) + '</b></div>' +
         '<div class="shares-grid">' +
-          '<div class="share-item"><div class="share-name">Ehson (5%)</div><div class="share-val">' + fmtUsd(charity) + '</div></div>' +
-          '<div class="share-item"><div class="share-name">Reklama (5%)</div><div class="share-val">' + fmtUsd(ads) + '</div></div>' +
-          '<div class="share-item"><div class="share-name">Bank (70%)</div><div class="share-val">' + fmtUsd(bank) + '</div></div>' +
-          '<div class="share-item"><div class="share-name">MR 20%</div><div class="share-val">' + fmtUsd(partners) + '</div></div>' +
+          '<div class="share-item"><div class="share-name">Ehson (5%)</div><div class="share-val">' + fmtUzs(charity) + '</div></div>' +
+          '<div class="share-item"><div class="share-name">Reklama (5%)</div><div class="share-val">' + fmtUzs(ads) + '</div></div>' +
+          '<div class="share-item"><div class="share-name">Bank (70%)</div><div class="share-val">' + fmtUzs(bank) + '</div></div>' +
+          '<div class="share-item"><div class="share-name">MR 20%</div><div class="share-val">' + fmtUzs(partners) + '</div></div>' +
         '</div>';
     }
 
@@ -1469,7 +1474,7 @@
           sum += am;
         }
       }
-      return { list: list, sum: sum };
+      return { list: list, sum: Math.round(sum * 100) / 100 };
     }
 
     function brokenSummaryText(list) {
@@ -1487,16 +1492,20 @@
       var chairQty = chairQtyInp > 0 ? chairQtyInp : extractQtyFromText(chairText);
       var chairUsdInp = toUsd(document.getElementById('p-chairUsd').value);
       var chairUsd = chairUsdInp > 0 ? chairUsdInp : extractUsdFromText(chairText);
-      var chairTotalUsd = (chairQty > 0 ? chairQty : 1) * chairUsd;
-      if (chairQty === 0 && chairUsd === 0) chairTotalUsd = 0;
+      var chairTotalUsd = 0;
+      if (chairUsd > 0) {
+        chairTotalUsd = Math.round((chairQty > 0 ? chairQty : 1) * chairUsd * 100) / 100;
+      }
 
       var dishText = String(document.getElementById('p-dishText').value || '').trim();
       var dishQtyInp = toInt(document.getElementById('p-dishQty').value);
       var dishQty = dishQtyInp > 0 ? dishQtyInp : extractQtyFromText(dishText);
       var dishUsdInp = toUsd(document.getElementById('p-dishUsd').value);
       var dishUsd = dishUsdInp > 0 ? dishUsdInp : extractUsdFromText(dishText);
-      var dishTotalUsd = (dishQty > 0 ? dishQty : 1) * dishUsd;
-      if (dishQty === 0 && dishUsd === 0) dishTotalUsd = 0;
+      var dishTotalUsd = 0;
+      if (dishUsd > 0) {
+        dishTotalUsd = Math.round((dishQty > 0 ? dishQty : 1) * dishUsd * 100) / 100;
+      }
 
       var stolOddiyCount = toInt(document.getElementById('p-stolOddiyCount').value);
       var stolOddiyPrice = toUsd(document.getElementById('p-stolOddiyPrice').value);
@@ -1507,13 +1516,15 @@
       var stolOynaRectCount = toInt(document.getElementById('p-stolOynaRectCount').value);
       var stolOynaRectPrice = toUsd(document.getElementById('p-stolOynaRectPrice').value);
 
-      var stolSum =
+      var stolSum = Math.round((
         (stolOddiyCount * stolOddiyPrice) +
         (stolOddiyRectCount * stolOddiyRectPrice) +
         (stolOynaCount * stolOynaPrice) +
-        (stolOynaRectCount * stolOynaRectPrice);
+        (stolOynaRectCount * stolOynaRectPrice)
+      ) * 100) / 100;
 
-      var totalUsd = chairTotalUsd + dishTotalUsd + stolSum;
+      var chairAndDishUsd = Math.round((chairTotalUsd + dishTotalUsd) * 100) / 100;
+      var totalUsd = Math.round((chairAndDishUsd + stolSum) * 100) / 100;
 
       var delivery = toUsd(document.getElementById('p-deliveryInput').value);
       var agreed = toUsd(document.getElementById('p-agreedInput').value);
@@ -1522,22 +1533,22 @@
       var b = pCollectBroken();
       document.getElementById('p-brokenTotalText').textContent = fmtUsd(b.sum);
 
-      var profit = agreed - delivery;
-      var remain = agreed - deposit;
+      var profit = Math.round((agreed - delivery) * 100) / 100;
+      var remain = Math.round((agreed - deposit) * 100) / 100;
       var base = profit > 0 ? profit : 0;
 
-      var reklama = base * 0.05;
-      var shukur = base * 0.18;
-      var akbar = base * 0.15;
-      var exson = base * 0.02;
-      var bank = base * 0.60;
+      var reklama = Math.round(base * 0.05 * 100) / 100;
+      var shukur = Math.round(base * 0.18 * 100) / 100;
+      var akbar = Math.round(base * 0.15 * 100) / 100;
+      var exson = Math.round(base * 0.02 * 100) / 100;
+      var bank = Math.round(base * 0.60 * 100) / 100;
 
       document.getElementById('p-chairTotalText').textContent =
         'Stul jami: ' + fmtUsd(chairTotalUsd) + (chairQty > 0 ? ' (' + fmtInt(chairQty) + ' ta)' : '');
       document.getElementById('p-dishTotalText').textContent =
         'Pasuda jami: ' + fmtUsd(dishTotalUsd) + (dishQty > 0 ? ' (' + fmtInt(dishQty) + ' ta)' : '');
       document.getElementById('p-stolTotalText').textContent = 'Stollar jami: ' + fmtUsd(stolSum);
-      document.getElementById('p-usdSummaryText').textContent = fmtUsd(chairTotalUsd + dishTotalUsd);
+      document.getElementById('p-usdSummaryText').textContent = fmtUsd(chairAndDishUsd);
 
       document.getElementById('p-expTotalText').textContent = fmtUsd(delivery);
       var pEl = document.getElementById('p-profitTotalText');
@@ -1858,7 +1869,7 @@
       var url = URL.createObjectURL(blob);
       var a = document.createElement('a');
       a.href = url;
-      a.download = (kind === 'prokat' ? 'prokat_banket_usd' : 'zakaz_banket_usd') + '_backup.json';
+      a.download = (kind === 'prokat' ? 'prokat_banket_usd' : 'zakaz_banket_uzs') + '_backup.json';
       document.body.appendChild(a);
       a.click();
       document.body.removeChild(a);
