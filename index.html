@@ -3,22 +3,20 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>Prokat Banket — PRO Hisob-Kitob</title>
+  <title>Zakaz Banket — Menyu va Hisob-Kitob</title>
   <style>
     :root {
-      --bg: #eef2f0;
+      --bg: #eef3f0;
       --surface: #ffffff;
       --surface-soft: #f6faf8;
-      --ink: #111d17;
-      --muted: #52645b;
+      --ink: #132019;
+      --muted: #55675e;
       --line: #d4e0d9;
       --brand: #0f5132;
       --brand-2: #198754;
       --brand-soft: #e6f4ec;
-      --danger: #b42318;
-      --danger-soft: #fef3f2;
-      --warn: #92400e;
-      --warn-soft: #fef3c7;
+      --danger: #c92a2a;
+      --danger-soft: #fff5f5;
       --info: #1d4ed8;
       --info-soft: #dbeafe;
     }
@@ -30,46 +28,39 @@
       color: var(--ink);
       padding-bottom: 84px;
     }
-    .topbar {
-      background: linear-gradient(135deg, #0b3d26 0%, #0f5132 60%, #156943 100%);
+    .header {
+      background: linear-gradient(135deg, #0b3d26 0%, #0f5132 65%, #156943 100%);
       color: #fff;
-      padding: 13px 14px 11px;
+      padding: 12px 14px 11px;
       position: sticky;
       top: 0;
       z-index: 100;
-      box-shadow: 0 4px 16px rgba(15, 81, 50, 0.16);
+      box-shadow: 0 4px 14px rgba(15, 81, 50, 0.16);
     }
-    .topbar-inner {
-      max-width: 720px;
-      margin: 0 auto;
-    }
-    .brand-row {
+    .header-inner { max-width: 700px; margin: 0 auto; }
+    .header-top {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      gap: 10px;
+      gap: 8px;
       margin-bottom: 10px;
     }
-    .brand-title {
-      font-size: 18px;
-      font-weight: 900;
-      letter-spacing: 0.2px;
-    }
-    .brand-badge {
+    .app-title { font-size: 17px; font-weight: 900; }
+    .app-sub {
       font-size: 11px;
-      font-weight: 800;
       background: rgba(255,255,255,0.18);
       border: 1px solid rgba(255,255,255,0.25);
-      padding: 4px 10px;
+      padding: 3px 10px;
       border-radius: 999px;
+      font-weight: 800;
       white-space: nowrap;
     }
-    .nav-tabs {
+    .tabs {
       display: grid;
       grid-template-columns: repeat(4, 1fr);
       gap: 6px;
     }
-    .nav-btn {
+    .tab-btn {
       border: 1px solid rgba(255,255,255,0.16);
       background: rgba(255,255,255,0.12);
       color: #fff;
@@ -78,19 +69,9 @@
       font-size: 12px;
       font-weight: 800;
       cursor: pointer;
-      transition: all 0.15s ease;
     }
-    .nav-btn.active {
-      background: #fff;
-      color: var(--brand);
-      border-color: #fff;
-      box-shadow: 0 2px 8px rgba(0,0,0,0.08);
-    }
-    .container {
-      max-width: 720px;
-      margin: 0 auto;
-      padding: 12px;
-    }
+    .tab-btn.active { background: #fff; color: var(--brand); border-color: #fff; }
+    .wrap { max-width: 700px; margin: 0 auto; padding: 12px; }
     .panel { display: none; }
     .panel.active { display: block; }
     .card {
@@ -101,13 +82,9 @@
       margin-bottom: 12px;
       box-shadow: 0 2px 10px rgba(17, 29, 23, 0.03);
     }
-    .card.summary {
+    .card.summary-card {
       background: linear-gradient(180deg, #effaf4 0%, #e3f4ea 100%);
       border-color: #b7dec9;
-    }
-    .card.broken-card {
-      background: linear-gradient(180deg, #fffafa 0%, #fff2f2 100%);
-      border-color: #f3c6c6;
     }
     .card-head {
       display: flex;
@@ -116,18 +93,8 @@
       gap: 8px;
       margin-bottom: 12px;
     }
-    .card-title {
-      margin: 0;
-      font-size: 15px;
-      font-weight: 900;
-      color: var(--brand);
-    }
-    .broken-card .card-title { color: var(--danger); }
-    .grid-2 {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 10px;
-    }
+    .card-title { margin: 0; font-size: 15px; font-weight: 900; color: var(--brand); }
+    .row-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
     .field { margin-bottom: 10px; }
     .field label {
       display: block;
@@ -151,56 +118,47 @@
       border-color: var(--brand-2);
       background: #fff;
     }
-    .group-card {
+    .sub-box {
       background: var(--surface-soft);
       border: 1px solid var(--line);
-      border-radius: 13px;
+      border-radius: 12px;
       padding: 10px;
-      margin-bottom: 11px;
+      margin-bottom: 10px;
     }
-    .group-top {
+    .sub-top {
       display: flex;
       justify-content: space-between;
       align-items: center;
       gap: 8px;
       margin-bottom: 8px;
     }
-    .group-title {
-      font-size: 13px;
-      font-weight: 900;
-      color: var(--brand);
-    }
-    .row-3 {
+    .menu-line {
       display: grid;
-      grid-template-columns: 1.45fr 0.72fr 0.82fr 36px;
+      grid-template-columns: 1.4fr 0.7fr 0.9fr 36px;
       gap: 6px;
       margin-bottom: 6px;
       align-items: center;
     }
-    .row-4 {
+    .cook-line {
       display: grid;
-      grid-template-columns: 1.05fr 0.92fr 0.65fr 0.75fr 36px;
+      grid-template-columns: 1.35fr 1fr 36px;
       gap: 6px;
       margin-bottom: 6px;
       align-items: center;
     }
-    .row-3 input, .row-3 select, .row-4 input, .row-4 select {
-      padding: 8px 8px;
-      font-size: 13px;
-      background: #fff;
-    }
-    .btn-plus {
+    .menu-line input, .cook-line input { background: #fff; padding: 8px 8px; font-size: 13px; }
+    .btn-mini {
       border: none;
       background: var(--brand-2);
       color: #fff;
-      padding: 7px 12px;
+      padding: 8px 12px;
       border-radius: 9px;
       font-size: 12px;
       font-weight: 800;
       cursor: pointer;
       white-space: nowrap;
     }
-    .btn-remove {
+    .btn-x {
       border: none;
       background: var(--danger-soft);
       color: var(--danger);
@@ -210,68 +168,42 @@
       font-size: 13px;
       cursor: pointer;
     }
-    .group-footer {
-      display: flex;
-      justify-content: space-between;
+    .sub-sum {
+      text-align: right;
       font-size: 12px;
       font-weight: 800;
       color: var(--brand);
-      padding-top: 4px;
+      margin-top: 4px;
     }
-    .stat-line {
+    .metric-row {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      padding: 9px 0;
-      border-bottom: 1px dashed #c4dfd0;
-      font-size: 13px;
+      padding: 8px 0;
+      border-bottom: 1px dashed #c1decb;
+      font-size: 14px;
       font-weight: 700;
-      gap: 10px;
+      gap: 8px;
     }
-    .stat-line:last-child { border-bottom: none; }
-    .grand-num {
-      font-size: 18px;
-      font-weight: 900;
-      color: var(--brand);
-      white-space: nowrap;
-    }
-    .broken-num {
-      font-size: 16px;
-      font-weight: 900;
-      color: var(--danger);
-      white-space: nowrap;
-    }
+    .metric-row:last-child { border-bottom: none; }
+    .num-exp { color: var(--danger); font-weight: 900; }
+    .num-ok { color: var(--brand); font-weight: 900; font-size: 16px; }
+    .num-bad { color: var(--danger); font-weight: 900; font-size: 16px; }
     .shares-grid {
       display: grid;
       grid-template-columns: 1fr 1fr;
       gap: 8px;
-      margin-top: 10px;
+      margin: 10px 0 4px;
     }
-    .share-box {
+    .share-item {
       background: #fff;
-      border: 1px solid #c6e0d1;
+      border: 1px solid #c8e1d2;
       border-radius: 12px;
       padding: 10px 11px;
     }
-    .share-box.span-2 { grid-column: 1 / -1; }
-    .share-top {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 6px;
-    }
-    .share-label { font-size: 12px; font-weight: 800; color: var(--muted); }
-    .share-pct {
-      font-size: 11px;
-      font-weight: 900;
-      background: var(--brand-soft);
-      color: var(--brand);
-      padding: 2px 7px;
-      border-radius: 999px;
-    }
-    .share-amount { font-size: 16px; font-weight: 900; color: var(--brand); margin-top: 4px; }
-    .share-sub { font-size: 11px; color: var(--muted); margin-top: 2px; font-weight: 600; }
-    .btn-primary {
+    .share-name { font-size: 11px; font-weight: 800; color: var(--muted); }
+    .share-val { font-size: 15px; font-weight: 900; color: var(--brand); margin-top: 3px; }
+    .btn-save {
       width: 100%;
       border: none;
       background: linear-gradient(135deg, #0f5132 0%, #198754 100%);
@@ -281,65 +213,74 @@
       font-size: 15px;
       font-weight: 900;
       cursor: pointer;
-      margin-top: 12px;
+      margin-top: 10px;
       box-shadow: 0 4px 12px rgba(25, 135, 84, 0.22);
     }
-    .btn-secondary {
+    .btn-ghost {
       width: 100%;
       border: 1px solid var(--line);
-      background: var(--surface-soft);
+      background: #f8faf9;
       color: var(--ink);
-      padding: 10px 12px;
+      padding: 10px;
       border-radius: 11px;
       font-size: 13px;
       font-weight: 800;
       cursor: pointer;
       margin-top: 6px;
     }
-    .order-card {
+    .filter-row { display: flex; gap: 8px; margin-bottom: 12px; align-items: center; }
+    .order-item {
       background: var(--surface);
       border: 1px solid var(--line);
-      border-radius: 15px;
+      border-radius: 14px;
       padding: 13px;
       margin-bottom: 10px;
     }
-    .order-top {
+    .order-head {
       display: flex;
       justify-content: space-between;
       align-items: flex-start;
       gap: 8px;
       margin-bottom: 6px;
     }
-    .order-client { font-size: 15px; font-weight: 900; }
-    .order-meta { font-size: 12px; color: var(--muted); line-height: 1.55; margin-bottom: 8px; }
-    .pill {
+    .order-title { font-size: 15px; font-weight: 900; }
+    .tag {
+      background: var(--brand-soft);
+      color: var(--brand);
       font-size: 11px;
       font-weight: 800;
       padding: 4px 10px;
       border-radius: 999px;
       white-space: nowrap;
-      background: var(--brand-soft);
-      color: var(--brand);
     }
-    .pill.done { background: var(--info-soft); color: var(--info); }
-    .pill.cancel { background: var(--danger-soft); color: var(--danger); }
-    .order-detail {
+    .tag.done { background: var(--info-soft); color: var(--info); }
+    .order-sub { font-size: 12px; color: var(--muted); line-height: 1.55; margin-bottom: 8px; }
+    .order-3col {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 6px;
       background: var(--surface-soft);
       border: 1px solid #e1ece6;
-      border-radius: 11px;
-      padding: 9px 10px;
+      padding: 8px;
+      border-radius: 10px;
+      font-size: 12px;
+      margin-bottom: 8px;
+    }
+    .detail-drawer {
+      display: none;
+      background: #f4f9f6;
+      border: 1px solid #cce0d4;
+      border-radius: 10px;
+      padding: 10px;
       font-size: 12px;
       line-height: 1.6;
       margin-bottom: 8px;
     }
-    .action-bar {
-      display: flex;
-      gap: 6px;
-      flex-wrap: wrap;
-    }
-    .action-bar button {
+    .detail-drawer.open { display: block; }
+    .order-btns { display: flex; gap: 6px; flex-wrap: wrap; }
+    .order-btns button {
       flex: 1;
-      min-width: 72px;
+      min-width: 74px;
       border: none;
       padding: 8px;
       border-radius: 9px;
@@ -347,894 +288,833 @@
       font-weight: 800;
       cursor: pointer;
     }
-    .fixa-box {
-      background: #fffbeb;
-      border: 1px solid #fcd34d;
-      border-radius: 13px;
-      padding: 12px;
-      margin-top: 12px;
-    }
-    .fixa-title {
-      font-size: 13px;
-      font-weight: 900;
-      color: var(--warn);
-      margin-bottom: 6px;
-    }
-    .tahlil-hero {
-      background: var(--surface-soft);
-      border: 1px solid var(--line);
-      border-radius: 13px;
-      padding: 10px 12px;
-      margin-bottom: 10px;
-    }
-    .empty {
-      text-align: center;
-      color: var(--muted);
-      padding: 28px 12px;
-      font-size: 14px;
-      font-weight: 600;
-    }
+    .empty-state { text-align: center; color: var(--muted); padding: 28px 12px; font-size: 14px; font-weight: 600; }
   </style>
 </head>
 <body>
 
-  <header class="topbar">
-    <div class="topbar-inner">
-      <div class="brand-row">
-        <div class="brand-title">Prokat Banket</div>
-        <div class="brand-badge">PRO • USD ($)</div>
+  <header class="header">
+    <div class="header-inner">
+      <div class="header-top">
+        <div class="app-title">Zakaz Banket</div>
+        <div class="app-sub">Menyu &amp; Hisob</div>
       </div>
-      <nav class="nav-tabs">
-        <button type="button" id="tab-form" class="nav-btn active" onclick="switchTab('form')">Zakaz</button>
-        <button type="button" id="tab-orders" class="nav-btn" onclick="switchTab('orders')">Ro'yxat (0)</button>
-        <button type="button" id="tab-stats" class="nav-btn" onclick="switchTab('stats')">Tahlil</button>
-        <button type="button" id="tab-archive" class="nav-btn" onclick="switchTab('archive')">Arxiv</button>
+      <nav class="tabs">
+        <button type="button" id="tab-form" class="tab-btn active" onclick="showTab('form')">Zakaz</button>
+        <button type="button" id="tab-orders" class="tab-btn" onclick="showTab('orders')">Buyurtmalar (0)</button>
+        <button type="button" id="tab-stats" class="tab-btn" onclick="showTab('stats')">1 Oylik Tahlil</button>
+        <button type="button" id="tab-archive" class="tab-btn" onclick="showTab('archive')">Arxiv</button>
       </nav>
     </div>
   </header>
 
-  <main class="container">
-    <!-- ZAKAZ FORMASI -->
+  <main class="wrap">
     <section id="panel-form" class="panel active">
       <div class="card">
         <div class="card-head">
-          <h2 class="card-title" id="formTitle">1) Zakaz Prokat — Sana, Vaqt va Mijoz</h2>
-          <button type="button" class="btn-plus" style="background:#64748b;" onclick="clearOrderForm()">Tozalash</button>
+          <h2 class="card-title" id="formTitle">1) Tadbir, Menyu va Mijoz</h2>
+          <button type="button" class="btn-mini" style="background:#64748b;" onclick="clearForm()">Tozalash</button>
         </div>
 
         <input type="hidden" id="recordId" value="" />
 
-        <div class="grid-2">
+        <div class="row-2">
           <div class="field">
-            <label>1) Sana</label>
-            <input type="date" id="orderDate" value="2026-12-10" />
+            <label>Tadbir turi</label>
+            <select id="eventType">
+              <option value="Banket">Banket</option>
+              <option value="Kuyov navkar">Kuyov navkar</option>
+              <option value="Osh">Osh</option>
+              <option value="Furshet">Furshet</option>
+              <option value="Tug'ilgan kun">Tug'ilgan kun</option>
+              <option value="Boshqa Tadbir">Boshqa Tadbir</option>
+            </select>
           </div>
           <div class="field">
-            <label>1) Vaqti</label>
-            <input type="time" id="orderTime" value="12:00" />
+            <label>Menyu turi</label>
+            <select id="menuType">
+              <option value="Bronza">Bronza</option>
+              <option value="Kumush">Kumush</option>
+              <option value="Oltin">Oltin</option>
+              <option value="VIP">VIP</option>
+              <option value="Kelishuv">Kelishuv</option>
+            </select>
           </div>
         </div>
 
-        <div class="grid-2">
+        <div class="row-2">
           <div class="field">
-            <label>2) Mijoz ismi</label>
-            <input type="text" id="clientName" placeholder="Mijoz ismi (yozma)" />
+            <label>Tadbir sanasi</label>
+            <input type="date" id="eventDate" value="2026-12-10" />
           </div>
           <div class="field">
-            <label>2) Telefon nomeri</label>
+            <label>Tadbir vaqti</label>
+            <input type="time" id="eventTime" value="12:00" />
+          </div>
+        </div>
+
+        <div class="row-2">
+          <div class="field">
+            <label>Mijoz ismi</label>
+            <input type="text" id="clientName" placeholder="Mijoz ismi" />
+          </div>
+          <div class="field">
+            <label>Telefon nomeri</label>
             <input type="tel" id="clientPhone" placeholder="+998 90 ..." />
           </div>
         </div>
 
-        <div class="grid-2">
+        <div class="row-2">
           <div class="field">
-            <label>Zakaz holati</label>
-            <select id="orderStatus">
+            <label>Mehmonlar soni</label>
+            <input type="text" inputmode="numeric" id="guestsInput" placeholder="0" oninput="moneyChange(this)" />
+          </div>
+          <div class="field">
+            <label>Buyurtma holati</label>
+            <select id="statusInput">
               <option value="Zakaz olindi">Zakaz olindi</option>
-              <option value="Zakaz tugatildi">Zakaz tugatildi</option>
-              <option value="Zakaz otmen boldi">Zakaz otmen boldi</option>
+              <option value="Jarayonda">Jarayonda</option>
+              <option value="Bajarildi">Bajarildi</option>
             </select>
           </div>
+        </div>
+
+        <div class="row-2">
           <div class="field">
-            <label>Qo'shimcha izoh</label>
-            <input type="text" id="orderNote" placeholder="Manzil yoki eslatma" />
+            <label>Kelishilgan summa</label>
+            <input type="text" inputmode="numeric" id="agreedInput" placeholder="0" oninput="moneyChange(this)" />
           </div>
+          <div class="field">
+            <label>Zaklad (olingan pul)</label>
+            <input type="text" inputmode="numeric" id="depositInput" placeholder="0" oninput="moneyChange(this)" />
+          </div>
+        </div>
+
+        <div class="sub-box">
+          <div class="sub-top">
+            <label style="margin:0;font-size:12px;font-weight:800;color:#0f5132;">Menyu tarkibi (taom / salat / ichimlik — yozma)</label>
+            <button type="button" id="addMenuBtn" class="btn-mini">+ Menyu bandi</button>
+          </div>
+          <div id="menuItemsContainer"></div>
+          <div class="sub-sum">Menyu bandlari jami: <span id="menuItemsTotalText">0 so'm</span></div>
         </div>
       </div>
 
       <div class="card">
         <div class="card-head">
-          <h2 class="card-title">3–7) Anjomlar (Yozma • USD $)</h2>
+          <h2 class="card-title">2) Banket Xarajatlari</h2>
         </div>
 
-        <div class="group-card">
-          <div class="group-top">
-            <span class="group-title">3) Stul — Nomi, soni va narxi (USD)</span>
-            <button type="button" class="btn-plus" id="addChairBtn">+ Stul</button>
-          </div>
-          <div id="chairList"></div>
-          <div class="group-footer">
-            <span>Stullar jami:</span>
-            <span id="chairTotal">$0</span>
-          </div>
+        <div class="field">
+          <label>Bozorlik xarajati</label>
+          <input type="text" inputmode="numeric" id="groceryInput" placeholder="0" oninput="moneyChange(this)" />
         </div>
 
-        <div class="group-card">
-          <div class="group-top">
-            <span class="group-title">4) Pasuda — Nomi, soni va narxi (USD)</span>
-            <button type="button" class="btn-plus" id="addDishBtn">+ Pasuda</button>
+        <div class="sub-box">
+          <div class="sub-top">
+            <label style="margin:0;font-size:12px;font-weight:800;color:#0f5132;">Oshpaz xizmati (ism va summa)</label>
+            <button type="button" id="addCookBtn" class="btn-mini">+ Oshpaz</button>
           </div>
-          <div id="dishList"></div>
-          <div class="group-footer">
-            <span>Pasuda jami:</span>
-            <span id="dishTotal">$0</span>
-          </div>
+          <div id="cooksContainer"></div>
+          <div class="sub-sum">Oshpazlar jami: <span id="cooksTotalText">0 so'm</span></div>
         </div>
 
-        <div class="group-card">
-          <div class="group-top">
-            <span class="group-title">5) Stol — Nomi, turi, soni va narxi ($)</span>
-            <button type="button" class="btn-plus" id="addTableBtn">+ Stol</button>
+        <div class="row-2">
+          <div class="field">
+            <label>Ofitsant xizmati</label>
+            <input type="text" inputmode="numeric" id="waiterInput" placeholder="0" oninput="moneyChange(this)" />
           </div>
-          <div id="tableList"></div>
-          <div class="group-footer">
-            <span>Stollar jami:</span>
-            <span id="tableTotal">$0</span>
+          <div class="field">
+            <label>Moyka xizmati</label>
+            <input type="text" inputmode="numeric" id="dishwashInput" placeholder="0" oninput="moneyChange(this)" />
           </div>
         </div>
 
-        <div class="group-card">
-          <div class="group-top">
-            <span class="group-title">6) Furshet pasuda — Nomi, soni va narxi</span>
-            <button type="button" class="btn-plus" id="addFurshetDishBtn">+ Furshet pasuda</button>
+        <div class="row-2">
+          <div class="field">
+            <label>Dostavka xizmati</label>
+            <input type="text" inputmode="numeric" id="deliveryInput" placeholder="0" oninput="moneyChange(this)" />
           </div>
-          <div id="furshetDishList"></div>
-          <div class="group-footer">
-            <span>Furshet pasuda jami:</span>
-            <span id="furshetDishTotal">$0</span>
+          <div class="field">
+            <label>Prokat / Anjom</label>
+            <input type="text" inputmode="numeric" id="rentalInput" placeholder="0" oninput="moneyChange(this)" />
           </div>
         </div>
 
-        <div class="group-card">
-          <div class="group-top">
-            <span class="group-title">7) Furshet stol — Nomi/turi, soni va narxi</span>
-            <button type="button" class="btn-plus" id="addFurshetTableBtn">+ Furshet stol</button>
-          </div>
-          <div id="furshetTableList"></div>
-          <div class="group-footer">
-            <span>Furshet stol jami:</span>
-            <span id="furshetTableTotal">$0</span>
-          </div>
+        <div class="field">
+          <label>Menyu / Tadbir batafsil izohi</label>
+          <textarea id="noteInput" rows="2" placeholder="Menyu kelishuvi, stol tartibi yoki qo'shimcha izoh..."></textarea>
         </div>
       </div>
 
-      <!-- UMUMIY SUMMA VA FOIZLAR (FAQAT PROKAT ANJOMLARI UCHUN) -->
-      <div class="card summary">
+      <div class="card summary-card">
         <div class="card-head">
-          <h2 class="card-title">Umumiy summa va foiz taqsimoti (100%)</h2>
+          <h2 class="card-title">3) Hisob-Kitob va Ulushlar</h2>
         </div>
 
-        <div class="stat-line">
-          <span>Umumiy summa:</span>
-          <span class="grand-num" id="sumGrand">$0</span>
+        <div class="metric-row">
+          <span>Jami xarajatlar:</span>
+          <span class="num-exp" id="expTotalText">0 so'm</span>
+        </div>
+        <div class="metric-row">
+          <span>Sof foyda:</span>
+          <span class="num-ok" id="profitTotalText">0 so'm</span>
+        </div>
+        <div class="metric-row">
+          <span>Qoldiq to'lov (mijozdan):</span>
+          <span id="remainText">0 so'm</span>
         </div>
 
         <div class="shares-grid">
-          <div class="share-box">
-            <div class="share-top">
-              <span class="share-label">Ehson</span>
-              <span class="share-pct">3%</span>
-            </div>
-            <div class="share-amount" id="outEhson">$0</div>
+          <div class="share-item">
+            <div class="share-name">Ehson (5%)</div>
+            <div class="share-val" id="shareCharityText">0 so'm</div>
           </div>
-          <div class="share-box">
-            <div class="share-top">
-              <span class="share-label">Reklama</span>
-              <span class="share-pct">4%</span>
-            </div>
-            <div class="share-amount" id="outReklama">$0</div>
+          <div class="share-item">
+            <div class="share-name">Reklama (5%)</div>
+            <div class="share-val" id="shareAdsText">0 so'm</div>
           </div>
-          <div class="share-box">
-            <div class="share-top">
-              <span class="share-label">Shukur</span>
-              <span class="share-pct">18%</span>
-            </div>
-            <div class="share-amount" id="outShukur">$0</div>
+          <div class="share-item">
+            <div class="share-name">Bank (70%)</div>
+            <div class="share-val" id="shareBankText">0 so'm</div>
           </div>
-          <div class="share-box">
-            <div class="share-top">
-              <span class="share-label">Akbar</span>
-              <span class="share-pct">15%</span>
-            </div>
-            <div class="share-amount" id="outAkbar">$0</div>
-          </div>
-          <div class="share-box span-2">
-            <div class="share-top">
-              <span class="share-label">Bank</span>
-              <span class="share-pct">60%</span>
-            </div>
-            <div class="share-amount" id="outBank">$0</div>
+          <div class="share-item">
+            <div class="share-name">Miraziz aka va Rasul (20%)</div>
+            <div class="share-val" id="sharePartnersText">0 so'm</div>
           </div>
         </div>
-      </div>
 
-      <!-- SINGAN PASUDALAR (ALOHIDA HISOB) -->
-      <div class="card broken-card">
-        <div class="card-head">
-          <h2 class="card-title">Singan pasudalar (Alohida) — Nomi, soni, narxi</h2>
-          <button type="button" class="btn-plus" style="background:#b42318;" id="addBrokenBtn">+ Singan</button>
-        </div>
-        <div id="brokenList"></div>
-        <div class="stat-line" style="border-bottom:none;padding-top:10px;">
-          <span style="color:#b42318;font-weight:900;">Singan pasudalar summasi (Alohida):</span>
-          <span class="broken-num" id="brokenTotal">$0</span>
-        </div>
+        <button type="button" class="btn-save" onclick="saveRecord()">Zakaz Banketni saqlash</button>
       </div>
-
-      <button type="button" class="btn-primary" onclick="saveOrder()">Zakazni saqlash</button>
     </section>
 
-    <!-- RO'YXAT -->
     <section id="panel-orders" class="panel">
-      <div class="field">
-        <label>Holat bo'yicha saralash</label>
-        <select id="filterStatus" onchange="renderOrdersList()">
-          <option value="ALL">Barcha zakazlar</option>
-          <option value="Zakaz olindi">Zakaz olindi</option>
-          <option value="Zakaz tugatildi">Zakaz tugatildi</option>
-          <option value="Zakaz otmen boldi">Zakaz otmen boldi</option>
-        </select>
+      <div class="filter-row">
+        <input type="date" id="filterByDate" onchange="renderOrdersList()" />
+        <button type="button" class="btn-mini" style="background:#64748b;" onclick="document.getElementById('filterByDate').value=''; renderOrdersList();">Hammasi</button>
       </div>
-      <div id="ordersContainer"></div>
+      <div id="ordersListBox"></div>
     </section>
 
-    <!-- TAHLIL VA BANK FIKSA -->
     <section id="panel-stats" class="panel">
       <div class="card">
         <div class="card-head">
-          <h2 class="card-title">Prokat Banket — Tahlil va Ulushlar</h2>
+          <h2 class="card-title">1 Oylik Zakaz Banket Tahlil</h2>
         </div>
         <div class="field">
-          <label>Oy tanlash (bo'sh qoldirilsa barcha oylar ko'rinadi)</label>
-          <input type="month" id="statsMonth" onchange="renderStatsPanel()" />
+          <label>Oyni tanlang (bo'sh bo'lsa barchasi)</label>
+          <input type="month" id="monthPicker" value="2026-12" onchange="renderMonthlyReport()" />
         </div>
-        <div id="statsContainer"></div>
+        <div id="monthlyReportBox"></div>
       </div>
 
       <div class="card">
         <div class="card-head">
           <h2 class="card-title">Ma'lumotlar zaxirasi (.json)</h2>
         </div>
-        <button type="button" class="btn-secondary" onclick="downloadBackup()">Zaxira nusxa yuklab olish (.json)</button>
-        <button type="button" class="btn-secondary" onclick="document.getElementById('uploadBackupInput').click()">Zaxira fayldan tiklash (.json)</button>
-        <input type="file" id="uploadBackupInput" accept=".json" style="display:none;" onchange="uploadBackup(event)" />
+        <button type="button" class="btn-ghost" onclick="downloadJsonBackup()">Zaxira nusxa yuklab olish (.json)</button>
+        <button type="button" class="btn-ghost" onclick="document.getElementById('restoreFileInput').click()">Zaxira fayldan tiklash (.json)</button>
+        <input type="file" id="restoreFileInput" accept=".json" style="display:none;" onchange="restoreJsonBackup(event)" />
       </div>
     </section>
 
-    <!-- ARXIV -->
     <section id="panel-archive" class="panel">
-      <div id="archiveContainer"></div>
+      <div id="archiveListBox"></div>
     </section>
   </main>
 
   <script>
-    var DB_KEY = 'prokat_banket_usd_v1';
-    var fallbackOrders = [];
-    var TABLE_SHAPES = ['Dumalo - O', 'kvadrat  - []', 'Oyna - []', 'Oyna - O'];
+    var DB_KEY = 'zakaz_banket_menu_v1';
+    var memoryOrders = [];
+    var DIGITS = '0123456789';
 
-    function sanitizeDecimal(val) {
-      var s = String(val || '');
+    function onlyDigits(v) {
+      var s = String(v || '');
       var out = '';
-      var dotUsed = false;
       for (var i = 0; i < s.length; i++) {
-        var ch = s.charAt(i);
-        if (ch >= '0' && ch <= '9') {
-          out += ch;
-        } else if (ch === '.' && !dotUsed) {
-          out += ch;
-          dotUsed = true;
-        }
+        if (DIGITS.indexOf(s.charAt(i)) > -1) out += s.charAt(i);
       }
       return out;
     }
 
-    function parseNum(val) {
-      var clean = sanitizeDecimal(val);
-      if (!clean || clean === '.') return 0;
-      var num = parseFloat(clean);
-      return isNaN(num) ? 0 : num;
+    function toNum(v) {
+      var d = onlyDigits(v);
+      return d ? parseInt(d, 10) : 0;
     }
 
-    function fmtMoney(num) {
-      var rounded = Math.round((num || 0) * 100) / 100;
-      var fixed = rounded.toFixed(2);
-      if (fixed.slice(-3) === '.00') fixed = fixed.slice(0, -3);
-      var parts = fixed.split('.');
-      var intPart = parts[0];
-      var sign = '';
-      if (intPart.charAt(0) === '-') {
-        sign = '-';
-        intPart = intPart.slice(1);
-      }
-      var grouped = '';
+    function fmtInt(n) {
+      var r = Math.round(n || 0);
+      var s = String(r);
+      var out = '';
       var cnt = 0;
-      for (var i = intPart.length - 1; i >= 0; i--) {
-        grouped = intPart.charAt(i) + grouped;
+      for (var i = s.length - 1; i >= 0; i--) {
+        out = s.charAt(i) + out;
         cnt++;
-        if (cnt % 3 === 0 && i > 0) grouped = ',' + grouped;
+        if (cnt % 3 === 0 && i > 0) out = ' ' + out;
       }
-      return sign + '$' + grouped + (parts[1] ? '.' + parts[1] : '');
+      return out;
     }
 
-    function escHtml(str) {
-      return String(str || '')
+    function fmtSum(n) {
+      return fmtInt(n) + " so'm";
+    }
+
+    function esc(s) {
+      return String(s || '')
         .split('&').join('&amp;')
         .split('<').join('&lt;')
         .split('>').join('&gt;')
         .split('"').join('&quot;');
     }
 
-    function getOrders() {
+    function moneyChange(el) {
+      if (!el) return;
+      var d = onlyDigits(el.value);
+      el.value = d ? fmtInt(parseInt(d, 10)) : '';
+      recalcForm();
+    }
+
+    function readOrders() {
       try {
         if (window.localStorage) {
           var raw = window.localStorage.getItem(DB_KEY);
           if (raw) {
-            var parsed = JSON.parse(raw);
-            if (parsed && parsed.length !== undefined) {
-              fallbackOrders = parsed;
-              return parsed;
+            var p = JSON.parse(raw);
+            if (p && p.length !== undefined) {
+              memoryOrders = p;
+              return p;
             }
           }
         }
       } catch (e) {}
-      return fallbackOrders || [];
+      return memoryOrders || [];
     }
 
-    function setOrders(list) {
-      fallbackOrders = list || [];
+    function writeOrders(list) {
+      memoryOrders = list || [];
       try {
         if (window.localStorage) {
-          window.localStorage.setItem(DB_KEY, JSON.stringify(fallbackOrders));
+          window.localStorage.setItem(DB_KEY, JSON.stringify(memoryOrders));
         }
       } catch (e) {}
-      refreshOrdersCount();
+      refreshBadges();
     }
 
-    function addLineRow(targetId, namePh, qtyPh, pricePh, dataObj, shapeOptions) {
-      var box = document.getElementById(targetId);
+    function addMenuBand(title, qty, amount) {
+      var box = document.getElementById('menuItemsContainer');
       if (!box) return;
-      var d = dataObj || {};
 
       var row = document.createElement('div');
-      row.className = shapeOptions ? 'row-4' : 'row-3';
+      row.className = 'menu-line';
 
-      var nameInput = document.createElement('input');
-      nameInput.type = 'text';
-      nameInput.placeholder = namePh;
-      nameInput.value = d.name || '';
+      var nameInp = document.createElement('input');
+      nameInp.type = 'text';
+      nameInp.placeholder = 'Taom / Menyu nomi';
+      nameInp.value = title ? String(title) : '';
 
-      var shapeSelect = null;
-      if (shapeOptions) {
-        shapeSelect = document.createElement('select');
-        for (var i = 0; i < shapeOptions.length; i++) {
-          var opt = document.createElement('option');
-          opt.value = shapeOptions[i];
-          opt.appendChild(document.createTextNode(shapeOptions[i]));
-          if (d.shapeType === shapeOptions[i]) opt.selected = true;
-          shapeSelect.appendChild(opt);
-        }
-      }
+      var qtyInp = document.createElement('input');
+      qtyInp.type = 'text';
+      qtyInp.setAttribute('inputmode', 'numeric');
+      qtyInp.placeholder = 'Soni';
+      qtyInp.value = qty && qty > 0 ? fmtInt(qty) : '';
+      qtyInp.oninput = function() { moneyChange(this); };
 
-      var qtyInput = document.createElement('input');
-      qtyInput.type = 'text';
-      qtyInput.setAttribute('inputmode', 'decimal');
-      qtyInput.placeholder = qtyPh;
-      qtyInput.value = d.qty ? String(d.qty) : '';
-      qtyInput.oninput = function() {
-        this.value = sanitizeDecimal(this.value);
-        recalcForm();
-      };
-
-      var priceInput = document.createElement('input');
-      priceInput.type = 'text';
-      priceInput.setAttribute('inputmode', 'decimal');
-      priceInput.placeholder = pricePh;
-      priceInput.value = d.price ? String(d.price) : '';
-      priceInput.oninput = function() {
-        this.value = sanitizeDecimal(this.value);
-        recalcForm();
-      };
+      var sumInp = document.createElement('input');
+      sumInp.type = 'text';
+      sumInp.setAttribute('inputmode', 'numeric');
+      sumInp.placeholder = 'Summa';
+      sumInp.value = amount && amount > 0 ? fmtInt(amount) : '';
+      sumInp.oninput = function() { moneyChange(this); };
 
       var delBtn = document.createElement('button');
       delBtn.type = 'button';
-      delBtn.className = 'btn-remove';
+      delBtn.className = 'btn-x';
       delBtn.appendChild(document.createTextNode('X'));
       delBtn.onclick = function() {
         if (row.parentNode) row.parentNode.removeChild(row);
         recalcForm();
       };
 
-      row.appendChild(nameInput);
-      if (shapeSelect) row.appendChild(shapeSelect);
-      row.appendChild(qtyInput);
-      row.appendChild(priceInput);
+      row.appendChild(nameInp);
+      row.appendChild(qtyInp);
+      row.appendChild(sumInp);
       row.appendChild(delBtn);
       box.appendChild(row);
       recalcForm();
     }
 
-    function readRows(targetId, hasShape) {
-      var rows = document.querySelectorAll('#' + targetId + ' > div');
+    function collectMenuBands() {
+      var rows = document.querySelectorAll('#menuItemsContainer .menu-line');
       var list = [];
       var sum = 0;
-
       for (var i = 0; i < rows.length; i++) {
-        var r = rows[i];
-        var inputs = r.getElementsByTagName('input');
-        var sel = r.getElementsByTagName('select')[0];
+        var ins = rows[i].getElementsByTagName('input');
+        var nm = ins[0] ? String(ins[0].value || '').trim() : '';
+        var q = ins[1] ? toNum(ins[1].value) : 0;
+        var am = ins[2] ? toNum(ins[2].value) : 0;
+        if (nm || q > 0 || am > 0) {
+          list.push({ name: nm || 'Menyu bandi', qty: q, amount: am });
+          sum += am;
+        }
+      }
+      return { list: list, sum: sum };
+    }
 
-        var nm = inputs[0] ? String(inputs[0].value || '').trim() : '';
-        var qty = inputs[1] ? parseNum(inputs[1].value) : 0;
-        var price = inputs[2] ? parseNum(inputs[2].value) : 0;
-        var sh = hasShape && sel ? sel.value : '';
-        var lineSum = qty * price;
+    function addCook(name, amount) {
+      var box = document.getElementById('cooksContainer');
+      if (!box) return;
 
-        if (nm || qty > 0 || price > 0) {
-          list.push({
-            name: nm,
-            shapeType: sh,
-            qty: qty,
-            price: price,
-            total: lineSum
-          });
-          sum += lineSum;
+      var row = document.createElement('div');
+      row.className = 'cook-line';
+
+      var nameInp = document.createElement('input');
+      nameInp.type = 'text';
+      nameInp.placeholder = 'Oshpaz ismi';
+      nameInp.value = name ? String(name) : '';
+
+      var sumInp = document.createElement('input');
+      sumInp.type = 'text';
+      sumInp.setAttribute('inputmode', 'numeric');
+      sumInp.placeholder = 'Summa';
+      sumInp.value = amount && amount > 0 ? fmtInt(amount) : '';
+      sumInp.oninput = function() { moneyChange(this); };
+
+      var delBtn = document.createElement('button');
+      delBtn.type = 'button';
+      delBtn.className = 'btn-x';
+      delBtn.appendChild(document.createTextNode('X'));
+      delBtn.onclick = function() {
+        if (row.parentNode) row.parentNode.removeChild(row);
+        recalcForm();
+      };
+
+      row.appendChild(nameInp);
+      row.appendChild(sumInp);
+      row.appendChild(delBtn);
+      box.appendChild(row);
+      recalcForm();
+    }
+
+    function collectCooks() {
+      var rows = document.querySelectorAll('#cooksContainer .cook-line');
+      var list = [];
+      var sum = 0;
+      for (var i = 0; i < rows.length; i++) {
+        var ins = rows[i].getElementsByTagName('input');
+        var nm = ins[0] ? String(ins[0].value || '').trim() : '';
+        var am = ins[1] ? toNum(ins[1].value) : 0;
+        if (nm || am > 0) {
+          list.push({ name: nm || 'Oshpaz', amount: am });
+          sum += am;
         }
       }
       return { list: list, sum: sum };
     }
 
     function recalcForm() {
-      var chairs = readRows('chairList', false);
-      var dishes = readRows('dishList', false);
-      var tables = readRows('tableList', true);
-      var fDishes = readRows('furshetDishList', false);
-      var fTables = readRows('furshetTableList', false);
-      var broken = readRows('brokenList', false);
+      var agreed = toNum(document.getElementById('agreedInput').value);
+      var deposit = toNum(document.getElementById('depositInput').value);
+      var grocery = toNum(document.getElementById('groceryInput').value);
+      var waiter = toNum(document.getElementById('waiterInput').value);
+      var dishwash = toNum(document.getElementById('dishwashInput').value);
+      var delivery = toNum(document.getElementById('deliveryInput').value);
+      var rental = toNum(document.getElementById('rentalInput').value);
 
-      document.getElementById('chairTotal').innerHTML = fmtMoney(chairs.sum);
-      document.getElementById('dishTotal').innerHTML = fmtMoney(dishes.sum);
-      document.getElementById('tableTotal').innerHTML = fmtMoney(tables.sum);
-      document.getElementById('furshetDishTotal').innerHTML = fmtMoney(fDishes.sum);
-      document.getElementById('furshetTableTotal').innerHTML = fmtMoney(fTables.sum);
+      var menuBands = collectMenuBands();
+      var cooks = collectCooks();
 
-      var brokenOnly = broken.sum;
-      document.getElementById('brokenTotal').innerHTML = fmtMoney(brokenOnly);
+      document.getElementById('menuItemsTotalText').innerHTML = fmtSum(menuBands.sum);
+      document.getElementById('cooksTotalText').innerHTML = fmtSum(cooks.sum);
 
-      var grandTotal = chairs.sum + dishes.sum + tables.sum + fDishes.sum + fTables.sum;
+      var expenseTotal = grocery + cooks.sum + waiter + dishwash + delivery + rental;
+      var netProfit = agreed - expenseTotal;
+      var remain = agreed - deposit;
 
-      var ehson = grandTotal * 0.03;
-      var reklama = grandTotal * 0.04;
-      var shukur = grandTotal * 0.18;
-      var akbar = grandTotal * 0.15;
-      var bank = grandTotal * 0.60;
+      var baseShare = netProfit > 0 ? netProfit : 0;
+      var charity = baseShare * 0.05;
+      var ads = baseShare * 0.05;
+      var bank = baseShare * 0.70;
+      var partners = baseShare * 0.20;
 
-      document.getElementById('sumGrand').innerHTML = fmtMoney(grandTotal);
-      document.getElementById('outEhson').innerHTML = fmtMoney(ehson);
-      document.getElementById('outReklama').innerHTML = fmtMoney(reklama);
-      document.getElementById('outShukur').innerHTML = fmtMoney(shukur);
-      document.getElementById('outAkbar').innerHTML = fmtMoney(akbar);
-      document.getElementById('outBank').innerHTML = fmtMoney(bank);
+      document.getElementById('expTotalText').innerHTML = fmtSum(expenseTotal);
+
+      var pEl = document.getElementById('profitTotalText');
+      pEl.innerHTML = fmtSum(netProfit);
+      pEl.className = netProfit >= 0 ? 'num-ok' : 'num-bad';
+
+      document.getElementById('remainText').innerHTML = fmtSum(remain);
+      document.getElementById('shareCharityText').innerHTML = fmtSum(charity);
+      document.getElementById('shareAdsText').innerHTML = fmtSum(ads);
+      document.getElementById('shareBankText').innerHTML = fmtSum(bank);
+      document.getElementById('sharePartnersText').innerHTML = fmtSum(partners);
 
       return {
-        chairs: chairs.list,
-        dishes: dishes.list,
-        tables: tables.list,
-        furshetDishes: fDishes.list,
-        furshetTables: fTables.list,
-        broken: broken.list,
-        brokenOnly: brokenOnly,
-        grandTotal: grandTotal,
-        ehson: ehson,
-        reklama: reklama,
-        shukur: shukur,
-        akbar: akbar,
-        bank: bank
+        agreed: agreed,
+        deposit: deposit,
+        remain: remain,
+        menuBands: menuBands.list,
+        menuBandsTotal: menuBands.sum,
+        grocery: grocery,
+        cooks: cooks.list,
+        cooksTotal: cooks.sum,
+        waiter: waiter,
+        dishwash: dishwash,
+        delivery: delivery,
+        rental: rental,
+        expenseTotal: expenseTotal,
+        netProfit: netProfit,
+        charity: charity,
+        ads: ads,
+        bank: bank,
+        partners: partners
       };
     }
 
-    function clearLists() {
-      document.getElementById('chairList').innerHTML = '';
-      document.getElementById('dishList').innerHTML = '';
-      document.getElementById('tableList').innerHTML = '';
-      document.getElementById('furshetDishList').innerHTML = '';
-      document.getElementById('furshetTableList').innerHTML = '';
-      document.getElementById('brokenList').innerHTML = '';
-    }
-
-    function setupDefaultRows() {
-      clearLists();
-      addLineRow('chairList', 'Stul nomi (yozma)', 'Soni', 'Narxi ($)', null, null);
-      addLineRow('dishList', 'Pasuda nomi (yozma)', 'Soni', 'Narxi ($)', null, null);
-      addLineRow('tableList', 'Stol nomi (yozma)', 'Soni', 'Narxi ($)', null, TABLE_SHAPES);
-      addLineRow('furshetDishList', 'Furshet pasuda nomi (yozma)', 'Soni', 'Narxi ($)', null, null);
-      addLineRow('furshetTableList', 'Stol yupkali / koktelniy (yozma)', 'Soni', 'Narxi ($)', null, null);
-      addLineRow('brokenList', 'Singan pasuda nomi (yozma)', 'Soni', 'Narxi ($)', null, null);
-      recalcForm();
-    }
-
-    function clearOrderForm() {
-      document.getElementById('recordId').value = '';
-      document.getElementById('formTitle').innerHTML = '1) Zakaz Prokat — Sana, Vaqt va Mijoz';
-      document.getElementById('clientName').value = '';
-      document.getElementById('clientPhone').value = '';
-      document.getElementById('orderNote').value = '';
-      document.getElementById('orderStatus').value = 'Zakaz olindi';
-      setupDefaultRows();
-    }
-
-    function switchTab(tab) {
+    function showTab(tab) {
       var panels = document.querySelectorAll('.panel');
       for (var i = 0; i < panels.length; i++) panels[i].className = 'panel';
-      var active = document.getElementById('panel-' + tab);
-      if (active) active.className = 'panel active';
+      var target = document.getElementById('panel-' + tab);
+      if (target) target.className = 'panel active';
 
-      var names = ['form', 'orders', 'stats', 'archive'];
-      for (var j = 0; j < names.length; j++) {
-        var btn = document.getElementById('tab-' + names[j]);
-        if (btn) btn.className = names[j] === tab ? 'nav-btn active' : 'nav-btn';
+      var tabNames = ['form', 'orders', 'stats', 'archive'];
+      for (var j = 0; j < tabNames.length; j++) {
+        var b = document.getElementById('tab-' + tabNames[j]);
+        if (b) b.className = tabNames[j] === tab ? 'tab-btn active' : 'tab-btn';
       }
 
       if (tab === 'orders') renderOrdersList();
-      if (tab === 'stats') renderStatsPanel();
       if (tab === 'archive') renderArchiveList();
+      if (tab === 'stats') renderMonthlyReport();
       window.scrollTo(0, 0);
     }
 
-    function saveOrder() {
-      var calc = recalcForm();
-      var recId = document.getElementById('recordId').value;
+    function clearForm() {
+      document.getElementById('recordId').value = '';
+      document.getElementById('formTitle').innerHTML = '1) Tadbir, Menyu va Mijoz';
+      document.getElementById('clientName').value = '';
+      document.getElementById('clientPhone').value = '';
+      document.getElementById('guestsInput').value = '';
+      document.getElementById('agreedInput').value = '';
+      document.getElementById('depositInput').value = '';
+      document.getElementById('groceryInput').value = '';
+      document.getElementById('waiterInput').value = '';
+      document.getElementById('dishwashInput').value = '';
+      document.getElementById('deliveryInput').value = '';
+      document.getElementById('rentalInput').value = '';
+      document.getElementById('noteInput').value = '';
+      document.getElementById('menuItemsContainer').innerHTML = '';
+      document.getElementById('cooksContainer').innerHTML = '';
+      recalcForm();
+    }
 
-      var entry = {
-        id: recId || String(new Date().getTime()),
-        date: document.getElementById('orderDate').value || '2026-12-10',
-        time: document.getElementById('orderTime').value || '',
-        clientName: String(document.getElementById('clientName').value || '').trim() || 'Nomsiz mijoz',
+    function saveRecord() {
+      var c = recalcForm();
+      var idVal = document.getElementById('recordId').value;
+      var evDate = document.getElementById('eventDate').value || '2026-12-10';
+      var clName = String(document.getElementById('clientName').value || '').trim() || 'Nomsiz mijoz';
+
+      var rec = {
+        id: idVal || String(new Date().getTime()),
+        eventType: document.getElementById('eventType').value,
+        menuType: document.getElementById('menuType').value,
+        eventDate: evDate,
+        eventTime: document.getElementById('eventTime').value || '',
+        clientName: clName,
         clientPhone: String(document.getElementById('clientPhone').value || '').trim(),
-        status: document.getElementById('orderStatus').value,
-        note: String(document.getElementById('orderNote').value || '').trim(),
+        guests: toNum(document.getElementById('guestsInput').value),
+        status: document.getElementById('statusInput').value,
+        note: String(document.getElementById('noteInput').value || '').trim(),
         archived: false,
-        chairs: calc.chairs,
-        dishes: calc.dishes,
-        tables: calc.tables,
-        furshetDishes: calc.furshetDishes,
-        furshetTables: calc.furshetTables,
-        broken: calc.broken,
-        brokenOnly: calc.brokenOnly,
-        grandTotal: calc.grandTotal,
-        ehson: calc.ehson,
-        reklama: calc.reklama,
-        shukur: calc.shukur,
-        akbar: calc.akbar,
-        bank: calc.bank
+        agreed: c.agreed,
+        deposit: c.deposit,
+        remain: c.remain,
+        menuBands: c.menuBands,
+        menuBandsTotal: c.menuBandsTotal,
+        grocery: c.grocery,
+        cooks: c.cooks,
+        cooksTotal: c.cooksTotal,
+        waiter: c.waiter,
+        dishwash: c.dishwash,
+        delivery: c.delivery,
+        rental: c.rental,
+        expenseTotal: c.expenseTotal,
+        netProfit: c.netProfit,
+        charity: c.charity,
+        ads: c.ads,
+        bank: c.bank,
+        partners: c.partners
       };
 
-      var list = getOrders().slice(0);
-      if (recId) {
-        for (var i = 0; i < list.length; i++) {
-          if (list[i].id === recId) {
-            entry.archived = !!list[i].archived;
-            list[i] = entry;
+      var orders = readOrders().slice(0);
+      if (idVal) {
+        for (var i = 0; i < orders.length; i++) {
+          if (orders[i].id === idVal) {
+            rec.archived = !!orders[i].archived;
+            orders[i] = rec;
           }
         }
       } else {
-        list.unshift(entry);
+        orders.unshift(rec);
       }
 
-      setOrders(list);
-      clearOrderForm();
-      switchTab('orders');
+      writeOrders(orders);
+      clearForm();
+      showTab('orders');
     }
 
-    function editOrder(id) {
-      var list = getOrders();
+    function editRecord(id) {
+      var orders = readOrders();
       var o = null;
-      for (var i = 0; i < list.length; i++) {
-        if (list[i].id === id) { o = list[i]; break; }
+      for (var i = 0; i < orders.length; i++) {
+        if (orders[i].id === id) { o = orders[i]; break; }
       }
       if (!o) return;
 
       document.getElementById('recordId').value = o.id;
-      document.getElementById('formTitle').innerHTML = 'Tahrirlash — ' + escHtml(o.clientName);
-      document.getElementById('orderDate').value = o.date || '2026-12-10';
-      document.getElementById('orderTime').value = o.time || '';
+      document.getElementById('formTitle').innerHTML = 'Tahrirlash: ' + esc(o.clientName);
+      document.getElementById('eventType').value = o.eventType || 'Banket';
+      document.getElementById('menuType').value = o.menuType || 'Bronza';
+      document.getElementById('eventDate').value = o.eventDate || '';
+      document.getElementById('eventTime').value = o.eventTime || '12:00';
       document.getElementById('clientName').value = o.clientName || '';
       document.getElementById('clientPhone').value = o.clientPhone || '';
-      document.getElementById('orderStatus').value = o.status || 'Zakaz olindi';
-      document.getElementById('orderNote').value = o.note || '';
+      document.getElementById('guestsInput').value = o.guests ? fmtInt(o.guests) : '';
+      document.getElementById('statusInput').value = o.status || 'Zakaz olindi';
+      document.getElementById('agreedInput').value = o.agreed ? fmtInt(o.agreed) : '';
+      document.getElementById('depositInput').value = o.deposit ? fmtInt(o.deposit) : '';
+      document.getElementById('groceryInput').value = o.grocery ? fmtInt(o.grocery) : '';
+      document.getElementById('waiterInput').value = o.waiter ? fmtInt(o.waiter) : '';
+      document.getElementById('dishwashInput').value = o.dishwash ? fmtInt(o.dishwash) : '';
+      document.getElementById('deliveryInput').value = o.delivery ? fmtInt(o.delivery) : '';
+      document.getElementById('rentalInput').value = o.rental ? fmtInt(o.rental) : '';
+      document.getElementById('noteInput').value = o.note || '';
 
-      clearLists();
-
-      if (o.chairs && o.chairs.length) {
-        for (var a = 0; a < o.chairs.length; a++) addLineRow('chairList', 'Stul nomi (yozma)', 'Soni', 'Narxi ($)', o.chairs[a], null);
-      } else {
-        addLineRow('chairList', 'Stul nomi (yozma)', 'Soni', 'Narxi ($)', null, null);
+      document.getElementById('menuItemsContainer').innerHTML = '';
+      if (o.menuBands && o.menuBands.length) {
+        for (var m = 0; m < o.menuBands.length; m++) {
+          addMenuBand(o.menuBands[m].name, o.menuBands[m].qty, o.menuBands[m].amount);
+        }
       }
 
-      if (o.dishes && o.dishes.length) {
-        for (var b = 0; b < o.dishes.length; b++) addLineRow('dishList', 'Pasuda nomi (yozma)', 'Soni', 'Narxi ($)', o.dishes[b], null);
-      } else {
-        addLineRow('dishList', 'Pasuda nomi (yozma)', 'Soni', 'Narxi ($)', null, null);
-      }
-
-      if (o.tables && o.tables.length) {
-        for (var c = 0; c < o.tables.length; c++) addLineRow('tableList', 'Stol nomi (yozma)', 'Soni', 'Narxi ($)', o.tables[c], TABLE_SHAPES);
-      } else {
-        addLineRow('tableList', 'Stol nomi (yozma)', 'Soni', 'Narxi ($)', null, TABLE_SHAPES);
-      }
-
-      if (o.furshetDishes && o.furshetDishes.length) {
-        for (var d = 0; d < o.furshetDishes.length; d++) addLineRow('furshetDishList', 'Furshet pasuda nomi (yozma)', 'Soni', 'Narxi ($)', o.furshetDishes[d], null);
-      } else {
-        addLineRow('furshetDishList', 'Furshet pasuda nomi (yozma)', 'Soni', 'Narxi ($)', null, null);
-      }
-
-      if (o.furshetTables && o.furshetTables.length) {
-        for (var e = 0; e < o.furshetTables.length; e++) addLineRow('furshetTableList', 'Stol yupkali / koktelniy (yozma)', 'Soni', 'Narxi ($)', o.furshetTables[e], null);
-      } else {
-        addLineRow('furshetTableList', 'Stol yupkali / koktelniy (yozma)', 'Soni', 'Narxi ($)', null, null);
-      }
-
-      if (o.broken && o.broken.length) {
-        for (var f = 0; f < o.broken.length; f++) addLineRow('brokenList', 'Singan pasuda nomi (yozma)', 'Soni', 'Narxi ($)', o.broken[f], null);
-      } else {
-        addLineRow('brokenList', 'Singan pasuda nomi (yozma)', 'Soni', 'Narxi ($)', null, null);
+      document.getElementById('cooksContainer').innerHTML = '';
+      if (o.cooks && o.cooks.length) {
+        for (var j = 0; j < o.cooks.length; j++) {
+          addCook(o.cooks[j].name, o.cooks[j].amount);
+        }
       }
 
       recalcForm();
-      switchTab('form');
+      showTab('form');
     }
 
-    function setOrderStatus(id, status) {
-      var list = getOrders().slice(0);
-      for (var i = 0; i < list.length; i++) {
-        if (list[i].id === id) list[i].status = status;
+    function toggleDrawer(id) {
+      var el = document.getElementById('drawer-' + id);
+      if (el) {
+        el.className = el.className.indexOf('open') > -1 ? 'detail-drawer' : 'detail-drawer open';
       }
-      setOrders(list);
-      renderOrdersList();
-      renderArchiveList();
     }
 
     function toggleArchive(id) {
-      var list = getOrders().slice(0);
+      var list = readOrders().slice(0);
       for (var i = 0; i < list.length; i++) {
         if (list[i].id === id) list[i].archived = !list[i].archived;
       }
-      setOrders(list);
+      writeOrders(list);
       renderOrdersList();
       renderArchiveList();
     }
 
-    function deleteOrder(id) {
-      var list = getOrders();
+    function removeRecord(id) {
+      var list = readOrders();
       var next = [];
       for (var i = 0; i < list.length; i++) {
         if (list[i].id !== id) next.push(list[i]);
       }
-      setOrders(next);
+      writeOrders(next);
       renderOrdersList();
       renderArchiveList();
     }
 
-    function formatGroupText(arr, withShape) {
-      if (!arr || !arr.length) return "Yo'q";
-      var out = [];
-      for (var i = 0; i < arr.length; i++) {
-        var x = arr[i];
-        var title = (x.name || 'Nomsiz') + (withShape && x.shapeType ? ' [' + x.shapeType + ']' : '');
-        out.push(escHtml(title) + ' — ' + x.qty + ' ta × ' + fmtMoney(x.price) + ' (' + fmtMoney(x.total) + ')');
+    function cardHtml(o, isArch) {
+      var rem = (o.agreed || 0) - (o.deposit || 0);
+      var menuStr = 'Kiritilmagan';
+      if (o.menuBands && o.menuBands.length) {
+        var mArr = [];
+        for (var m = 0; m < o.menuBands.length; m++) {
+          mArr.push(esc(o.menuBands[m].name) + (o.menuBands[m].qty ? ' (' + o.menuBands[m].qty + ')' : '') + ': ' + fmtSum(o.menuBands[m].amount));
+        }
+        menuStr = mArr.join(', ');
       }
-      return out.join('; ');
-    }
 
-    function getPillClass(st) {
-      if (st === 'Zakaz tugatildi') return 'pill done';
-      if (st === 'Zakaz otmen boldi') return 'pill cancel';
-      return 'pill';
-    }
-
-    function buildOrderCard(o, isArchived) {
-      var cleanGrand = o.grandTotal || 0;
-      var cleanBroken = o.brokenOnly || 0;
+      var cooksStr = 'Kiritilmagan';
+      if (o.cooks && o.cooks.length) {
+        var arr = [];
+        for (var i = 0; i < o.cooks.length; i++) {
+          arr.push(esc(o.cooks[i].name) + ': ' + fmtSum(o.cooks[i].amount));
+        }
+        cooksStr = arr.join(', ');
+      }
 
       return (
-        '<article class="order-card">' +
-          '<div class="order-top">' +
+        '<article class="order-item">' +
+          '<div class="order-head">' +
             '<div>' +
-              '<div class="order-client">Prokat Banket — ' + escHtml(o.clientName) + '</div>' +
-              '<div class="order-meta">' +
-                'Sana: <b>' + escHtml(o.date) + '</b> | Vaqt: <b>' + escHtml(o.time || '-') + '</b> | Tel: <b>' + escHtml(o.clientPhone || '-') + '</b><br/>' +
-                'Umumiy summa: <span class="grand-num">' + fmtMoney(cleanGrand) + '</span> | ' +
-                '<span style="color:#b42318;font-weight:800;">Singan (alohida): ' + fmtMoney(cleanBroken) + '</span>' +
+              '<div class="order-title">' + esc(o.clientName) + ' — ' + esc(o.eventType) + ' (' + esc(o.menuType) + ')</div>' +
+              '<div class="order-sub">' +
+                'Sana: <b>' + esc(o.eventDate) + '</b> (' + esc(o.eventTime || '-') + ') | Mehmon: <b>' + fmtInt(o.guests) + ' ta</b><br/>' +
+                'Tel: ' + esc(o.clientPhone || '-') + ' | Zaklad: <b>' + fmtSum(o.deposit) + '</b> | Qoldiq: <b>' + fmtSum(rem) + '</b>' +
               '</div>' +
             '</div>' +
-            '<span class="' + getPillClass(o.status) + '">' + escHtml(o.status || 'Zakaz olindi') + '</span>' +
+            '<span class="tag' + (o.status === 'Bajarildi' ? ' done' : '') + '">' + esc(o.status || 'Zakaz olindi') + '</span>' +
           '</div>' +
-          '<div class="order-detail">' +
-            '<b>3) Stul:</b> ' + formatGroupText(o.chairs, false) + '<br/>' +
-            '<b>4) Pasuda:</b> ' + formatGroupText(o.dishes, false) + '<br/>' +
-            '<b>5) Stol:</b> ' + formatGroupText(o.tables, true) + '<br/>' +
-            '<b>6) Furshet pasuda:</b> ' + formatGroupText(o.furshetDishes, false) + '<br/>' +
-            '<b>7) Furshet stol:</b> ' + formatGroupText(o.furshetTables, false) + '<br/>' +
-            '<b style="color:#b42318;">Singan pasudalar (alohida):</b> ' + formatGroupText(o.broken, false) + ' (Jami: ' + fmtMoney(cleanBroken) + ')<br/>' +
-            '<b>Ulushlar (Umumiy summadan):</b> Ehson(3%) ' + fmtMoney(o.ehson) + ' • Reklama(4%) ' + fmtMoney(o.reklama) + ' • Shukur(18%) ' + fmtMoney(o.shukur) + ' • Akbar(15%) ' + fmtMoney(o.akbar) + ' • Bank(60%) ' + fmtMoney(o.bank) +
-            (o.note ? '<br/><b>Izoh:</b> ' + escHtml(o.note) : '') +
+          '<div class="order-3col">' +
+            '<div>Kelishilgan:<br/><b>' + fmtSum(o.agreed) + '</b></div>' +
+            '<div>Xarajat:<br/><b style="color:#c92a2a">' + fmtSum(o.expenseTotal) + '</b></div>' +
+            '<div>Sof foyda:<br/><b style="color:#0f5132">' + fmtSum(o.netProfit) + '</b></div>' +
           '</div>' +
-          '<div class="action-bar">' +
-            '<button type="button" style="background:#e6f4ec;color:#0f5132;" onclick="editOrder(\'' + escHtml(o.id) + '\')">Tahrirlash</button>' +
-            '<button type="button" style="background:#dbeafe;color:#1d4ed8;" onclick="setOrderStatus(\'' + escHtml(o.id) + '\', \'Zakaz tugatildi\')">Tugatildi</button>' +
-            '<button type="button" style="background:#fef3c7;color:#92400e;" onclick="setOrderStatus(\'' + escHtml(o.id) + '\', \'Zakaz otmen boldi\')">Otmen</button>' +
-            '<button type="button" style="background:#f1f5f9;color:#0f172a;" onclick="toggleArchive(\'' + escHtml(o.id) + '\')">' + (isArchived ? 'Qaytarish' : 'Arxiv') + '</button>' +
-            '<button type="button" style="background:#fef3f2;color:#b42318;" onclick="deleteOrder(\'' + escHtml(o.id) + '\')">O\'chirish</button>' +
+          '<div id="drawer-' + esc(o.id) + '" class="detail-drawer">' +
+            '<b>Menyu tarkibi:</b> ' + menuStr + ' (Jami: ' + fmtSum(o.menuBandsTotal) + ')<br/>' +
+            '<b>Xarajatlar tafsiloti:</b><br/>' +
+            '• Bozorlik: <b>' + fmtSum(o.grocery) + '</b><br/>' +
+            '• Oshpazlar: <b>' + cooksStr + '</b> (Jami: ' + fmtSum(o.cooksTotal) + ')<br/>' +
+            '• Ofitsant: <b>' + fmtSum(o.waiter) + '</b> | Moyka: <b>' + fmtSum(o.dishwash) + '</b><br/>' +
+            '• Dostavka: <b>' + fmtSum(o.delivery) + '</b> | Prokat/Anjom: <b>' + fmtSum(o.rental) + '</b><br/>' +
+            '<b>Ulushlar:</b> Ehson(5%) ' + fmtSum(o.charity) + ' • Reklama(5%) ' + fmtSum(o.ads) + ' • Bank(70%) ' + fmtSum(o.bank) + ' • Miraziz aka va Rasul(20%) ' + fmtSum(o.partners) +
+            (o.note ? '<br/><b>Izoh:</b> ' + esc(o.note) : '') +
+          '</div>' +
+          '<div class="order-btns">' +
+            '<button type="button" style="background:#e2e8f0;color:#1e293b;" onclick="toggleDrawer(\'' + esc(o.id) + '\')">Tafsilot</button>' +
+            '<button type="button" style="background:#e6f4ec;color:#0f5132;" onclick="editRecord(\'' + esc(o.id) + '\')">Tahrir</button>' +
+            '<button type="button" style="background:#e0f2fe;color:#075985;" onclick="toggleArchive(\'' + esc(o.id) + '\')">' + (isArch ? 'Qaytarish' : 'Arxiv') + '</button>' +
+            '<button type="button" style="background:#fff5f5;color:#c92a2a;" onclick="removeRecord(\'' + esc(o.id) + '\')">O\'chirish</button>' +
           '</div>' +
         '</article>'
       );
     }
 
     function renderOrdersList() {
-      var stFilter = document.getElementById('filterStatus').value;
-      var list = getOrders();
-      var html = '';
-      for (var i = 0; i < list.length; i++) {
-        var o = list[i];
-        if (!o.archived && (stFilter === 'ALL' || o.status === stFilter)) {
-          html += buildOrderCard(o, false);
+      var selDate = document.getElementById('filterByDate').value;
+      var all = readOrders();
+      var items = [];
+      for (var i = 0; i < all.length; i++) {
+        if (!all[i].archived && (!selDate || all[i].eventDate === selDate)) {
+          items.push(all[i]);
         }
       }
-      document.getElementById('ordersContainer').innerHTML =
-        html || '<div class="empty">Hozircha zakazlar yo\'q. "Zakaz" bo\'limidan yangi zakaz qo\'shing.</div>';
+      var box = document.getElementById('ordersListBox');
+      if (!items.length) {
+        box.innerHTML = '<div class="empty-state">Hozircha faol zakaz banketlar yo\'q.</div>';
+        return;
+      }
+      var html = '';
+      for (var j = 0; j < items.length; j++) {
+        html += cardHtml(items[j], false);
+      }
+      box.innerHTML = html;
     }
 
     function renderArchiveList() {
-      var list = getOrders();
+      var all = readOrders();
       var html = '';
-      for (var i = 0; i < list.length; i++) {
-        if (list[i].archived) html += buildOrderCard(list[i], true);
+      for (var i = 0; i < all.length; i++) {
+        if (all[i].archived) html += cardHtml(all[i], true);
       }
-      document.getElementById('archiveContainer').innerHTML =
-        html || '<div class="empty">Arxivda zakazlar yo\'q.</div>';
+      document.getElementById('archiveListBox').innerHTML =
+        html || '<div class="empty-state">Arxivda buyurtmalar yo\'q.</div>';
     }
 
-    function renderStatsPanel() {
-      var ym = document.getElementById('statsMonth').value;
-      var list = getOrders();
-      var count = 0, totalSum = 0, brokenSum = 0;
-      var ehson = 0, reklama = 0, shukur = 0, akbar = 0, bank = 0;
-
-      for (var i = 0; i < list.length; i++) {
-        var o = list[i];
-        if (o.status === 'Zakaz otmen boldi') continue;
-        if (!ym || String(o.date || '').indexOf(ym) === 0) {
-          count++;
-          totalSum += (o.grandTotal || 0);
-          brokenSum += (o.brokenOnly || 0);
-          ehson += (o.ehson || 0);
-          reklama += (o.reklama || 0);
-          shukur += (o.shukur || 0);
-          akbar += (o.akbar || 0);
-          bank += (o.bank || 0);
+    function renderMonthlyReport() {
+      var ym = document.getElementById('monthPicker').value;
+      var all = readOrders();
+      var rows = [];
+      for (var i = 0; i < all.length; i++) {
+        if (!ym || String(all[i].eventDate || '').indexOf(ym) === 0) {
+          rows.push(all[i]);
         }
       }
 
-      var shukurFixa = 500;
-      var akbarFixa = 500;
-      var totalFixa = shukurFixa + akbarFixa;
-      var bankAfterFixa = bank - totalFixa;
+      var count = rows.length, guests = 0, income = 0, expense = 0, profit = 0;
+      var charity = 0, ads = 0, bank = 0, partners = 0;
 
-      document.getElementById('statsContainer').innerHTML =
-        '<div class="tahlil-hero">' +
-          '<div class="stat-line"><span>Hisobga olingan zakazlar:</span><b>' + count + ' ta</b></div>' +
-          '<div class="stat-line"><span>Umumiy prokat tushumi (100%):</span><span class="grand-num">' + fmtMoney(totalSum) + '</span></div>' +
-          '<div class="stat-line"><span>Singan pasudalar summasi (Alohida):</span><span class="broken-num">' + fmtMoney(brokenSum) + '</span></div>' +
-        '</div>' +
-        '<div style="font-size:13px;font-weight:900;color:#0f5132;margin-bottom:4px;">Ulushlar taqsimoti (Jami 100%)</div>' +
+      for (var j = 0; j < rows.length; j++) {
+        var o = rows[j];
+        guests += (o.guests || 0);
+        income += (o.agreed || 0);
+        expense += (o.expenseTotal || 0);
+        profit += (o.netProfit || 0);
+        charity += (o.charity || 0);
+        ads += (o.ads || 0);
+        bank += (o.bank || 0);
+        partners += (o.partners || 0);
+      }
+
+      document.getElementById('monthlyReportBox').innerHTML =
+        '<div class="metric-row"><span>Zakazlar soni:</span><b>' + count + ' ta</b></div>' +
+        '<div class="metric-row"><span>Jami mehmonlar:</span><b>' + fmtInt(guests) + ' ta</b></div>' +
+        '<div class="metric-row"><span>Jami kelishilgan tushum:</span><b>' + fmtSum(income) + '</b></div>' +
+        '<div class="metric-row"><span>Jami xarajatlar:</span><b class="num-exp">' + fmtSum(expense) + '</b></div>' +
+        '<div class="metric-row"><span>Jami sof foyda:</span><b class="' + (profit >= 0 ? 'num-ok' : 'num-bad') + '">' + fmtSum(profit) + '</b></div>' +
         '<div class="shares-grid">' +
-          '<div class="share-box">' +
-            '<div class="share-top"><span class="share-label">Ehson</span><span class="share-pct">3%</span></div>' +
-            '<div class="share-amount">' + fmtMoney(ehson) + '</div>' +
-            '<div class="share-sub">Umumiy tushumdan 3%</div>' +
-          '</div>' +
-          '<div class="share-box">' +
-            '<div class="share-top"><span class="share-label">Reklama</span><span class="share-pct">4%</span></div>' +
-            '<div class="share-amount">' + fmtMoney(reklama) + '</div>' +
-            '<div class="share-sub">Umumiy tushumdan 4%</div>' +
-          '</div>' +
-          '<div class="share-box">' +
-            '<div class="share-top"><span class="share-label">Shukur ulushi</span><span class="share-pct">18%</span></div>' +
-            '<div class="share-amount">' + fmtMoney(shukur) + '</div>' +
-            '<div class="share-sub">Foiz ulushi (18%)</div>' +
-          '</div>' +
-          '<div class="share-box">' +
-            '<div class="share-top"><span class="share-label">Akbar ulushi</span><span class="share-pct">15%</span></div>' +
-            '<div class="share-amount">' + fmtMoney(akbar) + '</div>' +
-            '<div class="share-sub">Foiz ulushi (15%)</div>' +
-          '</div>' +
-          '<div class="share-box span-2">' +
-            '<div class="share-top"><span class="share-label">Bank tushumi</span><span class="share-pct">60%</span></div>' +
-            '<div class="share-amount">' + fmtMoney(bank) + '</div>' +
-            '<div class="share-sub">Fiksa berishdan oldingi Bank summasi (60%)</div>' +
-          '</div>' +
-        '</div>' +
-        '<div class="fixa-box">' +
-          '<div class="fixa-title">Oylik fiksa hisobi (Bank tushumidan alohida: $500 + $500)</div>' +
-          '<div class="stat-line"><span>Shukur oylik fiksa:</span><b>$500</b></div>' +
-          '<div class="stat-line"><span>Akbar oylik fiksa:</span><b>$500</b></div>' +
-          '<div class="stat-line"><span>Jami oylik fiksa:</span><b>' + fmtMoney(totalFixa) + '</b></div>' +
-          '<div class="stat-line"><span>Fiksa ayrilgandan keyin Bank qoldig\'i:</span><b style="font-size:16px;color:' + (bankAfterFixa >= 0 ? '#0f5132' : '#b42318') + ';">' + fmtMoney(bankAfterFixa) + '</b></div>' +
+          '<div class="share-item"><div class="share-name">Ehson (5%)</div><div class="share-val">' + fmtSum(charity) + '</div></div>' +
+          '<div class="share-item"><div class="share-name">Reklama (5%)</div><div class="share-val">' + fmtSum(ads) + '</div></div>' +
+          '<div class="share-item"><div class="share-name">Bank (70%)</div><div class="share-val">' + fmtSum(bank) + '</div></div>' +
+          '<div class="share-item"><div class="share-name">Miraziz aka va Rasul (20%)</div><div class="share-val">' + fmtSum(partners) + '</div></div>' +
         '</div>';
     }
 
-    function refreshOrdersCount() {
-      var list = getOrders();
-      var cnt = 0;
-      for (var i = 0; i < list.length; i++) {
-        if (!list[i].archived) cnt++;
+    function refreshBadges() {
+      var all = readOrders();
+      var n = 0;
+      for (var i = 0; i < all.length; i++) {
+        if (!all[i].archived) n++;
       }
       var el = document.getElementById('tab-orders');
-      if (el) el.innerHTML = 'Ro\'yxat (' + cnt + ')';
+      if (el) el.innerHTML = 'Buyurtmalar (' + n + ')';
     }
 
-    function downloadBackup() {
-      var jsonStr = JSON.stringify(getOrders(), null, 2);
-      var blob = new Blob([jsonStr], { type: 'application/json' });
+    function downloadJsonBackup() {
+      var data = JSON.stringify(readOrders(), null, 2);
+      var blob = new Blob([data], { type: 'application/json' });
       var url = URL.createObjectURL(blob);
       var a = document.createElement('a');
       a.href = url;
-      a.download = 'prokat_banket_backup.json';
+      a.download = 'zakaz_banket_backup.json';
       document.body.appendChild(a);
       a.click();
       document.body.removeChild(a);
     }
 
-    function uploadBackup(ev) {
+    function restoreJsonBackup(ev) {
       var f = ev.target.files && ev.target.files[0];
       if (!f) return;
-      var reader = new FileReader();
-      reader.onload = function() {
+      var r = new FileReader();
+      r.onload = function() {
         try {
-          var parsed = JSON.parse(reader.result);
-          if (parsed && parsed.length !== undefined) {
-            setOrders(parsed);
+          var p = JSON.parse(r.result);
+          if (p && p.length !== undefined) {
+            writeOrders(p);
             renderOrdersList();
             renderArchiveList();
-            renderStatsPanel();
+            renderMonthlyReport();
           }
         } catch (e) {}
       };
-      reader.readAsText(f);
+      r.readAsText(f);
       ev.target.value = '';
     }
 
-    document.getElementById('addChairBtn').onclick = function() {
-      addLineRow('chairList', 'Stul nomi (yozma)', 'Soni', 'Narxi ($)', null, null);
-    };
-    document.getElementById('addDishBtn').onclick = function() {
-      addLineRow('dishList', 'Pasuda nomi (yozma)', 'Soni', 'Narxi ($)', null, null);
-    };
-    document.getElementById('addTableBtn').onclick = function() {
-      addLineRow('tableList', 'Stol nomi (yozma)', 'Soni', 'Narxi ($)', null, TABLE_SHAPES);
-    };
-    document.getElementById('addFurshetDishBtn').onclick = function() {
-      addLineRow('furshetDishList', 'Furshet pasuda nomi (yozma)', 'Soni', 'Narxi ($)', null, null);
-    };
-    document.getElementById('addFurshetTableBtn').onclick = function() {
-      addLineRow('furshetTableList', 'Stol yupkali / koktelniy (yozma)', 'Soni', 'Narxi ($)', null, null);
-    };
-    document.getElementById('addBrokenBtn').onclick = function() {
-      addLineRow('brokenList', 'Singan pasuda nomi (yozma)', 'Soni', 'Narxi ($)', null, null);
-    };
+    var btnMenu = document.getElementById('addMenuBtn');
+    if (btnMenu) {
+      btnMenu.onclick = function() { addMenuBand('', 0, 0); };
+    }
 
-    setupDefaultRows();
-    refreshOrdersCount();
+    var btnCook = document.getElementById('addCookBtn');
+    if (btnCook) {
+      btnCook.onclick = function() { addCook('', 0); };
+    }
+
+    refreshBadges();
+    recalcForm();
   </script>
 </body>
 </html>
