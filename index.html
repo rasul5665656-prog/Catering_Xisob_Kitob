@@ -827,10 +827,10 @@
   </main>
 
   <script>
-    var Z_DB_KEY = 'zakaz_banket_fixed_v1';
-    var P_DB_KEY = 'prokat_banket_fixed_v1';
-    var Z_SNAP_KEY = 'zakaz_banket_snap_v1';
-    var P_SNAP_KEY = 'prokat_banket_snap_v1';
+    var Z_DB_KEY = 'zakaz_banket_2026_12_10_v1';
+    var P_DB_KEY = 'prokat_banket_2026_12_10_v1';
+    var Z_SNAP_KEY = 'zakaz_banket_snap_2026_12_10_v1';
+    var P_SNAP_KEY = 'prokat_banket_snap_2026_12_10_v1';
     var zMem = [];
     var pMem = [];
     var zSnap = [];
@@ -946,7 +946,7 @@
       writeDb(kind, restored, true);
       if (kind === 'prokat') { pRenderOrders(); pRenderArchive(); pRenderStats(); }
       else { zRenderOrders(); zRenderArchive(); zRenderStats(); }
-      if (msgEl) msgEl.textContent = 'Ma\'lumotlar qayta tiklandi (' + restored.length + ' ta yozuv).';
+      if (msgEl) msgEl.textContent = "Ma'lumotlar qayta tiklandi (" + restored.length + ' ta yozuv).';
     }
 
     function refreshOrdersBadge() {
@@ -1174,4 +1174,475 @@
       document.getElementById('z-statusInput').value = st;
       document.getElementById('z-agreedInput').value = o.agreed ? fmtInt(o.agreed) : '';
       document.getElementById('z-depositInput').value = o.deposit ? fmtInt(o.deposit) : '';
-      document.getElementById('z
+      document.getElementById('z-menuText').value = o.menuText || '';
+      document.getElementById('z-groceryInput').value = o.grocery ? fmtInt(o.grocery) : '';
+      document.getElementById('z-waiterInput').value = o.waiter ? fmtInt(o.waiter) : '';
+      document.getElementById('z-dishwashInput').value = o.dishwash ? fmtInt(o.dishwash) : '';
+      document.getElementById('z-deliveryInput').value = o.delivery ? fmtInt(o.delivery) : '';
+      document.getElementById('z-rentalInput').value = o.rental ? fmtInt(o.rental) : '';
+      document.getElementById('z-noteInput').value = o.note || '';
+
+      document.getElementById('z-cooksContainer').innerHTML = '';
+      if (o.cooks && o.cooks.length) {
+        for (var j = 0; j < o.cooks.length; j++) {
+          zAddCook(o.cooks[j].name, o.cooks[j].amount);
+        }
+      } else {
+        zAddCook('', 0);
+      }
+
+      zRecalc();
+      showTab('form');
+    }
+
+    function zCardHtml(o, isArch) {
+      var rem = (o.agreed || 0) - (o.deposit || 0);
+      var cooksStr = 'Kiritilmagan';
+      if (o.cooks && o.cooks.length) {
+        var arr = [];
+        for (var i = 0; i < o.cooks.length; i++) {
+          arr.push(esc(o.cooks[i].name) + ': ' + fmtSum(o.cooks[i].amount));
+        }
+        cooksStr = arr.join(', ');
+      }
+      var st = o.status || 'Zakaz olindi';
+      var tagCls = 'tag';
+      if (st === 'Zakaz tugatildi') tagCls = 'tag done';
+      else if (st === 'Zakaz bekor qilindi') tagCls = 'tag cancel';
+
+      return (
+        '<article class="order-item">' +
+          '<div class="order-head">' +
+            '<div>' +
+              '<div class="order-title">' + esc(o.clientName) + ' — ' + esc(o.eventType) + ' (' + esc(o.menuType) + ')</div>' +
+              '<div class="order-sub">' +
+                'Sana: <b>' + esc(o.eventDate) + '</b> (' + esc(o.eventTime || '-') + ') | Mehmon: <b>' + fmtInt(o.guests) + ' ta</b><br/>' +
+                'Tel: ' + esc(o.clientPhone || '-') + ' | Zaklad: <b>' + fmtSum(o.deposit) + '</b> | Qoldiq: <b>' + fmtSum(rem) + '</b>' +
+              '</div>' +
+            '</div>' +
+            '<span class="' + tagCls + '">' + esc(st) + '</span>' +
+          '</div>' +
+          '<div class="order-3col">' +
+            '<div>Kelishilgan:<br/><b>' + fmtSum(o.agreed) + '</b></div>' +
+            '<div>Xarajat:<br/><b style="color:#c92a2a">' + fmtSum(o.expenseTotal) + '</b></div>' +
+            '<div>Sof foyda:<br/><b style="color:#0f5132">' + fmtSum(o.netProfit) + '</b></div>' +
+          '</div>' +
+          '<div id="z-drawer-' + esc(o.id) + '" class="detail-drawer">' +
+            '<b>Menu tarkibi:</b>\n' + esc(o.menuText || 'Kiritilmagan') + '\n\n' +
+            '<b>Xarajatlar:</b> Bozorlik <b>' + fmtSum(o.grocery) + '</b> • Oshpazlar <b>' + cooksStr + '</b> (Jami: ' + fmtSum(o.cooksTotal) + ') • Ofitsant <b>' + fmtSum(o.waiter) + '</b> • Moyka <b>' + fmtSum(o.dishwash) + '</b> • Dostavka <b>' + fmtSum(o.delivery) + '</b> • Prokat ijarasi va summasi <b>' + fmtSum(o.rental) + '</b>\n' +
+            '<b>Ulushlar:</b> Ehson(5%) ' + fmtSum(o.charity) + ' • Reklama(5%) ' + fmtSum(o.ads) + ' • Bank(70%) ' + fmtSum(o.bank) + ' • MR 20% ' + fmtSum(o.partners) +
+            (o.note ? '\n<b>Tadbir izoh:</b> ' + esc(o.note) : '') +
+          '</div>' +
+          '<div class="order-btns">' +
+            '<button type="button" style="background:#e2e8f0;color:#1e293b;" onclick="toggleDrawer(\'z-drawer-' + esc(o.id) + '\')">Tafsilot</button>' +
+            '<button type="button" style="background:#e6f4ec;color:#0f5132;" onclick="zEditRecord(\'' + esc(o.id) + '\')">Tahrir</button>' +
+            '<button type="button" style="background:#e0f2fe;color:#075985;" onclick="toggleArchive(\'zakaz\',\'' + esc(o.id) + '\')">' + (isArch ? 'Qaytarish' : 'Arxiv') + '</button>' +
+            '<button type="button" style="background:#fff5f5;color:#c92a2a;" onclick="removeRecord(\'zakaz\',\'' + esc(o.id) + '\')">O\'chirish</button>' +
+          '</div>' +
+        '</article>'
+      );
+    }
+
+    function zRenderOrders() {
+      var sel = document.getElementById('z-filterByDate').value;
+      var all = readDb('zakaz');
+      var html = '';
+      for (var i = 0; i < all.length; i++) {
+        if (!all[i].archived && (!sel || all[i].eventDate === sel)) html += zCardHtml(all[i], false);
+      }
+      document.getElementById('z-ordersListBox').innerHTML = html || '<div class="empty-state">Zakaz banket buyurtmalari yo\'q.</div>';
+    }
+
+    function zRenderArchive() {
+      var all = readDb('zakaz');
+      var html = '';
+      for (var i = 0; i < all.length; i++) {
+        if (all[i].archived) html += zCardHtml(all[i], true);
+      }
+      document.getElementById('z-archiveListBox').innerHTML = html || '<div class="empty-state">Arxivda zakaz banketlar yo\'q.</div>';
+    }
+
+    function zRenderStats() {
+      var ym = document.getElementById('z-monthPicker').value;
+      var all = readDb('zakaz');
+      var count = 0, guests = 0, income = 0, expense = 0, profit = 0, charity = 0, ads = 0, bank = 0, partners = 0;
+      for (var i = 0; i < all.length; i++) {
+        var o = all[i];
+        if (!ym || String(o.eventDate || '').indexOf(ym) === 0) {
+          count++;
+          guests += (o.guests || 0);
+          income += (o.agreed || 0);
+          expense += (o.expenseTotal || 0);
+          profit += (o.netProfit || 0);
+          charity += (o.charity || 0);
+          ads += (o.ads || 0);
+          bank += (o.bank || 0);
+          partners += (o.partners || 0);
+        }
+      }
+      document.getElementById('z-monthlyReportBox').innerHTML =
+        '<div class="metric-row"><span>Zakazlar soni:</span><b>' + count + ' ta</b></div>' +
+        '<div class="metric-row"><span>Jami mehmonlar:</span><b>' + fmtInt(guests) + ' ta</b></div>' +
+        '<div class="metric-row"><span>Jami kelishilgan tushum:</span><b>' + fmtSum(income) + '</b></div>' +
+        '<div class="metric-row"><span>Jami xarajatlar:</span><b class="num-exp">' + fmtSum(expense) + '</b></div>' +
+        '<div class="metric-row"><span>Jami sof foyda:</span><b class="' + (profit >= 0 ? 'num-ok' : 'num-bad') + '">' + fmtSum(profit) + '</b></div>' +
+        '<div class="shares-grid">' +
+          '<div class="share-item"><div class="share-name">Ehson (5%)</div><div class="share-val">' + fmtSum(charity) + '</div></div>' +
+          '<div class="share-item"><div class="share-name">Reklama (5%)</div><div class="share-val">' + fmtSum(ads) + '</div></div>' +
+          '<div class="share-item"><div class="share-name">Bank (70%)</div><div class="share-val">' + fmtSum(bank) + '</div></div>' +
+          '<div class="share-item"><div class="share-name">MR 20%</div><div class="share-val">' + fmtSum(partners) + '</div></div>' +
+        '</div>';
+    }
+
+    /* ---------------- PROKAT BANKET LOGIKASI ---------------- */
+    function pMoney(el) {
+      if (!el) return;
+      var d = onlyDigits(el.value);
+      var f = d ? fmtInt(parseInt(d, 10)) : '';
+      if (el.value !== f) el.value = f;
+      pRecalc();
+    }
+
+    function pRecalc() {
+      var stolOddiyCount = toNum(document.getElementById('p-stolOddiyCount').value);
+      var stolOddiyPrice = toNum(document.getElementById('p-stolOddiyPrice').value);
+      var stolOddiyRectCount = toNum(document.getElementById('p-stolOddiyRectCount').value);
+      var stolOddiyRectPrice = toNum(document.getElementById('p-stolOddiyRectPrice').value);
+      var stolOynaCount = toNum(document.getElementById('p-stolOynaCount').value);
+      var stolOynaPrice = toNum(document.getElementById('p-stolOynaPrice').value);
+      var stolOynaRectCount = toNum(document.getElementById('p-stolOynaRectCount').value);
+      var stolOynaRectPrice = toNum(document.getElementById('p-stolOynaRectPrice').value);
+
+      var stolSum =
+        (stolOddiyCount * stolOddiyPrice) +
+        (stolOddiyRectCount * stolOddiyRectPrice) +
+        (stolOynaCount * stolOynaPrice) +
+        (stolOynaRectCount * stolOynaRectPrice);
+
+      var delivery = toNum(document.getElementById('p-deliveryInput').value);
+      var agreed = toNum(document.getElementById('p-agreedInput').value);
+      var deposit = toNum(document.getElementById('p-depositInput').value);
+
+      var profit = agreed - delivery;
+      var remain = agreed - deposit;
+      var base = profit > 0 ? profit : 0;
+
+      var reklama = base * 0.05;
+      var shukur = base * 0.18;
+      var akbar = base * 0.15;
+      var exson = base * 0.02;
+      var bank = base * 0.60;
+
+      document.getElementById('p-expTotalText').textContent = fmtSum(delivery);
+      var pEl = document.getElementById('p-profitTotalText');
+      pEl.textContent = fmtSum(profit);
+      pEl.className = profit >= 0 ? 'num-ok' : 'num-bad';
+
+      document.getElementById('p-remainText').textContent = fmtSum(remain);
+      document.getElementById('p-shareAdsText').textContent = fmtSum(reklama);
+      document.getElementById('p-shareShukurText').textContent = fmtSum(shukur);
+      document.getElementById('p-shareAkbarText').textContent = fmtSum(akbar);
+      document.getElementById('p-shareExsonText').textContent = fmtSum(exson);
+      document.getElementById('p-shareBankText').textContent = fmtSum(bank);
+
+      return {
+        stolOddiyCount: stolOddiyCount, stolOddiyPrice: stolOddiyPrice,
+        stolOddiyRectCount: stolOddiyRectCount, stolOddiyRectPrice: stolOddiyRectPrice,
+        stolOynaCount: stolOynaCount, stolOynaPrice: stolOynaPrice,
+        stolOynaRectCount: stolOynaRectCount, stolOynaRectPrice: stolOynaRectPrice,
+        stolSum: stolSum,
+        delivery: delivery,
+        agreed: agreed,
+        deposit: deposit,
+        remain: remain,
+        expenseTotal: delivery,
+        netProfit: profit,
+        reklama: reklama,
+        shukur: shukur,
+        akbar: akbar,
+        exson: exson,
+        bank: bank
+      };
+    }
+
+    function pClearForm() {
+      document.getElementById('p-recordId').value = '';
+      document.getElementById('p-formTitle').textContent = 'Prokat Banket — Malumotlar';
+      document.getElementById('p-prokatType').value = 'Osh';
+      document.getElementById('p-clientName').value = '';
+      document.getElementById('p-clientPhone').value = '';
+      document.getElementById('p-chairText').value = '';
+      document.getElementById('p-dishText').value = '';
+      document.getElementById('p-stolOddiyCount').value = '';
+      document.getElementById('p-stolOddiyPrice').value = '';
+      document.getElementById('p-stolOddiyRectCount').value = '';
+      document.getElementById('p-stolOddiyRectPrice').value = '';
+      document.getElementById('p-stolOynaCount').value = '';
+      document.getElementById('p-stolOynaPrice').value = '';
+      document.getElementById('p-stolOynaRectCount').value = '';
+      document.getElementById('p-stolOynaRectPrice').value = '';
+      document.getElementById('p-deliveryInput').value = '';
+      document.getElementById('p-menuText').value = '';
+      document.getElementById('p-agreedInput').value = '';
+      document.getElementById('p-depositInput').value = '';
+      document.getElementById('p-noteInput').value = '';
+      pRecalc();
+    }
+
+    function pSaveRecord() {
+      var c = pRecalc();
+      var idVal = document.getElementById('p-recordId').value;
+      var rec = {
+        id: idVal || String(new Date().getTime()),
+        prokatType: document.getElementById('p-prokatType').value,
+        eventDate: document.getElementById('p-eventDate').value || '2026-12-10',
+        eventTime: document.getElementById('p-eventTime').value || '',
+        returnDate: document.getElementById('p-returnDate').value || '',
+        returnTime: document.getElementById('p-returnTime').value || '',
+        clientName: String(document.getElementById('p-clientName').value || '').trim() || 'Nomsiz mijoz',
+        clientPhone: String(document.getElementById('p-clientPhone').value || '').trim(),
+        chairText: String(document.getElementById('p-chairText').value || '').trim(),
+        dishText: String(document.getElementById('p-dishText').value || '').trim(),
+        stolOddiyCount: c.stolOddiyCount, stolOddiyPrice: c.stolOddiyPrice,
+        stolOddiyRectCount: c.stolOddiyRectCount, stolOddiyRectPrice: c.stolOddiyRectPrice,
+        stolOynaCount: c.stolOynaCount, stolOynaPrice: c.stolOynaPrice,
+        stolOynaRectCount: c.stolOynaRectCount, stolOynaRectPrice: c.stolOynaRectPrice,
+        stolSum: c.stolSum,
+        delivery: c.delivery,
+        menuText: String(document.getElementById('p-menuText').value || '').trim(),
+        agreed: c.agreed,
+        deposit: c.deposit,
+        remain: c.remain,
+        note: String(document.getElementById('p-noteInput').value || '').trim(),
+        archived: false,
+        expenseTotal: c.expenseTotal,
+        netProfit: c.netProfit,
+        reklama: c.reklama,
+        shukur: c.shukur,
+        akbar: c.akbar,
+        exson: c.exson,
+        bank: c.bank
+      };
+      var orders = readDb('prokat').slice(0);
+      if (idVal) {
+        for (var i = 0; i < orders.length; i++) {
+          if (orders[i].id === idVal) {
+            rec.archived = !!orders[i].archived;
+            orders[i] = rec;
+          }
+        }
+      } else {
+        orders.unshift(rec);
+      }
+      writeDb('prokat', orders, false);
+      pClearForm();
+      showTab('orders');
+    }
+
+    function pEditRecord(id) {
+      var orders = readDb('prokat');
+      var o = null;
+      for (var i = 0; i < orders.length; i++) {
+        if (orders[i].id === id) { o = orders[i]; break; }
+      }
+      if (!o) return;
+
+      document.getElementById('p-recordId').value = o.id;
+      document.getElementById('p-formTitle').textContent = 'Tahrirlash: ' + o.clientName;
+      document.getElementById('p-prokatType').value = o.prokatType || 'Osh';
+      document.getElementById('p-eventDate').value = o.eventDate || '';
+      document.getElementById('p-eventTime').value = o.eventTime || '12:00';
+      document.getElementById('p-returnDate').value = o.returnDate || '';
+      document.getElementById('p-returnTime').value = o.returnTime || '12:00';
+      document.getElementById('p-clientName').value = o.clientName || '';
+      document.getElementById('p-clientPhone').value = o.clientPhone || '';
+      document.getElementById('p-chairText').value = o.chairText || '';
+      document.getElementById('p-dishText').value = o.dishText || '';
+      document.getElementById('p-stolOddiyCount').value = o.stolOddiyCount ? fmtInt(o.stolOddiyCount) : '';
+      document.getElementById('p-stolOddiyPrice').value = o.stolOddiyPrice ? fmtInt(o.stolOddiyPrice) : '';
+      document.getElementById('p-stolOddiyRectCount').value = o.stolOddiyRectCount ? fmtInt(o.stolOddiyRectCount) : '';
+      document.getElementById('p-stolOddiyRectPrice').value = o.stolOddiyRectPrice ? fmtInt(o.stolOddiyRectPrice) : '';
+      document.getElementById('p-stolOynaCount').value = o.stolOynaCount ? fmtInt(o.stolOynaCount) : '';
+      document.getElementById('p-stolOynaPrice').value = o.stolOynaPrice ? fmtInt(o.stolOynaPrice) : '';
+      document.getElementById('p-stolOynaRectCount').value = o.stolOynaRectCount ? fmtInt(o.stolOynaRectCount) : '';
+      document.getElementById('p-stolOynaRectPrice').value = o.stolOynaRectPrice ? fmtInt(o.stolOynaRectPrice) : '';
+      document.getElementById('p-deliveryInput').value = o.delivery ? fmtInt(o.delivery) : '';
+      document.getElementById('p-menuText').value = o.menuText || '';
+      document.getElementById('p-agreedInput').value = o.agreed ? fmtInt(o.agreed) : '';
+      document.getElementById('p-depositInput').value = o.deposit ? fmtInt(o.deposit) : '';
+      document.getElementById('p-noteInput').value = o.note || '';
+
+      pRecalc();
+      showTab('form');
+    }
+
+    function stolSummaryText(o) {
+      var parts = [];
+      if (o.stolOddiyCount || o.stolOddiyPrice) parts.push('Oddiy - O: ' + fmtInt(o.stolOddiyCount) + ' ta (' + fmtSum(o.stolOddiyPrice) + ')');
+      if (o.stolOddiyRectCount || o.stolOddiyRectPrice) parts.push('Oddiy - []: ' + fmtInt(o.stolOddiyRectCount) + ' ta (' + fmtSum(o.stolOddiyRectPrice) + ')');
+      if (o.stolOynaCount || o.stolOynaPrice) parts.push('Oyna - O: ' + fmtInt(o.stolOynaCount) + ' ta (' + fmtSum(o.stolOynaPrice) + ')');
+      if (o.stolOynaRectCount || o.stolOynaRectPrice) parts.push('Oyna - []: ' + fmtInt(o.stolOynaRectCount) + ' ta (' + fmtSum(o.stolOynaRectPrice) + ')');
+      return parts.length ? parts.join(' • ') : 'Kiritilmagan';
+    }
+
+    function pCardHtml(o, isArch) {
+      var rem = (o.agreed || 0) - (o.deposit || 0);
+
+      return (
+        '<article class="order-item">' +
+          '<div class="order-head">' +
+            '<div>' +
+              '<div class="order-title">' + esc(o.clientName) + ' — ' + esc(o.prokatType || 'Prokat') + '</div>' +
+              '<div class="order-sub">' +
+                'Sana: <b>' + esc(o.eventDate) + '</b> (' + esc(o.eventTime || '-') + ') → Qaytarish: <b>' + esc(o.returnDate || '-') + '</b> (' + esc(o.returnTime || '-') + ')<br/>' +
+                'Tel: ' + esc(o.clientPhone || '-') + ' | Zaklad: <b>' + fmtSum(o.deposit) + '</b> | Qoldiq: <b>' + fmtSum(rem) + '</b>' +
+              '</div>' +
+            '</div>' +
+            '<span class="tag prokat-tag">' + esc(o.prokatType || 'Prokat') + '</span>' +
+          '</div>' +
+          '<div class="order-3col">' +
+            '<div>Kelishilgan:<br/><b>' + fmtSum(o.agreed) + '</b></div>' +
+            '<div>Dostavka:<br/><b style="color:#c92a2a">' + fmtSum(o.delivery) + '</b></div>' +
+            '<div>Sof foyda:<br/><b style="color:#1e3a8a">' + fmtSum(o.netProfit) + '</b></div>' +
+          '</div>' +
+          '<div id="p-drawer-' + esc(o.id) + '" class="detail-drawer">' +
+            '<b>Stul:</b> ' + esc(o.chairText || 'Kiritilmagan') + '\n' +
+            '<b>Pasuda:</b> ' + esc(o.dishText || 'Kiritilmagan') + '\n' +
+            '<b>Stol:</b> ' + esc(stolSummaryText(o)) + '\n' +
+            '<b>Menu:</b> ' + esc(o.menuText || 'Kiritilmagan') + '\n' +
+            '<b>Ulushlar:</b> Reklama(5%) ' + fmtSum(o.reklama) + ' • Shukur(18%) ' + fmtSum(o.shukur) + ' • Akbar(15%) ' + fmtSum(o.akbar) + ' • Exson(2%) ' + fmtSum(o.exson) + ' • Bank(60%) ' + fmtSum(o.bank) +
+            (o.note ? '\n<b>Prokat izoh:</b> ' + esc(o.note) : '') +
+          '</div>' +
+          '<div class="order-btns">' +
+            '<button type="button" style="background:#e2e8f0;color:#1e293b;" onclick="toggleDrawer(\'p-drawer-' + esc(o.id) + '\')">Tafsilot</button>' +
+            '<button type="button" style="background:#dbeafe;color:#1e3a8a;" onclick="pEditRecord(\'' + esc(o.id) + '\')">Tahrir</button>' +
+            '<button type="button" style="background:#e0f2fe;color:#075985;" onclick="toggleArchive(\'prokat\',\'' + esc(o.id) + '\')">' + (isArch ? 'Qaytarish' : 'Arxiv') + '</button>' +
+            '<button type="button" style="background:#fff5f5;color:#c92a2a;" onclick="removeRecord(\'prokat\',\'' + esc(o.id) + '\')">O\'chirish</button>' +
+          '</div>' +
+        '</article>'
+      );
+    }
+
+    function pRenderOrders() {
+      var sel = document.getElementById('p-filterByDate').value;
+      var all = readDb('prokat');
+      var html = '';
+      for (var i = 0; i < all.length; i++) {
+        if (!all[i].archived && (!sel || all[i].eventDate === sel)) html += pCardHtml(all[i], false);
+      }
+      document.getElementById('p-ordersListBox').innerHTML = html || '<div class="empty-state">Prokat banket buyurtmalari yo\'q.</div>';
+    }
+
+    function pRenderArchive() {
+      var all = readDb('prokat');
+      var html = '';
+      for (var i = 0; i < all.length; i++) {
+        if (all[i].archived) html += pCardHtml(all[i], true);
+      }
+      document.getElementById('p-archiveListBox').innerHTML = html || '<div class="empty-state">Arxivda prokat buyurtmalari yo\'q.</div>';
+    }
+
+    function pRenderStats() {
+      var ym = document.getElementById('p-monthPicker').value;
+      var all = readDb('prokat');
+      var count = 0, income = 0, expense = 0, profit = 0, reklama = 0, shukur = 0, akbar = 0, exson = 0, bank = 0;
+      for (var i = 0; i < all.length; i++) {
+        var o = all[i];
+        if (!ym || String(o.eventDate || '').indexOf(ym) === 0) {
+          count++;
+          income += (o.agreed || 0);
+          expense += (o.delivery || 0);
+          profit += (o.netProfit || 0);
+          reklama += (o.reklama || 0);
+          shukur += (o.shukur || 0);
+          akbar += (o.akbar || 0);
+          exson += (o.exson || 0);
+          bank += (o.bank || 0);
+        }
+      }
+      document.getElementById('p-monthlyReportBox').innerHTML =
+        '<div class="metric-row"><span>Prokatlar soni:</span><b>' + count + ' ta</b></div>' +
+        '<div class="metric-row"><span>Jami kelishilgan tushum:</span><b>' + fmtSum(income) + '</b></div>' +
+        '<div class="metric-row"><span>Jami dostavka:</span><b class="num-exp">' + fmtSum(expense) + '</b></div>' +
+        '<div class="metric-row"><span>Jami sof foyda:</span><b class="' + (profit >= 0 ? 'num-ok' : 'num-bad') + '">' + fmtSum(profit) + '</b></div>' +
+        '<div class="shares-grid-3">' +
+          '<div class="share-item"><div class="share-name">Reklama (5%)</div><div class="share-val">' + fmtSum(reklama) + '</div></div>' +
+          '<div class="share-item"><div class="share-name">Shukur (18%)</div><div class="share-val">' + fmtSum(shukur) + '</div></div>' +
+          '<div class="share-item"><div class="share-name">Akbar (15%)</div><div class="share-val">' + fmtSum(akbar) + '</div></div>' +
+        '</div>' +
+        '<div class="shares-grid">' +
+          '<div class="share-item"><div class="share-name">Exson (2%)</div><div class="share-val">' + fmtSum(exson) + '</div></div>' +
+          '<div class="share-item"><div class="share-name">Bank (60%)</div><div class="share-val">' + fmtSum(bank) + '</div></div>' +
+        '</div>';
+    }
+
+    /* ---------------- UMUMIY AMALLAR ---------------- */
+    function toggleDrawer(id) {
+      var el = document.getElementById(id);
+      if (el) {
+        el.className = el.className.indexOf('open') > -1 ? 'detail-drawer' : 'detail-drawer open';
+      }
+    }
+
+    function toggleArchive(kind, id) {
+      var list = readDb(kind).slice(0);
+      for (var i = 0; i < list.length; i++) {
+        if (list[i].id === id) list[i].archived = !list[i].archived;
+      }
+      writeDb(kind, list, false);
+      if (kind === 'prokat') { pRenderOrders(); pRenderArchive(); }
+      else { zRenderOrders(); zRenderArchive(); }
+    }
+
+    function removeRecord(kind, id) {
+      var list = readDb(kind);
+      var next = [];
+      for (var i = 0; i < list.length; i++) {
+        if (list[i].id !== id) next.push(list[i]);
+      }
+      writeDb(kind, next, false);
+      if (kind === 'prokat') { pRenderOrders(); pRenderArchive(); }
+      else { zRenderOrders(); zRenderArchive(); }
+    }
+
+    function downloadBackup(kind) {
+      var data = JSON.stringify(readDb(kind), null, 2);
+      var blob = new Blob([data], { type: 'application/json' });
+      var url = URL.createObjectURL(blob);
+      var a = document.createElement('a');
+      a.href = url;
+      a.download = (kind === 'prokat' ? 'prokat_banket' : 'zakaz_banket') + '_backup.json';
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+    }
+
+    function restoreBackup(ev, kind) {
+      var f = ev.target.files && ev.target.files[0];
+      var msgEl = document.getElementById((kind === 'prokat' ? 'p-' : 'z-') + 'restoreMsg');
+      if (!f) return;
+      var r = new FileReader();
+      r.onload = function() {
+        try {
+          var p = JSON.parse(r.result);
+          if (p && p.length !== undefined) {
+            writeDb(kind, p, true);
+            if (kind === 'prokat') { pRenderOrders(); pRenderArchive(); pRenderStats(); }
+            else { zRenderOrders(); zRenderArchive(); zRenderStats(); }
+            if (msgEl) msgEl.textContent = 'Fayldan qayta tiklandi (' + p.length + ' ta yozuv).';
+          }
+        } catch (e) {
+          if (msgEl) msgEl.textContent = "JSON fayl o'qishda xatolik.";
+        }
+      };
+      r.readAsText(f);
+      ev.target.value = '';
+    }
+
+    zAddCook('', 0);
+    zRecalc();
+    pRecalc();
+    refreshOrdersBadge();
+  </script>
+</body>
+</html>
